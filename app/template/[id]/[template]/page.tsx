@@ -114,9 +114,7 @@ export default async function TemplatePage({ params }: PageProps) {
     where: { id: contractId },
     include: {
       customerLinks: {
-        where: { role: "BORROWER" },
         include: { customer: true },
-        take: 1,
       },
     },
   });
@@ -173,8 +171,38 @@ export default async function TemplatePage({ params }: PageProps) {
     throw new Error(`Template file not found: ${templatePath}`);
   }
 
-  const borrower = contract.customerLinks[0]?.customer;
+  const borrowerLink = contract.customerLinks.find((link) => link.role === "BORROWER");
+  const borrower = borrowerLink?.customer;
+  const guarantorLinks = contract.customerLinks
+    .filter((link) => ["GUARANTOR_1", "GUARANTOR_2", "GUARANTOR_3"].includes(link.role))
+    .sort((a, b) => a.role.localeCompare(b.role));
+  const guarantorData: Record<string, string> = {};
+  guarantorLinks.forEach((link, index) => {
+    const customer = link.customer;
+    if (!customer) return;
+    const slot = index + 1;
+    const fullName = [customer.name, customer.lastName].filter(Boolean).join(" ") || customer.companyName || "";
+    const fields: Record<string, string> = {
+      Name: fullName,
+      FatherName: customer.fatherName ?? "",
+      BirthDate: customer.birthDate ?? "",
+      BirthCertificate: customer.birthCertificateNumber ?? "",
+      BirthCertificateNumber: customer.birthCertificateNumber ?? "",
+      BirthPlace: customer.birthPlace ?? "",
+      BirthCertificateSerial: customer.birthCertificateSerial ?? "",
+      NationalCode: customer.nationalCode ?? "",
+      PostalCode: customer.postalCode ?? "",
+      Address: customer.address ?? customer.residence ?? "",
+      Landline: customer.landline ?? "",
+      Mobile: customer.mobile ?? "",
+      Email: "",
+    };
+    for (const [field, value] of Object.entries(fields)) {
+      guarantorData[`guarantor${slot}${field}`] = value;
+    }
+  });
   const templateSource = {
+    ...guarantorData,
     ...(borrower ?? {}),
     ...contract,
     ...archiveRawData,
