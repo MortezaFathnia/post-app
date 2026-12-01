@@ -253,7 +253,7 @@ export default async function TemplatePage({ params }: PageProps) {
     installmentCount: latestArchiveRecord?.installmentCount ?? "",
     approvedAmount: latestArchiveRecord?.approvedAmount ?? "",
     remainingAmount: latestArchiveRecord?.remainingAmount ?? "",
-    type: borrower?.companyName ? "COMPANY" : "INDIVIDUAL",
+    type: borrower?.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
   };
   const templateData = getTemplateData(templateSource);
 
