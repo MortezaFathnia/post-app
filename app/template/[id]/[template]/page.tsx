@@ -275,7 +275,13 @@ export default async function TemplatePage({ params }: PageProps) {
     remainingAmount: latestArchiveRecord?.remainingAmount ?? "",
     type: borrower?.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
   };
-  const templateData = getTemplateData(templateSource);
+  const templateData = {
+    ...getTemplateData(templateSource),
+    // Set these after getTemplateData so no merged contract/Excel field can override them.
+    branchName: bankDetails.branchName,
+    branchAddress: bankDetails.branchAddress,
+    bankRepresentative: bankDetails.branchManager,
+  };
 
   const replacedHtml = replaceTemplate(templateHtml, templateData);
   const sharedStylePath = path.join(process.cwd(), "templates", "shared", "template.css");
