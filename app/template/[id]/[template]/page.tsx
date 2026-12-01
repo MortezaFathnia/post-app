@@ -175,12 +175,12 @@ export default async function TemplatePage({ params }: PageProps) {
   const borrower = borrowerLink?.customer;
   const guarantorLinks = contract.customerLinks
     .filter((link) => ["GUARANTOR_1", "GUARANTOR_2", "GUARANTOR_3"].includes(link.role))
-    .sort((a, b) => a.role.localeCompare(b.role));
+    .sort((a, b) => Number(a.role.split("_").at(-1)) - Number(b.role.split("_").at(-1)));
   const guarantorData: Record<string, string> = {};
-  guarantorLinks.forEach((link, index) => {
+  guarantorLinks.forEach((link) => {
     const customer = link.customer;
     if (!customer) return;
-    const slot = index + 1;
+    const slot = Number(link.role.split("_").at(-1));
     const fullName = [customer.name, customer.lastName].filter(Boolean).join(" ") || customer.companyName || "";
     const fields: Record<string, string> = {
       Name: fullName,
