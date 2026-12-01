@@ -121,7 +121,7 @@ export default async function TemplatePage({ params }: PageProps) {
 
   if (!contract) notFound();
 
-  const [archiveRecords, classificationRules, bankDetails] = await Promise.all([
+  const [archiveRecords, classificationRules, bankDetailsRecords] = await Promise.all([
     prisma.bayeganiRecord.findMany({
       where: contract.facilityNumber ? { facilityNumber: contract.facilityNumber } : { id: -1 },
       orderBy: [
@@ -140,10 +140,20 @@ export default async function TemplatePage({ params }: PageProps) {
       orderBy: { classification: "asc" },
       select: { classification: true, facilityType: true, duration: true },
     }),
-    prisma.bankDetails.findFirst({ orderBy: { id: "asc" } }),
+    prisma.bankDetails.findMany({ orderBy: { id: "asc" } }),
   ]);
 
   const latestArchiveRecord = archiveRecords[0] ?? null;
+  // Ignore empty legacy rows and take the first populated value for each shared bank setting.
+  const bankDetails = {
+    bankName: bankDetailsRecords.find((record) => record.bankName?.trim())?.bankName ?? "",
+    branchName: bankDetailsRecords.find((record) => record.branchName?.trim())?.branchName ?? "",
+    branchCode: bankDetailsRecords.find((record) => record.branchCode?.trim())?.branchCode ?? "",
+    branchPostalCode: bankDetailsRecords.find((record) => record.branchPostalCode?.trim())?.branchPostalCode ?? "",
+    branchPhone: bankDetailsRecords.find((record) => record.branchPhone?.trim())?.branchPhone ?? "",
+    branchAddress: bankDetailsRecords.find((record) => record.branchAddress?.trim())?.branchAddress ?? "",
+    branchManager: bankDetailsRecords.find((record) => record.branchManager?.trim())?.branchManager ?? "",
+  };
   const archiveRawData = latestArchiveRecord?.rawData
     && typeof latestArchiveRecord.rawData === "object"
     && !Array.isArray(latestArchiveRecord.rawData)
@@ -246,13 +256,13 @@ export default async function TemplatePage({ params }: PageProps) {
     counterCode: latestArchiveRecord?.counterCode ?? "",
     counterLabel: latestArchiveRecord?.counterLabel ?? "",
     // Bank/branch details come from the shared BankDetails settings table.
-    bankName: bankDetails?.bankName ?? "",
-    branchName: bankDetails?.branchName ?? "",
-    branchCode: bankDetails?.branchCode ?? "",
-    branchPostalCode: bankDetails?.branchPostalCode ?? "",
-    branchPhone: bankDetails?.branchPhone ?? "",
-    branchAddress: bankDetails?.branchAddress ?? "",
-    branchManager: bankDetails?.branchManager ?? "",
+    bankName: bankDetails.bankName,
+    branchName: bankDetails.branchName,
+    branchCode: bankDetails.branchCode,
+    branchPostalCode: bankDetails.branchPostalCode,
+    branchPhone: bankDetails.branchPhone,
+    branchAddress: bankDetails.branchAddress,
+    branchManager: bankDetails.branchManager,
     bankRepresentative: bankDetails?.branchManager ?? "",
     status: latestArchiveRecord?.status ?? "",
     startDate: latestArchiveRecord?.startDate ?? "",
