@@ -212,7 +212,8 @@ export default async function TemplatePage({ params }: PageProps) {
   const replacedHtml = replaceTemplate(templateHtml, templateData);
   const sharedStylePath = path.join(process.cwd(), "templates", "shared", "template.css");
   const sharedStyles = await readFile(sharedStylePath, "utf8");
-  const fontStyle = `<style id="vazirmatn-font">@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"); html, body, body *, table, td, th, input, button { font-family: "Vazirmatn", Tahoma, Arial, sans-serif !important; }</style>`;\n  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>`;
+  const fontStyle = `<style id="vazirmatn-font">@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"); html, body, body *, table, td, th, input, button { font-family: "Vazirmatn", Tahoma, Arial, sans-serif !important; }</style>`;
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
