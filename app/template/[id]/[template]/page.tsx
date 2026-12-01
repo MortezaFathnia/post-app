@@ -263,7 +263,7 @@ export default async function TemplatePage({ params }: PageProps) {
     branchPhone: bankDetails.branchPhone,
     branchAddress: bankDetails.branchAddress,
     branchManager: bankDetails.branchManager,
-    bankRepresentative: bankDetails?.branchManager ?? "",
+    bankRepresentative: bankDetails.branchManager,
     status: latestArchiveRecord?.status ?? "",
     startDate: latestArchiveRecord?.startDate ?? "",
     endDate: sumDatesJalali(
