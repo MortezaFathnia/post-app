@@ -121,7 +121,7 @@ export default async function TemplatePage({ params }: PageProps) {
 
   if (!contract) notFound();
 
-  const [archiveRecords, classificationRules] = await Promise.all([
+  const [archiveRecords, classificationRules, bankDetails] = await Promise.all([
     prisma.bayeganiRecord.findMany({
       where: contract.facilityNumber ? { facilityNumber: contract.facilityNumber } : { id: -1 },
       orderBy: [
@@ -140,6 +140,7 @@ export default async function TemplatePage({ params }: PageProps) {
       orderBy: { classification: "asc" },
       select: { classification: true, facilityType: true, duration: true },
     }),
+    prisma.bankDetails.findFirst({ orderBy: { id: "asc" } }),
   ]);
 
   const latestArchiveRecord = archiveRecords[0] ?? null;
@@ -244,6 +245,15 @@ export default async function TemplatePage({ params }: PageProps) {
     counterName: latestArchiveRecord?.counterName ?? "",
     counterCode: latestArchiveRecord?.counterCode ?? "",
     counterLabel: latestArchiveRecord?.counterLabel ?? "",
+    // Bank/branch details come from the shared BankDetails settings table.
+    bankName: bankDetails?.bankName ?? "",
+    branchName: bankDetails?.branchName ?? "",
+    branchCode: bankDetails?.branchCode ?? "",
+    branchPostalCode: bankDetails?.branchPostalCode ?? "",
+    branchPhone: bankDetails?.branchPhone ?? "",
+    branchAddress: bankDetails?.branchAddress ?? "",
+    branchManager: bankDetails?.branchManager ?? "",
+    bankRepresentative: bankDetails?.branchManager ?? "",
     status: latestArchiveRecord?.status ?? "",
     startDate: latestArchiveRecord?.startDate ?? "",
     endDate: sumDatesJalali(
