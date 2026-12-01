@@ -201,11 +201,31 @@ export default async function TemplatePage({ params }: PageProps) {
       guarantorData[`guarantor${slot}${field}`] = value;
     }
   });
+  const borrowerFullName = borrower
+    ? ([borrower.name, borrower.lastName].filter(Boolean).join(" ").trim() || borrower.companyName || "")
+    : "";
   const templateSource = {
-    ...guarantorData,
-    ...(borrower ?? {}),
     ...contract,
     ...archiveRawData,
+    ...guarantorData,
+    ...(borrower ?? {}),
+    // Explicitly prioritize the linked BORROWER Customer over contract and Excel fields.
+    name: borrower?.personType === "حقوقی" ? borrower.companyName ?? "" : borrowerFullName,
+    lastName: borrower?.personType === "حقوقی" ? "" : borrower?.lastName ?? "",
+    fullName: borrowerFullName,
+    applicantName: borrower?.personType === "حقوقی" ? borrower?.companyName ?? "" : borrowerFullName,
+    type: borrower?.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
+    companyName: borrower?.companyName ?? "",
+    fatherName: borrower?.fatherName ?? "",
+    birthDate: borrower?.birthDate ?? "",
+    birthCertificateNumber: borrower?.birthCertificateNumber ?? "",
+    birthPlace: borrower?.birthPlace ?? "",
+    birthCertificateSerial: borrower?.birthCertificateSerial ?? "",
+    nationalCode: borrower?.nationalCode ?? "",
+    postalCode: borrower?.postalCode ?? "",
+    address: borrower?.address ?? borrower?.residence ?? "",
+    landline: borrower?.landline ?? "",
+    mobile: borrower?.mobile ?? "",
     facilityNumber: latestArchiveRecord?.facilityNumber ?? contract.facilityNumber ?? "",
     "شماره تسهیلات": latestArchiveRecord?.facilityNumber ?? contract.facilityNumber ?? "",
     lastSerial: latestArchiveRecord?.serial ?? "",
