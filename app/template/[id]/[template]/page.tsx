@@ -289,130 +289,30 @@ export default async function TemplatePage({ params }: PageProps) {
   const fontStyle = `<style id="vazirmatn-font">@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"); html, body, body *, table, td, th, input, button { font-family: "Vazirmatn", Tahoma, Arial, sans-serif !important; }</style>`;
   const a4ContractStyles = template === "contract" ? `
     <style id="a4-contract-pagination">
-      @page {
-        size: A4 portrait;
-        margin: 12mm 15mm 42mm;
-        @bottom-center {
-          content: "صفحه " counter(page) " از " counter(pages);
-          font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
-          font-size: 9pt;
-          color: #333;
-        }
+      @page { size: A4 portrait; margin: 0; }
+      html, body { margin: 0 !important; padding: 0 !important; background: #e5e7eb; }
+      body.template-morabaha-contract { direction: rtl; }
+      body.template-morabaha-contract .document { width: 210mm; margin: 0; padding: 0; background: transparent; }
+      body.template-morabaha-contract .a4-page {
+        position: relative; box-sizing: border-box; display: flex; flex-direction: column;
+        width: 210mm; height: 297mm; margin: 10mm auto; padding: 12mm 15mm 48mm;
+        overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.14);
+        break-after: page; page-break-after: always;
       }
-
-      html, body {
-        width: 100%;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #e5e7eb;
-      }
-
-      body.template-morabaha-contract .document {
-        box-sizing: border-box;
-        width: 210mm;
-        max-width: 210mm;
-        min-height: 297mm;
-        margin: 10mm auto;
-        padding: 12mm 15mm 42mm;
-        background: #fff;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
-      }
-
-      body.template-morabaha-contract .signature-footer {
-        position: static;
-        display: block;
-        width: 100%;
-        height: 30mm;
-        margin: 12mm 0 0;
-        padding: 0;
-        border: 0;
-        background: #fff;
-      }
-
-      body.template-morabaha-contract .signature-table {
-        display: flex;
-        flex-direction: row;
-        direction: rtl;
-        width: 100%;
-        height: 30mm;
-      }
-
-      body.template-morabaha-contract .signature-cell {
-        display: flex;
-        flex-direction: column;
-        box-sizing: border-box;
-        height: 30mm;
-        border: 1px solid #222;
-        text-align: center;
-        overflow: hidden;
-      }
-
+      body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
+      body.template-morabaha-contract .a4-page-content { min-height: 0; flex: 1 1 auto; overflow: hidden; }
+      body.template-morabaha-contract .signature-footer { position: absolute; left: 15mm; right: 15mm; bottom: 12mm; width: auto; height: 30mm; margin: 0; padding: 0; background: #fff; }
+      body.template-morabaha-contract .signature-table { display: flex; flex-direction: row; direction: rtl; width: 100%; height: 30mm; }
+      body.template-morabaha-contract .signature-cell { display: flex; flex-direction: column; box-sizing: border-box; height: 30mm; border: 1px solid #222; text-align: center; overflow: hidden; }
       body.template-morabaha-contract .signature-cell.w-20 { width: 20%; }
       body.template-morabaha-contract .signature-cell.w-60 { width: 60%; }
-
-      body.template-morabaha-contract .signature-title {
-        flex: 0 0 auto;
-        margin: 0;
-        padding: 1.5mm 1mm;
-        border-bottom: 1px solid #222;
-        font-size: 8.5pt;
-        font-weight: 700;
-        line-height: 1.4;
-      }
-
-      body.template-morabaha-contract .signature-note {
-        flex: 0 0 auto;
-        min-height: 5mm;
-        margin: 0;
-        padding: 1mm;
-        border-bottom: 1px solid #222;
-        font-size: 8pt;
-        line-height: 1.3;
-      }
-
-      body.template-morabaha-contract .signature {
-        flex: 1 1 auto;
-        min-height: 15mm;
-      }
-
+      body.template-morabaha-contract .signature-title { flex: 0 0 auto; margin: 0; padding: 1.5mm 1mm; border-bottom: 1px solid #222; font-size: 8.5pt; font-weight: 700; line-height: 1.4; }
+      body.template-morabaha-contract .signature-note { flex: 0 0 auto; min-height: 5mm; margin: 0; padding: 1mm; border-bottom: 1px solid #222; font-size: 8pt; line-height: 1.3; }
+      body.template-morabaha-contract .signature { flex: 1 1 auto; min-height: 15mm; }
       @media print {
-        html, body {
-          width: auto !important;
-          background: #fff !important;
-        }
-
-        body.template-morabaha-contract .document {
-          width: auto;
-          max-width: none;
-          min-height: 0;
-          margin: 0;
-          padding: 0 0 42mm;
-          box-shadow: none;
-        }
-
-        body.template-morabaha-contract .signature-footer {
-          position: fixed !important;
-          left: 0;
-          right: 0;
-          bottom: -30mm;
-          width: 100%;
-          height: 30mm;
-          margin: 0;
-          padding: 0;
-          background: #fff;
-          z-index: 1000;
-          break-inside: avoid;
-          page-break-inside: avoid;
-        }
-
-        body.template-morabaha-contract .signature-table {
-          height: 30mm;
-        }
-
-        body.template-morabaha-contract .keep {
-          break-inside: avoid;
-          page-break-inside: avoid;
-        }
+        html, body { width: 210mm !important; background: #fff !important; }
+        body.template-morabaha-contract .a4-page { margin: 0; box-shadow: none; width: 210mm; height: 297mm; break-after: page; page-break-after: always; }
+        body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       }
     </style>` : "";
   const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}`;
@@ -422,13 +322,66 @@ export default async function TemplatePage({ params }: PageProps) {
       ? replacedHtml.replace(/<body\b/i, `${sharedStyleTag}<body`)
       : `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">${sharedStyleTag}</head><body>${replacedHtml}</body></html>`;
 
+  const paginationScript = template === "contract" ? `
+    <script id="a4-page-builder">
+      (() => {
+        const buildPages = () => {
+          const doc = document.querySelector("body.template-morabaha-contract .document");
+          if (!doc || doc.dataset.paginated === "true") return;
+          doc.dataset.paginated = "true";
+          const nodes = Array.from(doc.children);
+          const signature = nodes.find((node) => node.classList.contains("signature-footer"));
+          const blocks = nodes.filter((node) => !node.classList.contains("signature-footer"));
+          doc.replaceChildren();
+          let page, content;
+          const newPage = () => {
+            page = document.createElement("div"); page.className = "a4-page";
+            content = document.createElement("div"); content.className = "a4-page-content";
+            page.appendChild(content);
+            if (signature) page.appendChild(signature.cloneNode(true));
+            doc.appendChild(page);
+          };
+          const overflow = () => content.scrollHeight > content.clientHeight + 1;
+          const appendBlock = (node) => {
+            content.appendChild(node);
+            if (overflow() && content.children.length > 1) {
+              content.removeChild(node); newPage(); content.appendChild(node);
+            }
+          };
+          newPage();
+          blocks.forEach((node) => {
+            if (node.tagName !== "SECTION") { appendBlock(node); return; }
+            let fragment = document.createElement("section"); fragment.className = node.className;
+            let hasChild = false;
+            Array.from(node.childNodes).filter((child) =>
+              child.nodeType === Node.ELEMENT_NODE || (child.nodeType === Node.TEXT_NODE && child.textContent.trim())
+            ).forEach((child) => {
+              const part = child.cloneNode(true); fragment.appendChild(part); content.appendChild(fragment);
+              if (overflow() && hasChild) {
+                fragment.removeChild(part); content.removeChild(fragment); newPage();
+                fragment = document.createElement("section"); fragment.className = node.className;
+                fragment.appendChild(part); content.appendChild(fragment);
+              }
+              hasChild = true;
+              if (overflow()) { part.style.fontSize = "9pt"; part.style.lineHeight = "1.3"; }
+            });
+          });
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildPages);
+        else buildPages();
+      })();
+    </script>` : "";
+  const paginatedHtml = template === "contract" && /<\\/body\\s*>/i.test(generatedHtml)
+    ? generatedHtml.replace(/<\\/body\\s*>/i, `${paginationScript}</body>`)
+    : generatedHtml;
+
   return (
     <div style={{ minHeight: "100vh", background: "#f3f4f6" }}>
       <TemplateToolbar backUrl={`/template/${contract.id}`} />
       <main style={{ padding: "20px" }}>
         <iframe
           title={templateDefinition.title}
-          srcDoc={generatedHtml}
+          srcDoc={paginatedHtml}
           className="template-preview-frame"
           style={{
             display: "block", width: "100%", height: "calc(100vh - 90px)",
