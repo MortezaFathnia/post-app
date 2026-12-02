@@ -287,7 +287,67 @@ export default async function TemplatePage({ params }: PageProps) {
   const sharedStylePath = path.join(process.cwd(), "templates", "shared", "template.css");
   const sharedStyles = await readFile(sharedStylePath, "utf8");
   const fontStyle = `<style id="vazirmatn-font">@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"); html, body, body *, table, td, th, input, button { font-family: "Vazirmatn", Tahoma, Arial, sans-serif !important; }</style>`;
-  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>`;
+  const a4ContractStyles = template === "contract" ? `
+    <style id="a4-contract-pagination">
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm 19mm;
+        @bottom-center {
+          content: "صفحه " counter(page) " از " counter(pages);
+          font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+          font-size: 9pt;
+          color: #333;
+        }
+      }
+      html, body {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #e5e7eb;
+      }
+      body.template-morabaha-contract .document {
+        box-sizing: border-box;
+        width: 210mm;
+        max-width: 210mm;
+        min-height: 297mm;
+        margin: 10mm auto;
+        padding: 14mm 15mm 22mm;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+      }
+      body.template-morabaha-contract .signature-footer {
+        position: static;
+        height: auto;
+        margin-top: 12mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      @media print {
+        html, body {
+          width: auto;
+          background: #fff !important;
+        }
+        body.template-morabaha-contract .document {
+          width: auto;
+          max-width: none;
+          min-height: 0;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+        body.template-morabaha-contract .signature-footer {
+          position: static;
+          margin-top: 12mm;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        body.template-morabaha-contract .keep {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+      }
+    </style>` : "";
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
