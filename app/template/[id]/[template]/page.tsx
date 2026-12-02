@@ -3,10 +3,9 @@ import { readFile } from "fs/promises";
 import path from "path";
 
 import { prisma } from "@/lib/prisma";
-import {
-  getContractTemplate,
-} from "@/lib/templates/contract-templates";
+import { getContractTemplate } from "@/lib/templates/contract-templates";
 import { getTemplateData } from "@/lib/templates/template-data";
+import { sumDatesJalali } from "@/lib/date/jalali";
 
 import TemplateToolbar from "./TemplateToolbar";
 
@@ -21,21 +20,71 @@ function getTemplateFolder(contractType: string): string {
   switch (contractType) {
     case "MORABAHA":
       return "morabaha";
-
     case "CREDIT_CARD":
       return "credit-card";
-
     case "DEBT_DISCOUNTING":
       return "debt-discounting";
-
     case "INTEREST_FREE_LOAN":
       return "interest-free-loan";
-
     default:
-      throw new Error(
-        `Unsupported contract type: ${contractType}`,
-      );
+      throw new Error(`Unsupported contract type: ${contractType}`);
   }
+}
+
+type ClassificationRule = {
+  classification: number;
+  facilityType: string | null;
+  duration: string | null;
+};
+
+function normalizeDigits(value: unknown): string {
+  return String(value ?? "")
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+}
+
+function normalizeClassificationText(value: unknown): string {
+  return normalizeDigits(value)
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[\u200c\s]+/g, " ")
+    .trim()
+    .replace(/^\d+\s*[-–]\s*/, "")
+    .toLocaleLowerCase();
+}
+
+function resolveArchiveClassification(
+  rules: ClassificationRule[],
+  facilityType: string,
+  duration: string,
+): string {
+  const normalizedType = normalizeClassificationText(facilityType);
+  const monthsText = normalizeDigits(duration).replace(/[^0-9.]/g, "");
+  const months = Number(monthsText);
+
+  const typeRule = normalizedType
+    ? rules.find((rule) => normalizeClassificationText(rule.facilityType) === normalizedType)
+    : undefined;
+  if (typeRule) return String(typeRule.classification);
+
+  if (!monthsText || !Number.isFinite(months)) return "";
+  for (const rule of rules) {
+    const range = normalizeDigits(rule.duration).trim().replace(/\s/g, "");
+    if (!range) continue;
+
+    const between = range.match(/^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)$/);
+    if (between && months >= Number(between[1]) && months <= Number(between[2])) return String(rule.classification);
+
+    const greaterThan = range.match(/^>\s*(\d+(?:\.\d+)?)$/);
+    if (greaterThan && months > Number(greaterThan[1])) return String(rule.classification);
+
+    const atLeast = range.match(/^>=\s*(\d+(?:\.\d+)?)$/);
+    if (atLeast && months >= Number(atLeast[1])) return String(rule.classification);
+
+    const exact = range.match(/^\d+(?:\.\d+)?$/);
+    if (exact && months === Number(range)) return String(rule.classification);
+  }
+  return "";
 }
 
 function escapeHtml(value: string): string {
@@ -47,36 +96,22 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function replaceTemplate(
-  html: string,
-  data: Record<string, unknown>,
-): string {
-  return html.replace(
-    /{{\s*([^{}]+?)\s*}}/g,
-    (_, key: string) => {
-      const value = data[key.trim()];
-      if (value === null || value === undefined) return "";
-      if (typeof value === "object") return "";
-      return escapeHtml(String(value));
-    },
-  );
+function replaceTemplate(html: string, data: Record<string, unknown>): string {
+  return html.replace(/{{\s*([^{}]+?)\s*}}/g, (_, key: string) => {
+    const value = data[key.trim()];
+    if (value === null || value === undefined || typeof value === "object") return "";
+    return escapeHtml(String(value));
+  });
 }
 
-export default async function TemplatePage({
-  params,
-}: PageProps) {
+export default async function TemplatePage({ params }: PageProps) {
   const { id, template } = await params;
+  const contractId = Number(id);
 
-  const customerId = Number(id);
+  if (!Number.isInteger(contractId) || contractId <= 0) notFound();
 
-  if (!Number.isInteger(customerId)) {
-    notFound();
-  }
-
-  // The URL is built with ContractDetails.id (see the template-selection
-  // page), not Customer.id. Load the contract first, then resolve its borrower.
   const contract = await prisma.contractDetails.findUnique({
-    where: { id: customerId },
+    where: { id: contractId },
     include: {
       customerLinks: {
         include: { customer: true },
@@ -84,80 +119,303 @@ export default async function TemplatePage({
     },
   });
 
-  if (!contract) {
-    notFound();
-  }
+  if (!contract) notFound();
 
-  // ContractDetails.customer is not present in the generated Prisma client
-  // used by this project; resolve the applicant through ContractCustomer.
-  const borrowerLink = contract.customerLinks.find(
-    (link) => link.role === "BORROWER",
+  const [archiveRecords, classificationRules, bankDetailsRecords] = await Promise.all([
+    prisma.bayeganiRecord.findMany({
+      where: contract.facilityNumber ? { facilityNumber: contract.facilityNumber } : { id: -1 },
+      orderBy: [
+        { serialSort: { sort: "desc", nulls: "last" } },
+        { createdAt: "desc" },
+      ],
+      select: {
+        id: true, facilityNumber: true, serial: true, archiveCode: true,
+        facilityTitle: true, classification: true, counterName: true,
+        counterCode: true, counterLabel: true, status: true, startDate: true,
+        endDate: true, duration: true, installmentCount: true,
+        approvedAmount: true, remainingAmount: true, rawData: true,
+      },
+    }),
+    prisma.facilityClassification.findMany({
+      orderBy: { classification: "asc" },
+      select: { classification: true, facilityType: true, duration: true },
+    }),
+    prisma.bankDetails.findMany({ orderBy: { id: "asc" } }),
+  ]);
+
+  const latestArchiveRecord = archiveRecords[0] ?? null;
+  // Ignore empty legacy rows and take the first populated value for each shared bank setting.
+  const bankDetails = {
+    bankName: bankDetailsRecords.find((record) => record.bankName?.trim())?.bankName ?? "",
+    branchName: bankDetailsRecords.find((record) => record.branchName?.trim())?.branchName ?? "",
+    branchCode: bankDetailsRecords.find((record) => record.branchCode?.trim())?.branchCode ?? "",
+    branchPostalCode: bankDetailsRecords.find((record) => record.branchPostalCode?.trim())?.branchPostalCode ?? "",
+    branchPhone: bankDetailsRecords.find((record) => record.branchPhone?.trim())?.branchPhone ?? "",
+    branchAddress: bankDetailsRecords.find((record) => record.branchAddress?.trim())?.branchAddress ?? "",
+    branchManager: bankDetailsRecords.find((record) => record.branchManager?.trim())?.branchManager ?? "",
+  };
+  const archiveRawData = latestArchiveRecord?.rawData
+    && typeof latestArchiveRecord.rawData === "object"
+    && !Array.isArray(latestArchiveRecord.rawData)
+      ? latestArchiveRecord.rawData as unknown as Record<string, unknown>
+      : {};
+  const archiveFacilityType = String(
+    archiveRawData["نوع تسهیلات"] ?? latestArchiveRecord?.facilityTitle ?? archiveRawData["عنوان تسهیلات"] ?? "",
   );
-  const customer = borrowerLink?.customer;
-
-  if (!customer) {
-    notFound();
-  }
-
-  const templateDefinition = getContractTemplate(
-    contract.contractType,
-    template,
+  const archiveDuration = String(
+    latestArchiveRecord?.duration ?? archiveRawData["مدت"] ?? archiveRawData["مدت تسهیلات(به ماه)"] ?? "",
   );
+  const resolvedClassification = resolveArchiveClassification(
+    classificationRules, archiveFacilityType, archiveDuration,
+  ) || latestArchiveRecord?.classification || "";
 
-  if (!templateDefinition) {
-    notFound();
-  }
+  const templateDefinition = getContractTemplate(contract.contractType, template);
+  if (!templateDefinition) notFound();
 
-  const folder = getTemplateFolder(
-    contract.contractType,
-  );
-
-  const templatePath = path.join(
-    process.cwd(),
-    "templates",
-    folder,
-    templateDefinition.file,
-  );
+  const folder = getTemplateFolder(contract.contractType);
+  const templatePath = path.join(process.cwd(), "templates", folder, templateDefinition.file);
 
   let templateHtml: string;
-
   try {
-    templateHtml = await readFile(
-      templatePath,
-      "utf8",
-    );
+    templateHtml = await readFile(templatePath, "utf8");
   } catch {
-    throw new Error(
-      `Template file not found: ${templatePath}`,
-    );
+    throw new Error(`Template file not found: ${templatePath}`);
   }
 
-  // Contract fields take precedence, while applicant/person fields come from
-  // the borrower linked to this contract. Keep the existing template mapper.
-  const templateData = getTemplateData({
-    ...customer,
-    ...contract,
-    type: customer.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
-    companyName: customer.companyName,
-    name: customer.name,
-    lastName: customer.lastName,
+  const borrowerLink = contract.customerLinks.find((link) => link.role === "BORROWER");
+  const borrower = borrowerLink?.customer;
+  const guarantorLinks = contract.customerLinks
+    .filter((link) => ["GUARANTOR_1", "GUARANTOR_2", "GUARANTOR_3"].includes(link.role))
+    .sort((a, b) => Number(a.role.split("_").at(-1)) - Number(b.role.split("_").at(-1)));
+  const guarantorData: Record<string, string> = {};
+  guarantorLinks.forEach((link) => {
+    const customer = link.customer;
+    if (!customer) return;
+    const slot = Number(link.role.split("_").at(-1));
+    const fullName = [customer.name, customer.lastName].filter(Boolean).join(" ") || customer.companyName || "";
+    const fields: Record<string, string> = {
+      Name: fullName,
+      FatherName: customer.fatherName ?? "",
+      BirthDate: customer.birthDate ?? "",
+      BirthCertificate: customer.birthCertificateNumber ?? "",
+      BirthCertificateNumber: customer.birthCertificateNumber ?? "",
+      BirthPlace: customer.birthPlace ?? "",
+      BirthCertificateSerial: customer.birthCertificateSerial ?? "",
+      NationalCode: customer.nationalCode ?? "",
+      PostalCode: customer.postalCode ?? "",
+      Address: customer.address ?? customer.residence ?? "",
+      Landline: customer.landline ?? "",
+      Mobile: customer.mobile ?? "",
+      Email: "",
+    };
+    for (const [field, value] of Object.entries(fields)) {
+      guarantorData[`guarantor${slot}${field}`] = value;
+    }
   });
+  const borrowerFullName = borrower
+    ? ([borrower.name, borrower.lastName].filter(Boolean).join(" ").trim() || borrower.companyName || "")
+    : "";
+  const templateSource = {
+    ...contract,
+    ...archiveRawData,
+    ...guarantorData,
+    ...(borrower ?? {}),
+    // Explicitly prioritize the linked BORROWER Customer over contract and Excel fields.
+    name: borrower?.personType === "حقوقی" ? borrower.companyName ?? "" : borrowerFullName,
+    lastName: borrower?.personType === "حقوقی" ? "" : borrower?.lastName ?? "",
+    fullName: borrowerFullName,
+    applicantName: borrower?.personType === "حقوقی" ? borrower?.companyName ?? "" : borrowerFullName,
+    type: borrower?.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
+    companyName: borrower?.companyName ?? "",
+    fatherName: borrower?.fatherName ?? "",
+    birthDate: borrower?.birthDate ?? "",
+    birthCertificateNumber: borrower?.birthCertificateNumber ?? "",
+    birthPlace: borrower?.birthPlace ?? "",
+    birthCertificateSerial: borrower?.birthCertificateSerial ?? "",
+    nationalCode: borrower?.nationalCode ?? "",
+    postalCode: borrower?.postalCode ?? "",
+    address: borrower?.address ?? borrower?.residence ?? "",
+    landline: borrower?.landline ?? "",
+    mobile: borrower?.mobile ?? "",
+    facilityNumber: latestArchiveRecord?.facilityNumber ?? contract.facilityNumber ?? "",
+    "شماره تسهیلات": latestArchiveRecord?.facilityNumber ?? contract.facilityNumber ?? "",
+    lastSerial: latestArchiveRecord?.serial ?? "",
+    serial: latestArchiveRecord?.serial ?? "",
+    "سریال": latestArchiveRecord?.serial ?? "",
+    archiveCode: latestArchiveRecord?.archiveCode ?? "",
+    "کد بایگانی": latestArchiveRecord?.archiveCode ?? "",
+    facilityTitle: latestArchiveRecord?.facilityTitle ?? archiveFacilityType,
+    facilityType: archiveFacilityType,
+    "نوع تسهیلات": archiveFacilityType,
+    duration: archiveDuration,
+    "مدت": archiveDuration,
+    classification: resolvedClassification,
+    class: resolvedClassification,
+    "طبقه": resolvedClassification,
+    counterName: latestArchiveRecord?.counterName ?? "",
+    counterCode: latestArchiveRecord?.counterCode ?? "",
+    counterLabel: latestArchiveRecord?.counterLabel ?? "",
+    // Bank/branch details come from the shared BankDetails settings table.
+    bankName: bankDetails.bankName,
+    branchName: bankDetails.branchName,
+    branchCode: bankDetails.branchCode,
+    branchPostalCode: bankDetails.branchPostalCode,
+    branchPhone: bankDetails.branchPhone,
+    branchAddress: bankDetails.branchAddress,
+    branchManager: bankDetails.branchManager,
+    bankRepresentative: bankDetails.branchManager,
+    status: latestArchiveRecord?.status ?? "",
+    startDate: latestArchiveRecord?.startDate ?? "",
+    endDate: sumDatesJalali(
+      latestArchiveRecord?.startDate ?? archiveRawData["تاریخ شروع"] ?? archiveRawData["تاریخ شروع قرارداد"] ?? "",
+      latestArchiveRecord?.duration ?? archiveRawData["مدت"] ?? archiveRawData["مدت تسهیلات(به ماه)"] ?? "",
+    ) || latestArchiveRecord?.endDate || "",
+    installmentCount: latestArchiveRecord?.installmentCount ?? "",
+    approvedAmount: latestArchiveRecord?.approvedAmount ?? "",
+    remainingAmount: latestArchiveRecord?.remainingAmount ?? "",
+    type: borrower?.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
+  };
+  const templateData = {
+    ...getTemplateData(templateSource),
+    // Set these after getTemplateData so no merged contract/Excel field can override them.
+    branchName: bankDetails.branchName,
+    branchAddress: bankDetails.branchAddress,
+    bankRepresentative: bankDetails.branchManager,
+  };
 
-  const replacedHtml = replaceTemplate(
-    templateHtml,
-    templateData,
-  );
-
-  // All generated documents share one stylesheet so typography and A4 print
-  // settings stay consistent across contract, request, approval and commitment.
-  const sharedStylePath = path.join(
-    process.cwd(),
-    "templates",
-    "shared",
-    "template.css",
-  );
+  const replacedHtml = replaceTemplate(templateHtml, templateData);
+  const sharedStylePath = path.join(process.cwd(), "templates", "shared", "template.css");
   const sharedStyles = await readFile(sharedStylePath, "utf8");
-  const sharedStyleTag = `<style id="shared-template-styles">${sharedStyles}</style>`;
+  const fontStyle = `<style id="vazirmatn-font">@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"); html, body, body *, table, td, th, input, button { font-family: "Vazirmatn", Tahoma, Arial, sans-serif !important; }</style>`;
+  const a4ContractStyles = template === "contract" ? `
+    <style id="a4-contract-pagination">
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm 42mm;
+        @bottom-center {
+          content: "صفحه " counter(page) " از " counter(pages);
+          font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+          font-size: 9pt;
+          color: #333;
+        }
+      }
+
+      html, body {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #e5e7eb;
+      }
+
+      body.template-morabaha-contract .document {
+        box-sizing: border-box;
+        width: 210mm;
+        max-width: 210mm;
+        min-height: 297mm;
+        margin: 10mm auto;
+        padding: 12mm 15mm 42mm;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+      }
+
+      body.template-morabaha-contract .signature-footer {
+        position: static;
+        display: block;
+        width: 100%;
+        height: 30mm;
+        margin: 12mm 0 0;
+        padding: 0;
+        border: 0;
+        background: #fff;
+      }
+
+      body.template-morabaha-contract .signature-table {
+        display: flex;
+        flex-direction: row;
+        direction: rtl;
+        width: 100%;
+        height: 30mm;
+      }
+
+      body.template-morabaha-contract .signature-cell {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: 30mm;
+        border: 1px solid #222;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      body.template-morabaha-contract .signature-cell.w-20 { width: 20%; }
+      body.template-morabaha-contract .signature-cell.w-60 { width: 60%; }
+
+      body.template-morabaha-contract .signature-title {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 1.5mm 1mm;
+        border-bottom: 1px solid #222;
+        font-size: 8.5pt;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      body.template-morabaha-contract .signature-note {
+        flex: 0 0 auto;
+        min-height: 5mm;
+        margin: 0;
+        padding: 1mm;
+        border-bottom: 1px solid #222;
+        font-size: 8pt;
+        line-height: 1.3;
+      }
+
+      body.template-morabaha-contract .signature {
+        flex: 1 1 auto;
+        min-height: 15mm;
+      }
+
+      @media print {
+        html, body {
+          width: auto !important;
+          background: #fff !important;
+        }
+
+        body.template-morabaha-contract .document {
+          width: auto;
+          max-width: none;
+          min-height: 0;
+          margin: 0;
+          padding: 0 0 42mm;
+          box-shadow: none;
+        }
+
+        body.template-morabaha-contract .signature-footer {
+          position: fixed !important;
+          left: 0;
+          right: 0;
+          bottom: -30mm;
+          width: 100%;
+          height: 30mm;
+          margin: 0;
+          padding: 0;
+          background: #fff;
+          z-index: 1000;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        body.template-morabaha-contract .signature-table {
+          height: 30mm;
+        }
+
+        body.template-morabaha-contract .keep {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+      }
+    </style>` : "";
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
@@ -165,32 +423,17 @@ export default async function TemplatePage({
       : `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">${sharedStyleTag}</head><body>${replacedHtml}</body></html>`;
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "#f3f4f6",
-      }}
-    >
-      <TemplateToolbar
-        backUrl={`/template/${customer.id}`}
-      />
-
-      <main
-        style={{
-          padding: "20px",
-        }}
-      >
+    <div style={{ minHeight: "100vh", background: "#f3f4f6" }}>
+      <TemplateToolbar backUrl={`/template/${contract.id}`} />
+      <main style={{ padding: "20px" }}>
         <iframe
           title={templateDefinition.title}
           srcDoc={generatedHtml}
           className="template-preview-frame"
           style={{
-            display: "block",
-            width: "100%",
-            height: "calc(100vh - 90px)",
-            minHeight: "900px",
-            border: "none",
-            background: "white",
+            display: "block", width: "100%", height: "calc(100vh - 90px)",
+           border: "none", background: "white",
+            overflow: "hidden", boxShadow: "0 0 10px rgba(0, 0, 0, 0.1)",
           }}
         />
       </main>
