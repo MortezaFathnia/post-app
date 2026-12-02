@@ -28,6 +28,9 @@ function getTemplateFolder(contractType: string): string {
     case "DEBT_DISCOUNTING":
       return "debt-discounting";
 
+    case "INTEREST_FREE_LOAN":
+      return "interest-free-loan";
+
     default:
       throw new Error(
         `Unsupported contract type: ${contractType}`,
@@ -70,18 +73,33 @@ export default async function TemplatePage({
     notFound();
   }
 
-  const customer = await prisma.customer.findUnique({
-    where: {
-      id: customerId,
+  // The URL is built with ContractDetails.id (see the template-selection
+  // page), not Customer.id. Load the contract first, then resolve its borrower.
+  const contract = await prisma.contractDetails.findUnique({
+    where: { id: customerId },
+    include: {
+      customer: true,
+      customerLinks: {
+        include: { customer: true },
+      },
     },
   });
+
+  if (!contract) {
+    notFound();
+  }
+
+  const borrowerLink = contract.customerLinks.find(
+    (link) => link.role === "BORROWER",
+  );
+  const customer = borrowerLink?.customer ?? contract.customer;
 
   if (!customer) {
     notFound();
   }
 
   const templateDefinition = getContractTemplate(
-    customer.contractType,
+    contract.contractType,
     template,
   );
 
@@ -90,7 +108,7 @@ export default async function TemplatePage({
   }
 
   const folder = getTemplateFolder(
-    customer.contractType,
+    contract.contractType,
   );
 
   const templatePath = path.join(
@@ -113,7 +131,16 @@ export default async function TemplatePage({
     );
   }
 
-  const templateData = getTemplateData(customer);
+  // Contract fields take precedence, while applicant/person fields come from
+  // the borrower linked to this contract. Keep the existing template mapper.
+  const templateData = getTemplateData({
+    ...customer,
+    ...contract,
+    type: customer.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
+    companyName: customer.companyName,
+    name: customer.name,
+    lastName: customer.lastName,
+  });
 
   const replacedHtml = replaceTemplate(
     templateHtml,
