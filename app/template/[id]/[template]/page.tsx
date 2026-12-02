@@ -291,7 +291,7 @@ export default async function TemplatePage({ params }: PageProps) {
     <style id="a4-contract-pagination">
       @page { size: A4 portrait; margin: 0; }
       html, body { margin: 0 !important; padding: 0 !important; background: #e5e7eb; }
-      body.template-morabaha-contract { direction: rtl; }
+      body.template-morabaha-contract { direction: rtl;display: flex; justify-content:center; }
       body.template-morabaha-contract .document { width: 210mm; margin: 0; padding: 0; background: transparent; }
       body.template-morabaha-contract .a4-page {
         position: relative; box-sizing: border-box; display: flex; flex-direction: column;
