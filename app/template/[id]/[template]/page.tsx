@@ -371,8 +371,8 @@ export default async function TemplatePage({ params }: PageProps) {
         else buildPages();
       })();
     </script>` : "";
-  const paginatedHtml = template === "contract" && /<\\/body\\s*>/i.test(generatedHtml)
-    ? generatedHtml.replace(/<\\/body\\s*>/i, `${paginationScript}</body>`)
+  const paginatedHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
+    ? generatedHtml.replace(/<\/body\s*>/i, `${paginationScript}</body>`)
     : generatedHtml;
 
   return (
