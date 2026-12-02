@@ -78,7 +78,6 @@ export default async function TemplatePage({
   const contract = await prisma.contractDetails.findUnique({
     where: { id: customerId },
     include: {
-      customer: true,
       customerLinks: {
         include: { customer: true },
       },
@@ -89,10 +88,12 @@ export default async function TemplatePage({
     notFound();
   }
 
+  // ContractDetails.customer is not present in the generated Prisma client
+  // used by this project; resolve the applicant through ContractCustomer.
   const borrowerLink = contract.customerLinks.find(
     (link) => link.role === "BORROWER",
   );
-  const customer = borrowerLink?.customer ?? contract.customer;
+  const customer = borrowerLink?.customer;
 
   if (!customer) {
     notFound();
