@@ -11,7 +11,15 @@ export default function TemplateToolbar({
     <div className="template-toolbar">
       <button
         type="button"
-        onClick={() => window.print()}
+        onClick={() => {
+          const previewFrame = document.querySelector<HTMLIFrameElement>(".template-preview-frame");
+          const previewWindow = previewFrame?.contentWindow;
+
+          if (previewWindow) {
+            previewWindow.focus();
+            previewWindow.print();
+          }
+        }}
       >
         چاپ
       </button>
