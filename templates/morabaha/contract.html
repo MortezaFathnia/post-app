@@ -292,20 +292,23 @@
     </p>
 
     <div class="signature-footer">
-      <table aria-label="محل امضای طرفین قرارداد">
-        <tbody>
-          <tr class="signature-footer-headings">
-            <td>محل امضا و مهر بانک</td>
-            <td>محل امضا / مهر متقاضی</td>
-            <td>محل امضا / مهر ضامنین / وثیقه‌گذاران</td>
-          </tr>
-          <tr class="signature-footer-spaces">
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="signature-table d-flex w-100">
+        <div class="signature-cell border w-20 d-flex flex-direction-column text-center">
+          <p class="signature-title border-bottom p-2">محل امضا / مهر بانک</p>
+          <p class="signature-note border-bottom">{{bankRepresentative}}</p>
+          <div class="signature h-20"></div>
+        </div>
+        <div class="signature-cell border w-20 d-flex flex-direction-column text-center">
+          <p class="signature-title border-bottom p-2">محل امضا / مهر متقاضی</p>
+          <p class="signature-note border-bottom">{{applicantName}}</p>
+          <div class="signature h-20"></div>
+        </div>
+        <div class="signature-cell border w-60 d-flex flex-direction-column text-center">
+          <p class="signature-title border-bottom p-2">محل امضا / مهر ضامنین / وثیقه‌گذاران</p>
+          <p class="signature-note b-bottom">{{guarantor1Name}} {{collateralOwnerName}}</p>
+          <div class="signature h-20"></div>
+        </div>
+      </div>
     </div>
   </div>
 
