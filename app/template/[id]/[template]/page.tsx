@@ -301,6 +301,10 @@ export default async function TemplatePage({ params }: PageProps) {
       }
       body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       body.template-morabaha-contract .a4-page-content { min-height: 0; flex: 1 1 auto; overflow: hidden; }
+      body.template-morabaha-contract .a4-page-number {
+        position: absolute; left: 0; right: 0; bottom: 4mm; text-align: center;
+        font-size: 9pt; line-height: 1; color: #333; direction: rtl;
+      }
       body.template-morabaha-contract .signature-footer { position: absolute; left: 15mm; right: 15mm; bottom: 12mm; width: auto; height: 30mm; margin: 0; padding: 0; background: #fff; }
       body.template-morabaha-contract .signature-table { display: flex; flex-direction: row; direction: rtl; width: 100%; height: 30mm; }
       body.template-morabaha-contract .signature-cell { display: flex; flex-direction: column; box-sizing: border-box; height: 30mm; border: 1px solid #222; text-align: center; overflow: hidden; }
@@ -339,6 +343,9 @@ export default async function TemplatePage({ params }: PageProps) {
             content = document.createElement("div"); content.className = "a4-page-content";
             page.appendChild(content);
             if (signature) page.appendChild(signature.cloneNode(true));
+            const pageNumber = document.createElement("div");
+            pageNumber.className = "a4-page-number";
+            page.appendChild(pageNumber);
             doc.appendChild(page);
           };
           const overflow = () => content.scrollHeight > content.clientHeight + 1;
@@ -365,6 +372,9 @@ export default async function TemplatePage({ params }: PageProps) {
               hasChild = true;
               if (overflow()) { part.style.fontSize = "9pt"; part.style.lineHeight = "1.3"; }
             });
+          });
+          doc.querySelectorAll(".a4-page-number").forEach((element, index) => {
+            element.textContent = (index + 1).toLocaleString("fa-IR");
           });
         };
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildPages);
