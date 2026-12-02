@@ -291,7 +291,7 @@ export default async function TemplatePage({ params }: PageProps) {
     <style id="a4-contract-pagination">
       @page {
         size: A4 portrait;
-        margin: 14mm 15mm 19mm;
+        margin: 14mm 15mm 42mm;
         @bottom-center {
           content: "صفحه " counter(page) " از " counter(pages);
           font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
@@ -299,34 +299,67 @@ export default async function TemplatePage({ params }: PageProps) {
           color: #333;
         }
       }
+
       html, body {
         width: 100%;
         margin: 0 !important;
         padding: 0 !important;
         background: #e5e7eb;
       }
+
       body.template-morabaha-contract .document {
         box-sizing: border-box;
         width: 210mm;
         max-width: 210mm;
         min-height: 297mm;
         margin: 10mm auto;
-        padding: 14mm 15mm 22mm;
+        padding: 14mm 15mm 42mm;
         background: #fff;
         box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
       }
+
       body.template-morabaha-contract .signature-footer {
         position: static;
+        width: 100%;
         height: auto;
-        margin-top: 12mm;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        margin: 12mm 0 0;
+        padding: 0;
+        border: 0;
+        background: #fff;
       }
+
+      body.template-morabaha-contract .signature-footer table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 0;
+      }
+
+      body.template-morabaha-contract .signature-footer td {
+        width: 33.333%;
+        border: 1px solid #222;
+        text-align: center;
+        vertical-align: middle;
+        padding: 2mm 1mm;
+        font-size: 9pt;
+        line-height: 1.4;
+      }
+
+      body.template-morabaha-contract .signature-footer-headings td {
+        height: 10mm;
+        font-weight: 700;
+      }
+
+      body.template-morabaha-contract .signature-footer-spaces td {
+        height: 20mm;
+      }
+
       @media print {
         html, body {
-          width: auto;
+          width: auto !important;
           background: #fff !important;
         }
+
         body.template-morabaha-contract .document {
           width: auto;
           max-width: none;
@@ -335,12 +368,34 @@ export default async function TemplatePage({ params }: PageProps) {
           padding: 0;
           box-shadow: none;
         }
+
         body.template-morabaha-contract .signature-footer {
-          position: static;
-          margin-top: 12mm;
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: -30mm;
+          width: 100%;
+          height: 30mm;
+          margin: 0;
+          padding: 0;
+          background: #fff;
+          z-index: 1000;
           break-inside: avoid;
           page-break-inside: avoid;
         }
+
+        body.template-morabaha-contract .signature-footer table {
+          height: 30mm;
+        }
+
+        body.template-morabaha-contract .signature-footer-headings td {
+          height: 10mm;
+        }
+
+        body.template-morabaha-contract .signature-footer-spaces td {
+          height: 20mm;
+        }
+
         body.template-morabaha-contract .keep {
           break-inside: avoid;
           page-break-inside: avoid;
