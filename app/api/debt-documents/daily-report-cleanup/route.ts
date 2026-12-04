@@ -89,12 +89,16 @@ function removePairedReferenceRows(
   for (let index = 1; index < rows.length; index += 1) {
     if (removed.has(index)) continue;
     const description = normalizeText(rows[index]?.[descriptionIndex]);
-    if (!description.includes("وضعیت چک عادی عهده سایر")) continue;
+    // Match the transaction-description row first. normalizeText converts
+    // Arabic Yeh/Kaf variants, so both Persian and Arabic source spellings work.
+    if (!description.includes("تعین وضعیت چک عادی عهده سایر")) continue;
 
     const tokens = numberTokens(rows[index]?.[descriptionIndex]);
-    // The sample description contains //1952/24937353/..., so use the
-    // transaction number following 1952 rather than the bank code itself.
-    const referenceNumber = tokens.find((token) => token !== "1952" && token.length >= 7);
+    // In descriptions such as:
+    // //1952/24937353/ 68088 //1952/24937353/ 68088
+    // the transaction reference is the number immediately after 1952.
+    const bankCodeIndex = tokens.indexOf("1952");
+    const referenceNumber = bankCodeIndex >= 0 ? tokens[bankCodeIndex + 1] : undefined;
     if (!referenceNumber) continue;
 
     const matchingIndex = findReferenceRow(referenceNumber, index);
@@ -108,11 +112,16 @@ function removePairedReferenceRows(
   // Second: pair each populated cheque/slip number with its matching reference.
   for (let index = 1; index < rows.length; index += 1) {
     if (removed.has(index)) continue;
-    const checkNumbers = numberTokens(rows[index]?.[checkIndex]);
+    const checkNumbers = numberTokens(rows[index]?.[checkIndex])
+      .filter((number) => number.length > 0)
+      .sort((a, b) => b.length - a.length);
     if (checkNumbers.length === 0) continue;
 
-    const checkNumber = [...checkNumbers].sort((a, b) => b.length - a.length)[0];
-    const matchingIndex = findReferenceRow(checkNumber, index);
+    // Prefer the longest value in «ش برگه / چک», but try the remaining
+    // numeric tokens too in case the source cell contains a formatted value.
+    const matchingIndex = checkNumbers
+      .map((number) => findReferenceRow(number, index))
+      .find((matchIndex) => matchIndex >= 0) ?? -1;
     if (matchingIndex >= 0) {
       removed.add(index);
       removed.add(matchingIndex);
