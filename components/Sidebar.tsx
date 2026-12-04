@@ -43,6 +43,15 @@ const menuItems = [
   },
   { title: "بایگانی تسهیلات", href: "/dashboard/bayegani", icon: "▣", description: "ورود و ویرایش فایل بایگانی" },
   {
+    title: "ماشین حساب",
+    href: "/dashboard/calculator/loan-installment",
+    icon: "⌗",
+    description: "ابزارهای محاسباتی",
+    children: [
+      { title: "محاسبه اقساط وام", href: "/dashboard/calculator/loan-installment", icon: "∑", description: "محاسبه مبلغ قسط و جدول بازپرداخت" },
+    ],
+  },
+  {
     title: "تنظیمات",
     href: "/dashboard/settings",
     icon: "⚙",
