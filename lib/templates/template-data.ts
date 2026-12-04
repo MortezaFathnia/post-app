@@ -76,10 +76,14 @@ export function getTemplateData(customer: TemplateDataSource) {
     ? (rawFirstInstallmentDate || sumDatesJalali(getTodayDateJalali(), 1))
     : rawFirstInstallmentDate;
   const todayPersianDate = getTodayDateJalali();
-  const contractDate = firstNonEmpty(
+  // Prefer the date imported from the uploaded Excel/archive data.
+  // Some legacy records store "0" for a missing date; never display that sentinel.
+  const contractDate = firstValidDateValue(
     customer.contractDate,
     customer["تاریخ قرارداد"],
     rawDbData["تاریخ قرارداد"],
+    customer["تاریخ"],
+    rawDbData["تاریخ"],
     todayPersianDate,
   );
   const startDate = firstNonEmpty(
