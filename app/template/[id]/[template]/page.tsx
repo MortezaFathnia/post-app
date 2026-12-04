@@ -311,7 +311,7 @@ export default async function TemplatePage({ params }: PageProps) {
   const replacedHtml = replaceTemplate(templateHtml, finalTemplateData);
   const sharedStylePath = path.join(process.cwd(), "templates", "shared", "template.css");
   const sharedStyles = await readFile(sharedStylePath, "utf8");
-  const fontStyle = `<style id="vazirmatn-font">@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"); html, body, body *, table, td, th, input, button { font-family: "Vazirmatn", Tahoma, Arial, sans-serif !important; }</style>`;
+  const fontStyle = `<style id="vazirmatn-font">@font-face { font-family: "Vazirmatn"; src: url("/fonts/webfonts/Vazirmatn[wght].woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; } html, body, body *, table, td, th, input, button { font-family: "Vazirmatn", Tahoma, Arial, sans-serif !important; }</style>`;
   const a4ContractStyles = template === "contract" ? `
     <style id="a4-contract-pagination">
       @page { size: A4 portrait; margin: 0; }
