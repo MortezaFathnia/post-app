@@ -29,6 +29,7 @@ body {
   direction: rtl;
   text-align: right;
   font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-feature-settings: "locl" 1;
   color: #111;
   background: #fff;
   font-synthesis: none;
