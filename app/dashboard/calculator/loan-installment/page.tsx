@@ -34,10 +34,10 @@ const formatAmount = (value: string) => {
   // Support the same shortcut as the checks page: typing 25* means 25,000.
   const normalized = normalizeDigits(value).replace(/,/g, "").replace(/[^0-9*]/g, "");
   const raw = normalized.endsWith("*")
-    ? normalized.slice(0, -1).replace(/\\*/g, "") + "000"
-    : normalized.replace(/\\*/g, "");
-  const clean = raw.replace(/^0+(?=\\d)/, "");
-  return clean ? clean.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",") : "";
+    ? normalized.slice(0, -1).replace(/\*/g, "") + "000"
+    : normalized.replace(/\*/g, "");
+  const clean = raw.replace(/^0+(?=\d)/, "");
+  return clean ? clean.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "";
 };
 
 export default function LoanInstallmentCalculatorPage() {
