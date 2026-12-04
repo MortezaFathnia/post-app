@@ -31,14 +31,18 @@ const numberValue = (value: string, fallback: number) => {
 // Match the amount field on the new-check page: show thousands separators
 // while keeping a clean numeric string for the calculation.
 const formatAmount = (value: string) => {
-  const normalized = normalizeDigits(value).replace(/[^0-9]/g, "");
-  const clean = normalized.replace(/^0+(?=\\d)/, "");
+  // Support the same shortcut as the checks page: typing 25* means 25,000.
+  const normalized = normalizeDigits(value).replace(/,/g, "").replace(/[^0-9*]/g, "");
+  const raw = normalized.endsWith("*")
+    ? normalized.slice(0, -1).replace(/\\*/g, "") + "000"
+    : normalized.replace(/\\*/g, "");
+  const clean = raw.replace(/^0+(?=\\d)/, "");
   return clean ? clean.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",") : "";
 };
 
 export default function LoanInstallmentCalculatorPage() {
   const [mode, setMode] = useState<LoanMode>("standard");
-  const [amount, setAmount] = useState("100000000");
+  const [amount, setAmount] = useState("100,000,000");
   const [annualRate, setAnnualRate] = useState("23");
   const [months, setMonths] = useState("36");
   const [calculated, setCalculated] = useState(true);
