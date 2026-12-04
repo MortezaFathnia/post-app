@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { getContractTemplate } from "@/lib/templates/contract-templates";
 import { getTemplateData } from "@/lib/templates/template-data";
 import { sumDatesJalali } from "@/lib/date/jalali";
+import { calculateEqualInstallment, formatLoanAmount } from "@/lib/finance/loan-calculations";
 
 import TemplateToolbar from "./TemplateToolbar";
 
@@ -283,7 +284,31 @@ export default async function TemplatePage({ params }: PageProps) {
     bankRepresentative: bankDetails.branchManager,
   };
 
-  const replacedHtml = replaceTemplate(templateHtml, templateData);
+  // The Morabaha contract's purchase price is the loan principal (P).
+  // Use the archive approved amount / payable amount only when purchasePrice is absent.
+  const installmentPrincipal =
+    templateData.purchasePrice || templateData.approvedAmount || templateData.payableAmount;
+  const installmentRate = templateData.interestRate;
+  const installmentCount = templateData.installmentCount || templateData.contractDuration || templateData.duration;
+  const installmentCalculation = calculateEqualInstallment(
+    installmentPrincipal,
+    installmentRate,
+    installmentCount,
+  );
+  const finalTemplateData = {
+    ...templateData,
+    installmentAmount: installmentCalculation.installment > 0
+      ? formatLoanAmount(installmentCalculation.installment)
+      : templateData.installmentAmount ?? "",
+    totalRepayment: installmentCalculation.totalRepayment > 0
+      ? formatLoanAmount(installmentCalculation.totalRepayment)
+      : templateData.totalRepayment ?? "",
+    totalInterest: installmentCalculation.totalInterest > 0
+      ? formatLoanAmount(installmentCalculation.totalInterest)
+      : templateData.totalInterest ?? "",
+  };
+
+  const replacedHtml = replaceTemplate(templateHtml, finalTemplateData);
   const sharedStylePath = path.join(process.cwd(), "templates", "shared", "template.css");
   const sharedStyles = await readFile(sharedStylePath, "utf8");
   const fontStyle = `<style id="vazirmatn-font">@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"); html, body, body *, table, td, th, input, button { font-family: "Vazirmatn", Tahoma, Arial, sans-serif !important; }</style>`;
