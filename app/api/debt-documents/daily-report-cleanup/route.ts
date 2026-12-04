@@ -18,24 +18,6 @@ function normalizeHeader(value: unknown): string {
   return normalizeText(value).replace(/\s/g, "");
 }
 
-function amountKey(value: unknown): string | null {
-  if (value === null || value === undefined || String(value).trim() === "") return null;
-  const normalized = String(value)
-    .replace(/[۰-۹٠-٩]/g, (digit) => {
-      const persian = "۰۱۲۳۴۵۶۷۸۹";
-      const arabic = "٠١٢٣٤٥٦٧٨٩";
-      const index = persian.indexOf(digit);
-      return String(index >= 0 ? index : arabic.indexOf(digit));
-    })
-    .replace(/[,٬\s]/g, "")
-    .replace(/[٫]/g, ".");
-  const numeric = Number(normalized);
-  // Ignore zero amounts: in this report, zero is the default empty-side value,
-  // not a meaningful transaction amount to pair with another row.
-  if (!Number.isFinite(numeric) || numeric === 0) return null;
-  return String(numeric);
-}
-
 function findTargetSheet(workbook: XLSX.WorkBook) {
   for (const sheetName of workbook.SheetNames) {
     const rows = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets[sheetName], {
@@ -67,6 +49,82 @@ function findTargetSheet(workbook: XLSX.WorkBook) {
     }
   }
   return null;
+}
+
+function normalizeDigits(value: unknown): string {
+  return String(value ?? "").replace(/[۰-۹٠-٩]/g, (digit) => {
+    const persian = "۰۱۲۳۴۵۶۷۸۹";
+    const arabic = "٠١٢٣٤٥٦٧٨٩";
+    const index = persian.indexOf(digit);
+    return String(index >= 0 ? index : arabic.indexOf(digit));
+  });
+}
+
+function numberTokens(value: unknown): string[] {
+  return normalizeDigits(value).match(/\d+/g) ?? [];
+}
+
+function referenceContainsNumber(value: unknown, number: string): boolean {
+  return numberTokens(value).includes(number);
+}
+
+function removePairedReferenceRows(
+  rows: unknown[][],
+  referenceIndex: number,
+  descriptionIndex: number,
+  checkIndex: number,
+) {
+  const removed = new Set<number>();
+  let removedPairs = 0;
+
+  const findReferenceRow = (number: string, sourceIndex: number): number => {
+    for (let index = 1; index < rows.length; index += 1) {
+      if (index === sourceIndex || removed.has(index)) continue;
+      if (referenceContainsNumber(rows[index]?.[referenceIndex], number)) return index;
+    }
+    return -1;
+  };
+
+  // First: pair the check-status description with its reference-number row.
+  for (let index = 1; index < rows.length; index += 1) {
+    if (removed.has(index)) continue;
+    const description = normalizeText(rows[index]?.[descriptionIndex]);
+    if (!description.includes("وضعیت چک عادی عهده سایر")) continue;
+
+    const tokens = numberTokens(rows[index]?.[descriptionIndex]);
+    // The sample description contains //1952/24937353/..., so use the
+    // transaction number following 1952 rather than the bank code itself.
+    const referenceNumber = tokens.find((token) => token !== "1952" && token.length >= 7);
+    if (!referenceNumber) continue;
+
+    const matchingIndex = findReferenceRow(referenceNumber, index);
+    if (matchingIndex >= 0) {
+      removed.add(index);
+      removed.add(matchingIndex);
+      removedPairs += 1;
+    }
+  }
+
+  // Second: pair each populated cheque/slip number with its matching reference.
+  for (let index = 1; index < rows.length; index += 1) {
+    if (removed.has(index)) continue;
+    const checkNumbers = numberTokens(rows[index]?.[checkIndex]);
+    if (checkNumbers.length === 0) continue;
+
+    const checkNumber = [...checkNumbers].sort((a, b) => b.length - a.length)[0];
+    const matchingIndex = findReferenceRow(checkNumber, index);
+    if (matchingIndex >= 0) {
+      removed.add(index);
+      removed.add(matchingIndex);
+      removedPairs += 1;
+    }
+  }
+
+  return {
+    rows: rows.filter((_, index) => !removed.has(index)),
+    removedRows: removed.size,
+    removedPairs,
+  };
 }
 
 export async function POST(request: NextRequest) {
