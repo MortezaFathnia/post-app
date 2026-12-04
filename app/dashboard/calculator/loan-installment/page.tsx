@@ -15,9 +15,24 @@ type InstallmentRow = {
 const money = (value: number) =>
   new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(Math.round(value));
 
+const normalizeDigits = (value: string) =>
+  value
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+
 const numberValue = (value: string, fallback: number) => {
-  const parsed = Number(value.replace(/,/g, ""));
+  const normalized = normalizeDigits(value).replace(/,/g, "").trim();
+  if (!normalized) return fallback;
+  const parsed = Number(normalized);
   return Number.isFinite(parsed) ? parsed : fallback;
+};
+
+// Match the amount field on the new-check page: show thousands separators
+// while keeping a clean numeric string for the calculation.
+const formatAmount = (value: string) => {
+  const normalized = normalizeDigits(value).replace(/[^0-9]/g, "");
+  const clean = normalized.replace(/^0+(?=\\d)/, "");
+  return clean ? clean.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",") : "";
 };
 
 export default function LoanInstallmentCalculatorPage() {
@@ -102,16 +117,16 @@ export default function LoanInstallmentCalculatorPage() {
           <div className="space-y-5">
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-slate-700">مبلغ وام (تومان)</span>
-              <input inputMode="numeric" type="number" min="1" value={amount} onChange={(event) => { setAmount(event.target.value); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+              <input inputMode="numeric" type="text" min="1" value={amount} onChange={(event) => { setAmount(formatAmount(event.target.value)); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
             </label>
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-slate-700">{mode === "qard" ? "کارمزد سالانه (درصد)" : "نرخ سود سالانه (درصد)"}</span>
-              <input type="number" min="0" max="100" step="0.1" value={annualRate} onChange={(event) => { setAnnualRate(event.target.value); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+              <input type="text" inputMode="decimal" value={annualRate} onChange={(event) => { setAnnualRate(event.target.value); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
               <span className="mt-1 block text-xs text-slate-400">{mode === "qard" ? "کارمزد پیش‌فرض را می‌توانید روی ۴ درصد قرار دهید." : "برای مثال نرخ سود ۲۳ درصد را وارد کنید."}</span>
             </label>
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-slate-700">تعداد اقساط (ماه)</span>
-              <input type="number" min="1" max="600" step="1" value={months} onChange={(event) => { setMonths(event.target.value); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+              <input type="text" inputMode="numeric" value={months} onChange={(event) => { setMonths(event.target.value); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
               <div className="mt-2 flex flex-wrap gap-2">
                 {[12, 24, 36, 48, 60, 120].map((value) => (
                   <button key={value} type="button" onClick={() => { setMonths(String(value)); setCalculated(false); }} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">{value.toLocaleString("fa-IR")} ماه</button>
