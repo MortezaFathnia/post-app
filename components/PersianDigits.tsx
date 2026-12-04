@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useEffect } from "react";
 
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 
@@ -29,7 +29,7 @@ function convertVisibleNumbers(root: Node) {
 }
 
 export default function PersianDigits() {
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!document.body) return;
 
     convertVisibleNumbers(document.body);
