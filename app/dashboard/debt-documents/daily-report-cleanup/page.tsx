@@ -14,6 +14,7 @@ const outputModes = [
   { mode: "fee", label: "فایل کارمزد" },
   { mode: "stamp", label: "فایل تمبر" },
   { mode: "clean", label: "فایل پاکسازی واریز و برداشت" },
+  { mode: "amount-pairs", label: "فایل پاکسازی تطبیق واریز و برداشت" },
 ] as const;
 
 function getDownloadName(disposition: string, fallback: string) {
@@ -38,13 +39,13 @@ async function requestOutput(file: File, mode: (typeof outputModes)[number]["mod
 
   const blob = await response.blob();
   const url = URL.createObjectURL(blob);
-  const fallback = mode === "fee" ? "کارمزد.xlsx" : mode === "stamp" ? "تمبر.xlsx" : "پاکسازی-واریز-برداشت.xlsx";
+  const fallback = mode === "fee" ? "کارمزد.xlsx" : mode === "stamp" ? "تمبر.xlsx" : mode === "amount-pairs" ? "پاکسازی-تطبیق-واریز-برداشت.xlsx" : "پاکسازی-واریز-برداشت.xlsx";
   const fileName = getDownloadName(response.headers.get("Content-Disposition") || "", fallback);
 
   return {
     mode,
     label: outputModes.find((item) => item.mode === mode)?.label || mode,
-    rows: Number(response.headers.get(mode === "clean" ? "X-Remaining-Rows" : "X-Matched-Rows") || 0),
+    rows: Number(response.headers.get(mode === "clean" || mode === "amount-pairs" ? "X-Remaining-Rows" : "X-Matched-Rows") || 0),
     fileName,
     url,
   };
@@ -97,7 +98,7 @@ export default function DailyReportCleanupPage() {
       <header>
         <h1 className="text-2xl font-bold text-slate-900">پاکسازی گزارش روزانه</h1>
         <p className="mt-2 text-sm leading-7 text-slate-500">
-          فایل گزارش روزانه را بارگذاری کنید تا سه خروجی جداگانه دریافت کنید. در «فایل پاکسازی واریز و برداشت»، ابتدا ردیف شرحِ «تعیین وضعیت چک عادی عهده سایر» با ردیف دارای شماره متناظر در «کد مرجع» به‌صورت جفتی حذف می‌شود؛ سپس شماره‌های موجود در ستون «ش برگه / چک» در «کد مرجع» پیدا شده و هر دو ردیف متناظر حذف می‌شوند؛ در پایان تمام ردیف‌هایی که «کد مرجع» آن‌ها شامل «کارمزد» یا «تمبر» است حذف می‌شوند.
+          فایل گزارش روزانه را بارگذاری کنید تا چهار خروجی جداگانه دریافت کنید. در «فایل پاکسازی واریز و برداشت»، ابتدا ردیف شرحِ «تعیین وضعیت چک عادی عهده سایر» با ردیف دارای شماره متناظر در «کد مرجع» به‌صورت جفتی حذف می‌شود؛ سپس شماره‌های موجود در ستون «ش برگه / چک» در «کد مرجع» پیدا شده و هر دو ردیف متناظر حذف می‌شوند؛ در پایان تمام ردیف‌هایی که «کد مرجع» آن‌ها شامل «کارمزد» یا «تمبر» است حذف می‌شوند.
         </p>
       </header>
 
@@ -124,7 +125,7 @@ export default function DailyReportCleanupPage() {
             disabled={!file || loading}
             className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? "در حال تحلیل و ساخت فایل‌ها..." : "تحلیل و ساخت هر سه فایل خروجی"}
+            {loading ? "در حال تحلیل و ساخت فایل‌ها..." : "تحلیل و ساخت هر چهار فایل خروجی"}
           </button>
         </form>
       </section>
