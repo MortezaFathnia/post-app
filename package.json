@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma skills sync || exit 0",
+    "postinstall": "node scripts/copy-vazirmatn-fonts.cjs && (prisma skills sync || exit 0)",
     "normalize:bajeh-code": "node scripts/normalize-bayegani-counters.cjs",
     "normalize:bayegani-data": "node scripts/normalize-bayegani-counters.cjs",
     "dedupe:bayegani": "node scripts/dedupe-bayegani-by-serial.cjs",
