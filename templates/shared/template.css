@@ -258,11 +258,10 @@ header h2 {
 
 .side-text {
   position: absolute;
-  top: 20%;
+  top: 40%;
   left: 3%;
 }
 
 .side-text p {
-  transform: translateY(50%);
   writing-mode: vertical-lr;
 }
