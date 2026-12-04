@@ -39,10 +39,15 @@ export default function LoanInstallmentCalculatorPage() {
       totalInterest = principal * (rate / 100) * (count + 1) / 24;
       installment = (principal + totalInterest) / count;
     } else {
+      // A = P × i × (1 + i)^n / ((1 + i)^n - 1), where i = annualRate / 1200.
+      // This is algebraically identical to P × i / (1 - (1 + i)^(-n)).
+      const growth = Math.pow(1 + monthlyRate, count);
       installment = monthlyRate === 0
         ? principal / count
-        : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -count));
-      totalInterest = installment * count - principal;
+        : principal * monthlyRate * growth / (growth - 1);
+      // N = A × n (total repayment); R = N - P (total interest).
+      const totalRepayment = installment * count;
+      totalInterest = totalRepayment - principal;
     }
 
     let remaining = principal;
