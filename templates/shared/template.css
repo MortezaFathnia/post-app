@@ -246,12 +246,23 @@ img {
   display: block;
 }
 
-.side-text{
-  position:fixed;
-  left:50%;
-  transform:translateX(-50%);
+.side-text {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-header h2{
+header h2 {
   margin: .5rem 0;
+}
+
+.side-text {
+  position: absolute;
+  top: 20%;
+  left: 3%;
+}
+
+.side-text p {
+  transform: translateY(50%);
+  writing-mode: vertical-lr;
 }
