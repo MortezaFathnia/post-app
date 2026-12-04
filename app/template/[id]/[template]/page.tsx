@@ -351,7 +351,7 @@ export default async function TemplatePage({ params }: PageProps) {
       ? replacedHtml.replace(/<body\b/i, `${sharedStyleTag}<body`)
       : `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">${sharedStyleTag}</head><body>${replacedHtml}</body></html>`;
 
-  const paginationScript = template === "contract" ? \`
+  const paginationScript = template === "contract" ? `
     <script id="a4-page-builder">
       (() => {
         const buildPages = () => {
@@ -509,7 +509,7 @@ export default async function TemplatePage({ params }: PageProps) {
           runAfterAssetsReady();
         }
       })();
-    </script>\` : "";
+    </script>` : "";
   const paginatedHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
     ? generatedHtml.replace(/<\/body\s*>/i, `${paginationScript}</body>`)
     : generatedHtml;
