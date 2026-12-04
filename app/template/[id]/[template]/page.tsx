@@ -351,61 +351,165 @@ export default async function TemplatePage({ params }: PageProps) {
       ? replacedHtml.replace(/<body\b/i, `${sharedStyleTag}<body`)
       : `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">${sharedStyleTag}</head><body>${replacedHtml}</body></html>`;
 
-  const paginationScript = template === "contract" ? `
+  const paginationScript = template === "contract" ? \`
     <script id="a4-page-builder">
       (() => {
         const buildPages = () => {
           const doc = document.querySelector("body.template-morabaha-contract .document");
           if (!doc || doc.dataset.paginated === "true") return;
           doc.dataset.paginated = "true";
-          const nodes = Array.from(doc.children);
-          const signature = nodes.find((node) => node.classList.contains("signature-footer"));
-          const blocks = nodes.filter((node) => !node.classList.contains("signature-footer"));
+
+          const originalNodes = Array.from(doc.children);
+          const signature = originalNodes.find((node) => node.classList.contains("signature-footer"));
+          const blocks = originalNodes.filter((node) => !node.classList.contains("signature-footer"));
           doc.replaceChildren();
-          let page, content;
-          const newPage = () => {
-            page = document.createElement("div"); page.className = "a4-page";
-            content = document.createElement("div"); content.className = "a4-page-content";
+
+          let page;
+          let content;
+          const createPage = () => {
+            page = document.createElement("div");
+            page.className = "a4-page";
+            content = document.createElement("div");
+            content.className = "a4-page-content";
             page.appendChild(content);
             if (signature) page.appendChild(signature.cloneNode(true));
-            const pageNumber = document.createElement("div");
-            pageNumber.className = "a4-page-number";
-            page.appendChild(pageNumber);
+            const number = document.createElement("div");
+            number.className = "a4-page-number";
+            page.appendChild(number);
             doc.appendChild(page);
           };
-          const overflow = () => content.scrollHeight > content.clientHeight + 1;
-          const appendBlock = (node) => {
+          const isOverflowing = () => content.scrollHeight > content.clientHeight + 1;
+          const moveToNextPage = () => createPage();
+
+          const appendParagraphInParts = (paragraph) => {
+            const words = (paragraph.textContent || "").trim().split(/\s+/).filter(Boolean);
+            let text = "";
+            words.forEach((word) => {
+              const candidate = text ? text + " " + word : word;
+              const part = paragraph.cloneNode(false);
+              part.textContent = candidate;
+              content.appendChild(part);
+              if (isOverflowing() && text) {
+                content.removeChild(part);
+                moveToNextPage();
+                const nextPart = paragraph.cloneNode(false);
+                nextPart.textContent = word;
+                content.appendChild(nextPart);
+                text = word;
+              } else {
+                text = candidate;
+              }
+              if (isOverflowing()) {
+                part.style.fontSize = "8pt";
+                part.style.lineHeight = "1.25";
+              }
+            });
+          };
+
+          const appendStandalone = (node) => {
             content.appendChild(node);
-            if (overflow() && content.children.length > 1) {
-              content.removeChild(node); newPage(); content.appendChild(node);
+            if (isOverflowing() && content.children.length > 1) {
+              content.removeChild(node);
+              moveToNextPage();
+              content.appendChild(node);
+            }
+            if (isOverflowing() && node.tagName === "P") {
+              content.removeChild(node);
+              appendParagraphInParts(node);
+            } else if (isOverflowing()) {
+              node.style.fontSize = "8.5pt";
+              node.style.lineHeight = "1.25";
             }
           };
-          newPage();
-          blocks.forEach((node) => {
-            if (node.tagName !== "SECTION") { appendBlock(node); return; }
-            let fragment = document.createElement("section"); fragment.className = node.className;
-            let hasChild = false;
-            Array.from(node.childNodes).filter((child) =>
-              child.nodeType === Node.ELEMENT_NODE || (child.nodeType === Node.TEXT_NODE && child.textContent.trim())
-            ).forEach((child) => {
-              const part = child.cloneNode(true); fragment.appendChild(part); content.appendChild(fragment);
-              if (overflow() && hasChild) {
-                fragment.removeChild(part); content.removeChild(fragment); newPage();
-                fragment = document.createElement("section"); fragment.className = node.className;
-                fragment.appendChild(part); content.appendChild(fragment);
+
+          createPage();
+          blocks.forEach((block) => {
+            if (block.tagName !== "SECTION") {
+              appendStandalone(block.cloneNode(true));
+              return;
+            }
+
+            let section = document.createElement("section");
+            section.className = block.className;
+            const children = Array.from(block.childNodes).filter((child) =>
+              child.nodeType === Node.ELEMENT_NODE ||
+              (child.nodeType === Node.TEXT_NODE && child.textContent.trim())
+            );
+
+            children.forEach((child) => {
+              const part = child.cloneNode(true);
+              section.appendChild(part);
+              content.appendChild(section);
+
+              if (isOverflowing() && section.children.length > 1) {
+                section.removeChild(part);
+                if (!section.children.length) content.removeChild(section);
+                moveToNextPage();
+                section = document.createElement("section");
+                section.className = block.className;
+                section.appendChild(part);
+                content.appendChild(section);
               }
-              hasChild = true;
-              if (overflow()) { part.style.fontSize = "9pt"; part.style.lineHeight = "1.3"; }
+
+              if (isOverflowing() && section.children.length === 1 && part.tagName === "P") {
+                content.removeChild(section);
+                section = document.createElement("section");
+                section.className = block.className;
+                const words = (part.textContent || "").trim().split(/\s+/).filter(Boolean);
+                let paragraphText = "";
+                words.forEach((word) => {
+                  const paragraph = part.cloneNode(false);
+                  paragraph.textContent = paragraphText ? paragraphText + " " + word : word;
+                  section.appendChild(paragraph);
+                  content.appendChild(section);
+                  if (isOverflowing() && paragraphText) {
+                    section.removeChild(paragraph);
+                    if (!section.children.length) content.removeChild(section);
+                    moveToNextPage();
+                    section = document.createElement("section");
+                    section.className = block.className;
+                    const nextParagraph = part.cloneNode(false);
+                    nextParagraph.textContent = word;
+                    section.appendChild(nextParagraph);
+                    content.appendChild(section);
+                    paragraphText = word;
+                  } else {
+                    paragraphText = paragraph.textContent;
+                  }
+                  if (isOverflowing()) {
+                    paragraph.style.fontSize = "8pt";
+                    paragraph.style.lineHeight = "1.25";
+                  }
+                });
+              } else if (isOverflowing() && section.children.length === 1) {
+                part.style.fontSize = "8.5pt";
+                part.style.lineHeight = "1.25";
+              }
             });
           });
+
           doc.querySelectorAll(".a4-page-number").forEach((element, index) => {
             element.textContent = (index + 1).toLocaleString("fa-IR");
           });
         };
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildPages);
-        else buildPages();
+
+        const runAfterAssetsReady = () => {
+          const images = Array.from(document.images);
+          Promise.all(images.map((img) => img.complete ? Promise.resolve() : new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          }))).then(() => {
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildPages);
+            else buildPages();
+          });
+        };
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", runAfterAssetsReady, { once: true });
+        } else {
+          runAfterAssetsReady();
+        }
       })();
-    </script>` : "";
+    </script>\` : "";
   const paginatedHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
     ? generatedHtml.replace(/<\/body\s*>/i, `${paginationScript}</body>`)
     : generatedHtml;
