@@ -243,3 +243,7 @@ img {
   left:50%;
   transform:translateX(-50%);
 }
+
+header h2{
+  margin: .5rem 0;
+}
