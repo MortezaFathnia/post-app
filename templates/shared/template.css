@@ -237,3 +237,9 @@ img {
   width: 120px;
   display: block;
 }
+
+.side-text{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+}
