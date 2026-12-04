@@ -114,7 +114,7 @@ function normalizeDigits(value: unknown): string {
 }
 
 function numberTokens(value: unknown): string[] {
-  return normalizeDigits(value).match(/\\d+/g) ?? [];
+  return normalizeDigits(value).match(/\d+/g) ?? [];
 }
 
 function referenceContainsNumber(value: unknown, number: string): boolean {
@@ -145,8 +145,8 @@ function removePairedReferenceRows(
     if (!description.includes("وضعیت چک عادی عهده سایر")) continue;
 
     const rawDescription = normalizeDigits(rows[index]?.[descriptionIndex]);
-    const embeddedReference = rawDescription.match(/\\/\\/\\s*1952\\s*\\/\\s*(\\d+)/)?.[1];
-    const referenceNumber = embeddedReference || numberTokens(rawDescription).find((token) => token !== "1952");
+    const tokens = numberTokens(rawDescription);
+    const referenceNumber = tokens.find((token) => token !== "1952" && token.length >= 7);
     if (!referenceNumber) continue;
 
     const matchingIndex = findReferenceRow(referenceNumber, index);
@@ -163,7 +163,7 @@ function removePairedReferenceRows(
     const checkNumbers = numberTokens(rows[index]?.[checkIndex]);
     if (checkNumbers.length === 0) continue;
 
-    const checkNumber = checkNumbers[0];
+    const checkNumber = [...checkNumbers].sort((a, b) => b.length - a.length)[0];
     const matchingIndex = findReferenceRow(checkNumber, index);
     if (matchingIndex >= 0) {
       removed.add(index);
@@ -210,7 +210,7 @@ export async function POST(request: NextRequest) {
       const expectedReference = mode === "fee" ? "کارمزد" : "تمبر";
       const matched = target.rows.filter((row, index) => {
         if (index === 0) return true;
-        return normalizeText(row[target.referenceIndex]) === expectedReference;
+        return normalizeText(row[target.referenceIndex]).includes(expectedReference);
       });
       matchedRows = Math.max(0, matched.length - 1);
       outputRows = matched;
