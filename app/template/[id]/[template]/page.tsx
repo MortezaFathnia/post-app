@@ -493,12 +493,24 @@ export default async function TemplatePage({ params }: PageProps) {
           });
         };
 
+        const convertVisibleDigitsToPersian = () => {
+          const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const parentTag = node.parentElement?.tagName;
+            if (parentTag === "SCRIPT" || parentTag === "STYLE" || parentTag === "NOSCRIPT") continue;
+            node.textContent = (node.textContent || "").replace(/[0-9]/g, (digit) => persianDigits[Number(digit)]);
+          }
+        };
+
         const runAfterAssetsReady = () => {
           const images = Array.from(document.images);
           Promise.all(images.map((img) => img.complete ? Promise.resolve() : new Promise((resolve) => {
             img.addEventListener("load", resolve, { once: true });
             img.addEventListener("error", resolve, { once: true });
           }))).then(() => {
+            convertVisibleDigitsToPersian();
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildPages);
             else buildPages();
           });
