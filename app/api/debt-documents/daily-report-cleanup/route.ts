@@ -58,6 +58,11 @@ function findTargetSheet(workbook: XLSX.WorkBook) {
         referenceIndex: headers.indexOf("کدمرجع"),
         depositIndex: headers.indexOf("واریز"),
         withdrawalIndex: headers.indexOf("برداشت"),
+        descriptionIndex: headers.findIndex((header) => header === "شرح" || header.includes("شرح")),
+        checkIndex: headers.findIndex((header) => {
+          const compact = header.replace(/[\\/‌]/g, "");
+          return compact === "شبرگهچک" || compact === "شمارهبرگهچک" || compact === "برگهچک";
+        }),
       };
     }
   }
@@ -99,6 +104,77 @@ function removeMatchedAmounts(rows: unknown[][], depositIndex: number, withdrawa
 }
 
 
+function normalizeDigits(value: unknown): string {
+  return String(value ?? "").replace(/[۰-۹٠-٩]/g, (digit) => {
+    const persian = "۰۱۲۳۴۵۶۷۸۹";
+    const arabic = "٠١٢٣٤٥٦٧٨٩";
+    const index = persian.indexOf(digit);
+    return String(index >= 0 ? index : arabic.indexOf(digit));
+  });
+}
+
+function numberTokens(value: unknown): string[] {
+  return normalizeDigits(value).match(/\\d+/g) ?? [];
+}
+
+function referenceContainsNumber(value: unknown, number: string): boolean {
+  return numberTokens(value).includes(number);
+}
+
+function removePairedReferenceRows(
+  rows: unknown[][],
+  referenceIndex: number,
+  descriptionIndex: number,
+  checkIndex: number,
+) {
+  const removed = new Set<number>();
+  let removedPairs = 0;
+
+  const findReferenceRow = (number: string, sourceIndex: number): number => {
+    for (let index = 1; index < rows.length; index += 1) {
+      if (index === sourceIndex || removed.has(index)) continue;
+      if (referenceContainsNumber(rows[index]?.[referenceIndex], number)) return index;
+    }
+    return -1;
+  };
+
+  // Pass 1: match the check-status description to its transaction reference.
+  for (let index = 1; index < rows.length; index += 1) {
+    if (removed.has(index)) continue;
+    const description = normalizeText(rows[index]?.[descriptionIndex]);
+    if (!description.includes("وضعیت چک عادی عهده سایر")) continue;
+
+    const rawDescription = normalizeDigits(rows[index]?.[descriptionIndex]);
+    const embeddedReference = rawDescription.match(/\\/\\/\\s*1952\\s*\\/\\s*(\\d+)/)?.[1];
+    const referenceNumber = embeddedReference || numberTokens(rawDescription).find((token) => token !== "1952");
+    if (!referenceNumber) continue;
+
+    const matchingIndex = findReferenceRow(referenceNumber, index);
+    if (matchingIndex >= 0) {
+      removed.add(index);
+      removed.add(matchingIndex);
+      removedPairs += 1;
+    }
+  }
+
+  // Pass 2: match every populated cheque/slip number to its reference row.
+  for (let index = 1; index < rows.length; index += 1) {
+    if (removed.has(index)) continue;
+    const checkNumbers = numberTokens(rows[index]?.[checkIndex]);
+    if (checkNumbers.length === 0) continue;
+
+    const checkNumber = checkNumbers[0];
+    const matchingIndex = findReferenceRow(checkNumber, index);
+    if (matchingIndex >= 0) {
+      removed.add(index);
+      removed.add(matchingIndex);
+      removedPairs += 1;
+    }
+  }
+
+  return { rows: rows.filter((_, index) => !removed.has(index)), removedRows: removed.size, removedPairs };
+}
+
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
@@ -139,24 +215,36 @@ export async function POST(request: NextRequest) {
       matchedRows = Math.max(0, matched.length - 1);
       outputRows = matched;
     } else {
-      // Remove rows whose کد مرجع value is exactly تمبر or کارمزد.
-      // Then compare each row's واریز with برداشت in subsequent rows.
-      // If a later row has the same amount, remove both matched rows.
-      const rowsWithoutFeeAndStampMatches = target.rows.filter((row, index) => {
+      if (target.descriptionIndex < 0 || target.checkIndex < 0) {
+        return NextResponse.json(
+          { success: false, error: "برای فایل پاکسازی، ستون‌های «شرح» و «ش برگه / چک» نیز باید در فایل وجود داشته باشند." },
+          { status: 400 },
+        );
+      }
+
+      // 1) Remove the check-status description row and the row whose reference
+      // contains the transaction number embedded after //1952/.
+      // 2) Match populated «ش برگه / چک» values against «کد مرجع» and remove
+      // both rows for each match.
+      const pairedResult = removePairedReferenceRows(
+        target.rows,
+        target.referenceIndex,
+        target.descriptionIndex,
+        target.checkIndex,
+      );
+
+      // 3) After paired-reference cleanup, remove every row whose reference
+      // contains «کارمزد» or «تمبر» (not just exact-cell matches).
+      const rowsWithoutFeeAndStamp = pairedResult.rows.filter((row, index) => {
         if (index === 0) return true;
         const referenceValue = normalizeText(row[target.referenceIndex]);
-        return referenceValue !== "تمبر" && referenceValue !== "کارمزد";
+        return !referenceValue.includes("کارمزد") && !referenceValue.includes("تمبر");
       });
 
-      const result = removeMatchedAmounts(
-        rowsWithoutFeeAndStampMatches,
-        target.depositIndex,
-        target.withdrawalIndex,
-      );
-      outputRows = result.rows;
-      removedRows = result.removedRows;
-      removedPairs = result.removedPairs;
-      matchedRows = Math.max(0, target.rows.length - rowsWithoutFeeAndStampMatches.length);
+      outputRows = rowsWithoutFeeAndStamp;
+      removedRows = pairedResult.removedRows + (pairedResult.rows.length - rowsWithoutFeeAndStamp.length);
+      removedPairs = pairedResult.removedPairs;
+      matchedRows = pairedResult.rows.length - rowsWithoutFeeAndStamp.length;
     }
 
     workbook.Sheets[target.sheetName] = XLSX.utils.aoa_to_sheet(outputRows);
