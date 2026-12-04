@@ -361,7 +361,11 @@ export default async function TemplatePage({ params }: PageProps) {
 
           const originalNodes = Array.from(doc.children);
           const signature = originalNodes.find((node) => node.classList.contains("signature-footer"));
-          const blocks = originalNodes.filter((node) => !node.classList.contains("signature-footer"));
+          const sideText = originalNodes.find((node) => node.classList.contains("side-text"));
+          const blocks = originalNodes.filter((node) =>
+            !node.classList.contains("signature-footer") &&
+            !node.classList.contains("side-text")
+          );
           doc.replaceChildren();
 
           let page;
@@ -372,6 +376,11 @@ export default async function TemplatePage({ params }: PageProps) {
             content = document.createElement("div");
             content.className = "a4-page-content";
             page.appendChild(content);
+            if (sideText) {
+              const pageSideText = sideText.cloneNode(true);
+              pageSideText.classList.add("a4-page-side-text");
+              page.appendChild(pageSideText);
+            }
             if (signature) page.appendChild(signature.cloneNode(true));
             const number = document.createElement("div");
             number.className = "a4-page-number";
