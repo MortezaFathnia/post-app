@@ -93,12 +93,13 @@ function removePairedReferenceRows(
     // Arabic Yeh/Kaf variants, so both Persian and Arabic source spellings work.
     if (!description.includes("تعین وضعیت چک عادی عهده سایر")) continue;
 
-    const tokens = numberTokens(rows[index]?.[descriptionIndex]);
-    // In descriptions such as:
-    // //1952/24937353/ 68088 //1952/24937353/ 68088
-    // the transaction reference is the number immediately after 1952.
-    const bankCodeIndex = tokens.indexOf("1952");
-    const referenceNumber = bankCodeIndex >= 0 ? tokens[bankCodeIndex + 1] : undefined;
+    // Extract the reference number from the slash-delimited bank reference,
+    // regardless of the bank code (for example //1952/24937353/ or
+    // //030030/976017/). The second segment is the reference to match in
+    // «کد مرجع», not the trailing check/transaction number.
+    const normalizedDescription = normalizeDigits(rows[index]?.[descriptionIndex]);
+    const referenceMatch = normalizedDescription.match(/\/{1,2}\d+\/(\d+)\//);
+    const referenceNumber = referenceMatch?.[1];
     if (!referenceNumber) continue;
 
     const matchingIndex = findReferenceRow(referenceNumber, index);
