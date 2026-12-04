@@ -3,7 +3,7 @@ import * as XLSX from "xlsx";
 
 export const runtime = "nodejs";
 
-type OutputMode = "fee" | "stamp" | "clean";
+type OutputMode = "fee" | "stamp" | "clean" | "amount-pairs";
 
 function normalizeText(value: unknown): string {
   return String(value ?? "")
@@ -66,6 +66,52 @@ function numberTokens(value: unknown): string[] {
 
 function referenceContainsNumber(value: unknown, number: string): boolean {
   return numberTokens(value).includes(number);
+}
+
+function normalizeAmount(value: unknown): string | null {
+  if (value === null || value === undefined || value === "") return null;
+  const normalized = normalizeDigits(value)
+    .replace(/[٬,\s]/g, "")
+    .replace(/[^0-9.\-]/g, "");
+  if (!normalized || normalized === "-" || normalized === ".") return null;
+  const amount = Number(normalized);
+  return Number.isFinite(amount) && amount !== 0 ? String(amount) : null;
+}
+
+function removeEqualDepositWithdrawalPairs(
+  rows: unknown[][],
+  depositIndex: number,
+  withdrawalIndex: number,
+) {
+  const removed = new Set<number>();
+  let removedPairs = 0;
+
+  // Each non-zero deposit is paired with one different row having the same
+  // withdrawal amount. Each row can participate in only one pair.
+  for (let depositRow = 1; depositRow < rows.length; depositRow += 1) {
+    if (removed.has(depositRow)) continue;
+    const depositAmount = normalizeAmount(rows[depositRow]?.[depositIndex]);
+    if (!depositAmount) continue;
+
+    const withdrawalRow = rows.findIndex((row, index) =>
+      index > 0 &&
+      index !== depositRow &&
+      !removed.has(index) &&
+      normalizeAmount(row?.[withdrawalIndex]) === depositAmount
+    );
+
+    if (withdrawalRow >= 0) {
+      removed.add(depositRow);
+      removed.add(withdrawalRow);
+      removedPairs += 1;
+    }
+  }
+
+  return {
+    rows: rows.filter((_, index) => !removed.has(index)),
+    removedRows: removed.size,
+    removedPairs,
+  };
 }
 
 function removePairedReferenceRows(
@@ -149,7 +195,7 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
-    if (!["fee", "stamp", "clean"].includes(mode)) {
+    if (!["fee", "stamp", "clean", "amount-pairs"].includes(mode)) {
       return NextResponse.json({ success: false, error: "نوع خروجی نامعتبر است." }, { status: 400 });
     }
 
@@ -176,6 +222,15 @@ export async function POST(request: NextRequest) {
       });
       matchedRows = Math.max(0, matched.length - 1);
       outputRows = matched;
+    } else if (mode === "amount-pairs") {
+      const pairedAmounts = removeEqualDepositWithdrawalPairs(
+        target.rows,
+        target.depositIndex,
+        target.withdrawalIndex,
+      );
+      outputRows = pairedAmounts.rows;
+      removedRows = pairedAmounts.removedRows;
+      removedPairs = pairedAmounts.removedPairs;
     } else {
       if (target.descriptionIndex < 0 || target.checkIndex < 0) {
         return NextResponse.json(
@@ -212,7 +267,7 @@ export async function POST(request: NextRequest) {
     workbook.Sheets[target.sheetName] = XLSX.utils.aoa_to_sheet(outputRows);
     const output = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
     const baseName = file.name.replace(/\.(xlsx|xls)$/i, "");
-    const suffix = mode === "fee" ? "کارمزد" : mode === "stamp" ? "تمبر" : "پاکسازی-واریز-برداشت";
+    const suffix = mode === "fee" ? "کارمزد" : mode === "stamp" ? "تمبر" : mode === "amount-pairs" ? "پاکسازی-تطبیق-واریز-برداشت" : "پاکسازی-واریز-برداشت";
     const outputName = `${baseName}-${suffix}.xlsx`;
     const remainingRows = Math.max(0, outputRows.length - 1);
 
