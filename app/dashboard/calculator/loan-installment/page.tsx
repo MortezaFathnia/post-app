@@ -95,7 +95,7 @@ export default function LoanInstallmentCalculatorPage() {
     };
   }, [amount, annualRate, months, durationDays, mode]);
 
-  const valid = result.principal > 0 && result.count > 0;
+  const valid = result.principal > 0 && (mode === "due" ? numberValue(durationDays, 0) > 0 : result.count > 0);
 
   return (
     <div dir="rtl" className="space-y-6">
