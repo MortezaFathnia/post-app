@@ -192,7 +192,7 @@ export default function LoanInstallmentCalculatorPage() {
         </div>
       </section>
 
-      {valid && calculated && (
+      {mode !== "due" && valid && calculated && (
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
