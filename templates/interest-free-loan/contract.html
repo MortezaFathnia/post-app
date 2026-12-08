@@ -2,38 +2,177 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>قرارداد قرض الحسنه</title>
-  <link rel="stylesheet" href="../shared/template.css">
 </head>
-<body class="loan-contract">
-  <!--
-    Interest-free loan contract template.
-    Keep all presentation rules in ../shared/template.css.
-    Replace the page-content placeholders with the exact text and layout
-    from the source contract PDF; do not add a template-specific stylesheet.
-  -->
-  <main class="contract-document">
-    <section class="paper" data-page="1">
-      <div class="content">
-        <h1>قرارداد قرض الحسنه</h1>
-        <p><!-- متن صفحه اول قرارداد از فایل PDF در این قسمت قرار می‌گیرد. --></p>
+<body class="template-morabaha-contract">
+  <div class="document">
+    <div class="header">
+      <h2 class="bismillah d-flex align-items-center justify-content-center text-bold">بسمه تعالی</h2>
+      <div class="logo-container d-flex align-items-center justify-content-center">
+        <img src="/logo.svg" alt="لوگو پست بانک ایران" class="logo">
       </div>
-      <div class="signatures" aria-label="امضاها">
-        <div>امضای قرض‌دهنده</div>
-        <div>امضای قرض‌گیرنده</div>
-        <div>امضای شهود</div>
+      <div class="meta d-flex flex-direction-column ml-2 align-items-end">
+        <p>تاریخ: {{contractDate}}</p>
+        <p>شماره: {{contractNumber}}</p>
       </div>
-      <div class="page-number">۱</div>
+      <div class="title-container position-relative d-flex flex-direction-column align-items-center justify-content-center">
+        <h1 class="text-center">«قرارداد قرض الحسنه»</h1>
+        <div class="stamp">جای تمبر</div>
+      </div>
+    </div>
+
+    <section class="contract-info">
+      <header><h2>ماده -1 طرفین قرارداد:</h2></header>
+      <p>این قرارداد بر اساس قانون عملیات بانکی بدون ربا (بهره) مصوب 8/6/1362 مجلس شورای اسلامی و اصلاحات بعدی آن و نیز آیین‌نامه‌ها، دستورالعمل‌ها و بخشنامه‌های ابلاغی از سوی بانک مرکزی جمهوری اسلامی ایران، بین امضاکنندگان زیر منعقد می‌گردد:</p>
+      <p>الف- <span class="field">{{bankName}}</span> شعبه <span class="field">{{branchCode}}</span> <span class="field">{{branchName}}</span> به نشانی <span class="field">{{branchAddress}}</span> کد پستی <span class="field">{{branchPostalCode}}</span> شماره تماس ثابت <span class="field">{{branchPhone}}</span> با نمایندگی آقای/خانم <span class="field">{{bankRepresentative}}</span> که از این پس در این قرارداد بانک/مؤسسه اعتباری نامیده می‌شود.</p>
+      <p>ب- (در صورتی‌که متقاضی شخص حقیقی باشد) آقای/خانم <span class="field">{{applicantName}}</span> فرزند <span class="field">{{fatherName}}</span> تاریخ تولد <span class="field">{{birthDate}}</span> شماره شناسنامه <span class="field">{{birthCertificateNumber}}</span> محل صدور <span class="field">{{birthPlace}}</span> شماره سریال شناسنامه <span class="field">{{birthCertificateSerial}}</span> کد ملی/شماره اختصاصی اتباع خارجی/شماره گذرنامه <span class="field">{{nationalCode}}</span> کد اقتصادی <span class="field">{{economicCode}}</span> به نشانی <span class="field">{{address}}</span> کد پستی <span class="field">{{postalCode}}</span> شماره تماس ثابت <span class="field">{{landline}}</span> شماره تلفن همراه <span class="field">{{mobile}}</span> پست الکترونیک <span class="field">{{email}}</span> که از این پس در این قرارداد قرض‌گیرنده نامیده می‌شود.</p>
+      <p>(در صورتی‌که متقاضی شخص حقوقی باشد) شرکت <span class="field">{{companyName}}</span> ثبت شده به شماره <span class="field">{{registrationNumber}}</span> تاریخ <span class="field">{{registrationDate}}</span> اداره ثبت شرکت‌های <span class="field">{{registrationOffice}}</span> کد اقتصادی <span class="field">{{companyEconomicCode}}</span> شناسه ملی <span class="field">{{companyNationalId}}</span> با امضای آقای/خانم <span class="field">{{companySigner1}}</span> فرزند <span class="field">{{companySigner1Father}}</span> شماره شناسنامه <span class="field">{{companySigner1BirthCertificate}}</span> تاریخ تولد <span class="field">{{companySigner1BirthDate}}</span> کد ملی <span class="field">{{companySigner1NationalCode}}</span> به عنوان <span class="field">{{companySigner1Role}}</span> و آقای/خانم <span class="field">{{companySigner2}}</span> فرزند <span class="field">{{companySigner2Father}}</span> شماره شناسنامه <span class="field">{{companySigner2BirthCertificate}}</span> تاریخ تولد <span class="field">{{companySigner2BirthDate}}</span> کد ملی <span class="field">{{companySigner2NationalCode}}</span> به عنوان <span class="field">{{companySigner2Role}}</span> شرکت و با مهر شرکت طبق آگهی شماره <span class="field">{{companyNoticeNumber}}</span> روزنامه رسمی شماره <span class="field">{{companyGazetteNumber}}</span> مورخ <span class="field">{{companyGazetteDate}}</span> به نشانی <span class="field">{{companyAddress}}</span> کد پستی <span class="field">{{companyPostalCode}}</span> شماره تماس ثابت <span class="field">{{companyLandline}}</span> شماره تلفن همراه <span class="field">{{companyMobile}}</span> پست الکترونیک <span class="field">{{companyEmail}}</span> که از این پس در این قرارداد متقاضی نامیده می‌شود.</p>
+      <h2>ج ـ ضامن/ضامنین:</h2>
+      <p>(در صورتی‌که ضامن/ضامنین شخص حقیقی باشد)</p>
+      <p>آقای/خانم <span class="field">{{guarantor1Name}}</span> فرزند <span class="field">{{guarantor1FatherName}}</span> تاریخ تولد <span class="field">{{guarantor1BirthDate}}</span> شماره شناسنامه <span class="field">{{guarantor1BirthCertificate}}</span> محل صدور <span class="field">{{guarantor1BirthPlace}}</span> شماره سریال شناسنامه <span class="field">{{guarantor1BirthCertificateSerial}}</span> کد ملی <span class="field">{{guarantor1NationalCode}}</span> به نشانی <span class="field">{{guarantor1Address}}</span> کد پستی <span class="field">{{guarantor1PostalCode}}</span> شماره تماس ثابت <span class="field">{{guarantor1Landline}}</span> شماره تلفن همراه <span class="field">{{guarantor1Mobile}}</span> پست الکترونیک <span class="field">{{guarantor1Email}}</span>.</p>
+      <p>آقای/خانم <span class="field">{{guarantor2Name}}</span> فرزند <span class="field">{{guarantor2FatherName}}</span> تاریخ تولد <span class="field">{{guarantor2BirthDate}}</span> شماره شناسنامه <span class="field">{{guarantor2BirthCertificate}}</span> محل صدور <span class="field">{{guarantor2BirthPlace}}</span> شماره سریال شناسنامه <span class="field">{{guarantor2BirthCertificateSerial}}</span> کد ملی <span class="field">{{guarantor2NationalCode}}</span> به نشانی <span class="field">{{guarantor2Address}}</span> کد پستی <span class="field">{{guarantor2PostalCode}}</span> شماره تماس ثابت <span class="field">{{guarantor2Landline}}</span> شماره تلفن همراه <span class="field">{{guarantor2Mobile}}</span> پست الکترونیک <span class="field">{{guarantor2Email}}</span>.</p>
+      <p>آقای/خانم <span class="field">{{guarantor3Name}}</span> فرزند <span class="field">{{guarantor3FatherName}}</span> تاریخ تولد <span class="field">{{guarantor3BirthDate}}</span> شماره شناسنامه <span class="field">{{guarantor3BirthCertificate}}</span> محل صدور <span class="field">{{guarantor3BirthPlace}}</span> شماره سریال شناسنامه <span class="field">{{guarantor3BirthCertificateSerial}}</span> کد ملی <span class="field">{{guarantor3NationalCode}}</span> به نشانی <span class="field">{{guarantor3Address}}</span> کد پستی <span class="field">{{guarantor3PostalCode}}</span> شماره تماس ثابت <span class="field">{{guarantor3Landline}}</span> شماره تلفن همراه <span class="field">{{guarantor3Mobile}}</span> پست الکترونیک <span class="field">{{guarantor3Email}}</span>.</p>
+      <p>(در صورتی که ضامن/ضامنین شخص حقوقی باشد) شرکت <span class="field">{{guarantorCompanyName}}</span> ثبت شده به شماره <span class="field">{{guarantorCompanyRegistrationNumber}}</span> اداره ثبت شرکت‌های <span class="field">{{guarantorCompanyRegistrationOffice}}</span> کد اقتصادی <span class="field">{{guarantorCompanyEconomicCode}}</span> شناسه ملی <span class="field">{{guarantorCompanyNationalId}}</span> با امضای <span class="field">{{guarantorCompanySigners}}</span> و با مهر شرکت طبق آگهی شماره <span class="field">{{guarantorCompanyNoticeNumber}}</span> روزنامه رسمی شماره <span class="field">{{guarantorCompanyGazetteNumber}}</span> مورخ <span class="field">{{guarantorCompanyGazetteDate}}</span> به نشانی <span class="field">{{guarantorCompanyAddress}}</span> کد پستی <span class="field">{{guarantorCompanyPostalCode}}</span> شماره تماس ثابت <span class="field">{{guarantorCompanyLandline}}</span> شماره تلفن همراه <span class="field">{{guarantorCompanyMobile}}</span> پست الکترونیک <span class="field">{{guarantorCompanyEmail}}</span>.</p>
+      <p>تبصره- نشانی، پست الکترونیک و تلفن‌های بانک/مؤسسه اعتباری، قرض‌گیرنده و ضامن/ضامنین همان موارد مندرج در این ماده است. چنانچه یکی از اشخاص مزبور نشانی، پست الکترونیک و تلفن‌های خود را تغییر دهد باید موضوع را به صورت کتبی به طرف‌های دیگر ابلاغ کند. تا وقتی که تغییر موارد فوق کتباً به طرف دیگر ابلاغ نشده باشد، کلیه مکاتبات و مراسلات و ابلاغیه‌ها و اخطاریه‌های اجرایی و غیره، حسب مورد از طریق شماره تلفن (پیامک)، پست الکترونیک و نشانی که در این ماده قید شده است، ارسال می‌شود و ابلاغ‌شده تلقی می‌گردد.</p>
     </section>
-    <section class="paper" data-page="2"><div class="content"><!-- محتوای صفحه دوم قرارداد --></div><div class="page-number">۲</div></section>
-    <section class="paper" data-page="3"><div class="content"><!-- محتوای صفحه سوم قرارداد --></div><div class="page-number">۳</div></section>
-    <section class="paper" data-page="4"><div class="content"><!-- محتوای صفحه چهارم قرارداد --></div><div class="page-number">۴</div></section>
-    <section class="paper" data-page="5"><div class="content"><!-- محتوای صفحه پنجم قرارداد --></div><div class="page-number">۵</div></section>
-    <section class="paper" data-page="6"><div class="content"><!-- محتوای صفحه ششم قرارداد --></div><div class="page-number">۶</div></section>
-    <section class="paper" data-page="7"><div class="content"><!-- محتوای صفحه هفتم قرارداد --></div><div class="page-number">۷</div></section>
-    <section class="paper" data-page="8"><div class="content"><!-- محتوای صفحه هشتم قرارداد --></div><div class="page-number">۸</div></section>
-    <section class="paper" data-page="9"><div class="content"><!-- محتوای صفحه نهم قرارداد --></div><div class="page-number">۹</div></section>
-  </main>
+
+    <section class="contract-terms">
+      <h2>ماده -2 موضوع قرارداد</h2>
+      <p>موضوع این قرارداد عبارت است از: <span class="field">{{facilityDescription}}</span> <span class="field">{{useOfFunds}}</span>.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -3 مدت قرض الحسنه</h2>
+      <p>مدت قرض‌الحسنه موضوع این قرارداد از تاریخ انعقاد <span class="field">{{contractDuration}}</span> ماه می‌باشد.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -4 مبلغ و نحوه بازپرداخت</h2>
+      <p>کل قرض‌الحسنه اعطایی موضوع قرارداد، مبلغ (به عدد) <span class="field">{{loanAmount}}</span> ریال (به حروف) <span class="field">{{loanAmountWords}}</span> و کارمزد متعلقه معادل <span class="field">{{interestRate}}</span> درصد نسبت به مانده قرض‌الحسنه اعطایی موضوع این قرارداد در سال می‌باشد که قرض‌گیرنده قبول و تعهد نمود بدهی خود بابت اصل تسهیلات و کارمزد متعلقه را در <span class="field">{{installmentCount}}</span> قسط، در قبال قبض رسید، طبق ضوابط ابلاغی بانک مرکزی جمهوری اسلامی ایران به بانک/مؤسسه اعتباری بپردازد. سررسید اولین قسط، روز <span class="field">{{firstInstallmentDate}}</span> و سررسید اقساط بعدی به فاصله <span class="field">{{installmentInterval}}</span> از سررسید قسط قبل خواهد بود.</p>
+      <p>قرض‌گیرنده همچنین متعهد گردید در سررسید آخرین قسط، آنچه از بدهی، هزینه‌ها و مطالبات مندرج در این قرارداد بر ذمه وی باقی مانده باشد، یک‌جا به بانک/مؤسسه اعتباری پرداخت و تسویه نماید. قرض‌گیرنده ضمن اقرار به دریافت قرض‌الحسنه، متعهد گردید تمامی مبلغ دریافتی را برای موضوع ماده (2) این قرارداد مصرف نماید.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -5 دفاتر و صورت‌حساب‌های بانک</h2>
+      <p>دفاتر و صورت‌حساب‌های بانک/مؤسسه اعتباری در هر مورد معتبر است. تشخیص تخلف از هر یک از شرایط و تعهدات این قرارداد با بانک/مؤسسه اعتباری بوده و مورد قبول قرض‌گیرنده می‌باشد. دفاتر و صورت‌حساب‌های بانک/مؤسسه اعتباری از نظر اعلام به مراجع قضایی و یا دفاتر اسناد رسمی و ادارات و دوایر اجرای ثبت جهت صدور اجرائیه یا محاسبات بعدی در جریان عملیات اجرایی در هر مورد ملاک عمل می‌باشد.</p>
+      <p>تبصره -1 مفاد این ماده نافی حق اعتراض قرض‌گیرنده در مراجع ذی‌صلاح نمی‌باشد.</p>
+      <p>تبصره -2 طرفین توافق نمودند هرگونه اشتباه در محاسبات بانک/مؤسسه اعتباری قابل برگشت بوده و ضمن قبول محاسبات اصلاحی، نسبت به تنظیم و اصلاح اسناد و اوراق مربوطه اقدام نمایند.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -6 تخلف از شرایط قرارداد و حال شدن دیون</h2>
+      <p>قرض‌گیرنده اظهار نمود از مقررات و ضوابط بانک/مؤسسه اعتباری در خصوص تسهیلات قرض‌الحسنه مطلع گردیده و حائز شرایط دریافت تسهیلات می‌باشد. در صورتی که به تشخیص بانک/مؤسسه اعتباری، قرض‌گیرنده از مفاد این قرارداد از جمله هرگونه معامله ناقله تحت هر عنوان نسبت به عین مورد وثیقه این قرارداد تخطی نموده و یا تسهیلات را خارج از موضوع قرارداد مصرف نموده باشد، بانک/مؤسسه اعتباری می‌تواند مانده مطالبات را به دین حال تبدیل نماید. چنانچه قرض‌گیرنده اقساط مذکور در ماده (4) را در سررسید مقرر پرداخت ننماید، باقی‌مانده اقساط حسب ضوابط ابلاغی از سوی بانک مرکزی جمهوری اسلامی ایران تبدیل به دین حال شده و بانک/مؤسسه اعتباری حق مطالبه تمامی طلب خود را از قرض‌گیرنده به صورت یک‌جا خواهد داشت.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -7 وجه التزام تأخیر تأدیه دین</h2>
+      <p>قرض‌گیرنده متعهد گردید در صورت تخطی از مفاد این قرارداد از جمله هرگونه معامله ناقله تحت هر عنوان نسبت به عین مورد وثیقه این قرارداد و یا استفاده از تسهیلات موضوع این قرارداد به نحو غیرمجاز، حسب مورد از تاریخ سررسید اقساط یا تبدیل دیون به دین حال تا تاریخ تسویه بدهی، علاوه بر وجوه تأدیه‌نشده خود، مبلغی به عنوان وجه التزام تأخیر تأدیه دین معادل <span class="field">{{latePaymentRate}}</span> درصد طبق دستورالعمل محاسباتی زیر برای هر سال به بانک/مؤسسه اعتباری پرداخت نماید.</p>
+      <div class="loan-box text-center">
+        <p>وجه التزام تأخیر تأدیه دین = مانده اصل بدهی × نرخ وجه التزام × مدت تأخیر (به روز) ÷ ۳۶۵۰۰</p>
+      </div>
+      <p>تبصره- مانده اصل بدهی مندرج در دستورالعمل محاسباتی این ماده عبارت است از مانده اصل قرض‌الحسنه اعطایی بانک/مؤسسه اعتباری به علاوه کارمزد متعلقه معوقی که از سوی قرض‌گیرنده به بانک/مؤسسه اعتباری پرداخت نگردیده است.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -8 اطلاع‌رسانی به ضامنین و وثیقه‌گذاران</h2>
+      <p>بانک/مؤسسه اعتباری پس از گذشت حداکثر دو ماه از سررسید هر یک از اقساط و عدم بازپرداخت آن‌ها توسط قرض‌گیرنده و یا بلافاصله پس از حال شدن دیون قرض‌گیرنده باید موضوع را از طریق نشانی مندرج در ماده (1) این قرارداد و اصلاحیه‌های اعلامی احتمالی، به اطلاع ضامن/ضامنین و وثیقه‌گذار/گذاران برساند. در غیر این صورت، اخذ وجه التزام تأخیر تأدیه دین مذکور در ماده (7) از ضامن/ضامنین و وثیقه‌گذار/گذاران امکان‌پذیر نخواهد بود.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -9 تعهد ضامنین</h2>
+      <p>ضامن/ضامنین با علم و اطلاع و وقوف کامل راجع به مندرجات این قرارداد و کمیت و کیفیت تعهدات قرض‌گیرنده منفرداً، مشترکاً و متضامناً، انجام کلیه تعهدات و پرداخت بدهی‌هایی که در ارتباط با انجام موضوع این قرارداد به عهده قرض‌گیرنده است را تعهد نمودند و بانک/مؤسسه اعتباری به استناد این قرارداد حق دارد علاوه بر مراجعه به قرض‌گیرنده، به هر یک از ضامنین، منفرداً و یا مشترکاً مراجعه و ایفای تعهدات قرارداد را مطالبه و وجوه متعلقه را وصول نماید.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -10 هزینه‌های اجرایی و قضایی</h2>
+      <p>هرگاه بانک/مؤسسه اعتباری برای وصول مطالبات خود درخواست صدور اجرائیه نماید و حکم به نفع بانک/مؤسسه اعتباری صادر شود، پرداخت کلیه هزینه‌های اجرایی و مبلغی معادل آیین‌نامه تعرفه حق‌الوکاله در امور اجرایی و همچنین در صورتی که بانک/مؤسسه اعتباری ناگزیر از توسل به اقدامات قضایی گردد، هزینه‌های قضایی و دادرسی و حق‌الوکاله وکیل یا نماینده قضایی و خسارات از هر جهت (طبق تشخیص و اعلام بانک/مؤسسه اعتباری) بر ذمه قرض‌گیرنده بوده که علاوه بر انجام سایر تعهدات، ملزم به پرداخت آن می‌باشد.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -11 تضمین حسن انجام تعهدات و وثیقه</h2>
+      <p>به منظور تضمین حسن انجام تعهدات ناشی از این قرارداد، موارد مشروحه ذیل (مشخصات کامل وثیقه مأخوذه ذکر گردد) توسط قرض‌گیرنده و یا وثیقه‌گذار/گذاران ارائه و در وثیقه بانک/مؤسسه اعتباری مستقر می‌گردد:</p>
+      <div class="loan-box">
+        <p>نوع وثیقه: <span class="field">{{collateralType}}</span></p>
+        <p>مشخصات و شرح وثیقه: <span class="field">{{collateralDescription}}</span></p>
+        <p>ارزش وثایق: <span class="field">{{collateralValue}}</span></p>
+        <p>ارزش ترهین وثایق: <span class="field">{{pledgedCollateralValue}}</span></p>
+        <p>اموال غیرمنقول: <span class="field">{{realEstateCollateral}}</span> ـ اوراق بهادار: <span class="field">{{securitiesCollateral}}</span> ـ بیمه وثایق: <span class="field">{{insuredCollateral}}</span></p>
+        <p>چک: <span class="field">{{checkCollateral}}</span> ـ سایر موارد: <span class="field">{{otherCollateral}}</span> ـ سپرده بلندمدت: <span class="field">{{depositCollateral}}</span> ـ سفته: <span class="field">{{promissoryCollateral}}</span></p>
+        <p>ضمانت‌نامه: <span class="field">{{guaranteeCollateral}}</span> ـ کالا: <span class="field">{{goodsCollateral}}</span> ـ نقدی: <span class="field">{{cashCollateral}}</span></p>
+      </div>
+      <p>توسط قرض‌گیرنده و یا وثیقه‌گذار/گذاران (در صورتی که شخص حقیقی باشد) آقای/خانم <span class="field">{{collateralOwnerName}}</span> فرزند <span class="field">{{collateralOwnerFatherName}}</span> تاریخ تولد <span class="field">{{collateralOwnerBirthDate}}</span> شماره شناسنامه <span class="field">{{collateralOwnerBirthCertificate}}</span> محل صدور <span class="field">{{collateralOwnerBirthPlace}}</span> شماره سریال شناسنامه <span class="field">{{collateralOwnerBirthCertificateSerial}}</span> کد ملی <span class="field">{{collateralOwnerNationalCode}}</span> به نشانی <span class="field">{{collateralOwnerAddress}}</span> کد پستی <span class="field">{{collateralOwnerPostalCode}}</span> شماره تماس ثابت <span class="field">{{collateralOwnerLandline}}</span> شماره تلفن همراه <span class="field">{{collateralOwnerMobile}}</span> پست الکترونیک <span class="field">{{collateralOwnerEmail}}</span>.</p>
+      <p>(در صورتی که شخص حقوقی باشد) شرکت <span class="field">{{collateralCompanyName}}</span> ثبت شده به شماره <span class="field">{{collateralCompanyRegistrationNumber}}</span> اداره ثبت شرکت‌های <span class="field">{{collateralCompanyRegistrationOffice}}</span> کد اقتصادی <span class="field">{{collateralCompanyEconomicCode}}</span> شناسه ملی <span class="field">{{collateralCompanyNationalId}}</span> با امضای <span class="field">{{collateralCompanySigners}}</span> و با مهر شرکت طبق آگهی شماره <span class="field">{{collateralCompanyNoticeNumber}}</span> روزنامه رسمی شماره <span class="field">{{collateralCompanyGazetteNumber}}</span> مورخ <span class="field">{{collateralCompanyGazetteDate}}</span> به نشانی <span class="field">{{collateralCompanyAddress}}</span> کد پستی <span class="field">{{collateralCompanyPostalCode}}</span> شماره تماس ثابت <span class="field">{{collateralCompanyLandline}}</span> شماره تلفن همراه <span class="field">{{collateralCompanyMobile}}</span> پست الکترونیک <span class="field">{{collateralCompanyEmail}}</span>.</p>
+      <p>در وثیقه بانک/مؤسسه اعتباری مستقر گردید. قبض و اقباض در خصوص مورد وثیقه مندرج در این ماده به عمل آمد و حسب مورد مجدداً به طور صحیح و سالم تحویل مالک یا مالکین داده شد.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -12 بیمه مورد وثیقه</h2>
+      <p>قرض‌گیرنده تعهد نمود که حسب مورد در صورت تقاضای بانک/مؤسسه اعتباری، هر آنچه مورد وثیقه قرار می‌گیرد را پس از امضای قرارداد حاضر و در مدت آن، همه‌ساله به مبلغی که مورد موافقت بانک/مؤسسه اعتباری باشد، در برابر آتش‌سوزی، انفجار، زلزله، سیل، صاعقه و سایر خطرات مرتبطی که بانک/مؤسسه اعتباری تعیین می‌کند، نزد یکی از شرکت‌های بیمه مجاز، به هزینه خود و به نفع بانک/مؤسسه اعتباری بیمه نماید و بیمه‌نامه را بلادرنگ به بانک/مؤسسه اعتباری تسلیم کند. همچنین پانزده روز قبل از انقضای مدت بیمه، مدارک تجدید بیمه را به بانک/مؤسسه اعتباری ارائه دهد. در صورتی که قرض‌گیرنده تعهدات خود را به شرح فوق انجام ندهد بانک/مؤسسه اعتباری می‌تواند وثایق را وکالتاً از طرف قرض‌گیرنده به هزینه خود بیمه و مبلغ هزینه‌شده را از قرض‌گیرنده مطالبه یا به حساب وی منظور نماید. بدیهی است وکالت مذکور نافی تعهدات و مسئولیت‌های قرض‌گیرنده نخواهد بود. ضمناً قرض‌گیرنده مکلف است در صورت بروز خسارات به موارد بیمه‌شده، سریعاً به بیمه‌گر و بانک/مؤسسه اعتباری اطلاع دهد.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -13 صدور اجرائیه</h2>
+      <p>در صورتی که به تشخیص بانک/مؤسسه اعتباری، قرض‌گیرنده و یا وثیقه‌گذار/گذاران و یا ضامن/ضامنین از مفاد این قرارداد تخلف نمایند، بانک/مؤسسه اعتباری می‌تواند نسبت به صدور اجرائیه جهت وصول مطالبات خود به طرفیت هر یک از اشخاص یادشده اقدام نماید.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -14 تعهدات مالک یا مالکین مورد وثیقه</h2>
+      <p>مالک یا مالکین مورد وثیقه، ضمن اعلام و اقرار به این که تاکنون نسبت به عین مورد وثیقه هیچ‌گونه معامله‌ای انجام نداده‌اند، متعهد و ملتزم گردیدند که:</p>
+      <p>14-1- از هرگونه معامله ناقله تحت هر عنوان نسبت به عین مورد وثیقه خودداری نمایند.</p>
+      <p>14-2- بدون موافقت بانک/مؤسسه اعتباری در مورد وثیقه تغییری ایجاد ننمایند و از انجام هر اقدامی که موجب نقصان بهای موارد وثیقه باشد خودداری نمایند.</p>
+      <p>14-3- در صورتی که در مورد وثیقه علاوه بر مستحدثات، تأسیسات و تجهیزات فعلی، مستحدثات و تأسیسات و تجهیزات دیگری اضافه شود، جزء موارد وثیقه خواهد بود.</p>
+      <p>14-4- در صورتی که قبل از فک این سند تمام یا قسمتی از موارد وثیقه در معرض اجرای طرح‌های مؤسسات و شرکت‌های دولتی و شهرداری و امثال آن قرار گیرد، بانک/مؤسسه اعتباری، قائم‌مقام و یا وکیل بلاعزل و یا وصی بعد از فوت مالک یا مالکین مورد وثیقه است که تمامی تشریفات قانونی را انجام دهد و با امضای اسناد و دفاتر مربوط، وجوهی را که از طرف مؤسسه ذی‌ربط در قبال تملک تمام یا قسمتی از موارد وثیقه پرداخت خواهد شد، به صورت نقدی یا قسطی دریافت کند و پس از احتساب و کسر هزینه‌های متعلقه، مطالبات خود را از محل باقیمانده وجه وصول نماید. هرگاه بهای ملک در صندوق ثبت یا دادگستری سپرده شده باشد، بانک/مؤسسه اعتباری حق دریافت وجوه سپرده را به میزان هزینه‌های متعلقه و مطالبات خود خواهد داشت. در صورتی که وجوه وصول‌شده و یا موارد وثیقه موضوع این بند، تکافوی مطالبات بانک/مؤسسه اعتباری را ننماید، قرض‌گیرنده متعهد گردید کلیه بدهی‌های خود را بنا به تشخیص بانک/مؤسسه اعتباری فوراً بپردازد.</p>
+      <p>14-5- هرگونه نقل و انتقال قبلی نسبت به منافع مورد وثیقه (ولو این که ضمن سند عادی باشد) را کتباً به اطلاع بانک/مؤسسه اعتباری رسانده و نیز قبل از انتقال منافع مورد وثیقه تحت هر عنوان، از بانک/مؤسسه اعتباری تأییدیه اخذ نمایند.</p>
+      <p>14-6- در صورتی که مورد وثیقه به تملک بانک/مؤسسه اعتباری درآید، محل مورد وثیقه را تخلیه و تحویل بانک/مؤسسه اعتباری نمایند. در غیر این صورت به استناد مفاد این قرارداد و نیز سند انتقال اجرایی، بانک/مؤسسه اعتباری می‌تواند از طریق ادارات ثبت اسناد و املاک، مورد انتقال را تخلیه و تصرف نماید.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -15 وکالت‌های تفویضی</h2>
+      <p>کلیه وکالت‌های تفویضی به بانک/مؤسسه اعتباری و نیز تمامی شرایط قرارداد حاضر، برای طرفین معین است و با سلب حق عزل و ضم وکیل و امین و غیره و سلب حق اجرای مورد وکالت توسط موکل می‌باشد.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -16 انتقال مطالبات و تضمینات</h2>
+      <p>قرض‌گیرنده و وثیقه‌گذار/گذاران قبول نمودند در صورتی که بانک/مؤسسه اعتباری به منظور رونق بازار ثانویه مطالبات رهنی، مطالبات این قرارداد را به اشخاص دیگر منتقل کند، تضمینات و وثایق این قرارداد به تعهدات لاحق نیز منتقل شده و کماکان بابت تعهدات انتقال‌یافته در رهن و وثیقه باقی باشد.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -17 هزینه‌های ثبت قرارداد</h2>
+      <p>کلیه هزینه‌های مربوط به ثبت قرارداد حاضر از جمله حق‌الثبت و حق‌التحریر، بدون حق رجوع به بانک/مؤسسه اعتباری، کلاً به عهده قرض‌گیرنده است.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -18 ارائه اطلاعات به شرکت سنجش اعتبار</h2>
+      <p>قرض‌گیرنده و ضامن/ضامنین قبول نمودند بانک/مؤسسه اعتباری می‌تواند هرگونه داده و اطلاعات ایشان را در اختیار شرکت سنجش اعتبار مورد تأیید بانک مرکزی جمهوری اسلامی ایران قرار دهد.</p>
+    </section>
+
+    <section class="contract-terms">
+      <h2>ماده -19 اعتبار و نسخ قرارداد</h2>
+      <p>این قرارداد بر اساس توافق طرفین و بر طبق ماده ۱۵ قانون عملیات بانکی بدون ربا (بهره) و اصلاحات و الحاقات قانونی آن و ماده (۷) قانون تسهیل اعطای تسهیلات بانکی و کاهش هزینه‌های طرح و تسریع در اجرای طرح‌های تولیدی و افزایش منابع مالی و کارآیی بانک‌ها در حکم سند رسمی و لازم‌الاجرا بوده و تابع مفاد آیین‌نامه اجرای مفاد اسناد رسمی لازم‌الاجرا می‌باشد و تمامی امضاکنندگان قبول نمودند که کلیه مندرجات قرارداد را پذیرفته و نسبت به آن هیچ‌گونه اختلافی ندارند و قرض‌گیرنده، ضامن/ضامنین و وثیقه‌گذار/گذاران حق هرگونه ایراد و اعتراضی را نسبت به مفاد قرارداد و نیز نسبت به اقدامات اجرایی بانک/مؤسسه اعتباری برای وصول مطالبات خود و ایفای تعهدات قرض‌گیرنده در هر مرحله از عملیات اجرایی، از خود سلب و اسقاط نمودند.</p>
+      <p>این قرارداد در 19 ماده و 4 تبصره و در <span class="field">{{copyCount}}</span> نسخه تنظیم و به رؤیت کامل بانک/مؤسسه اعتباری، قرض‌گیرنده، ضامن/ضامنین و وثیقه‌گذار/گذاران رسید و ایشان ضمن اقرار به اطلاع و آگاهی کامل از مفاد این قرارداد و پذیرش تبعات حقوقی و قانونی ناشی از آن، به امضای تمامی صفحات آن مبادرت نمودند و یک نسخه از این قرارداد به هر یک از آنها تسلیم گردید.</p>
+    </section>
+
+    <div class="side-text"><p>ماه/سال-000د000ب-نمونه 2512</p></div>
+    <div class="signature-footer">
+      <div class="signature-table d-flex w-100">
+        <div class="signature-cell border w-20 d-flex flex-direction-column text-center">
+          <p class="signature-title border-bottom p-2">محل امضا و مهر بانک / مؤسسه اعتباری</p>
+          <p class="signature-note border-bottom">{{bankRepresentative}}</p>
+          <div class="signature"></div>
+        </div>
+        <div class="signature-cell border w-20 d-flex flex-direction-column text-center">
+          <p class="signature-title border-bottom p-2">محل امضا / مهر قرض‌گیرنده</p>
+          <p class="signature-note border-bottom">{{applicantName}}</p>
+          <div class="signature"></div>
+        </div>
+        <div class="signature-cell border w-60 d-flex flex-direction-column text-center">
+          <p class="signature-title border-bottom p-2">محل امضا / مهر ضامنین / وثیقه‌گذاران</p>
+          <p class="signature-note border-bottom">{{guarantor1Name}} ـ {{guarantor2Name}} ـ {{guarantor3Name}}</p>
+          <div class="signature"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
