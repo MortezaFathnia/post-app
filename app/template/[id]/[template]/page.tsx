@@ -208,9 +208,6 @@ export default async function TemplatePage({ params }: PageProps) {
       Landline: customer.landline ?? "",
       Mobile: customer.mobile ?? "",
       Email: "",
-      // Additional fields used by the full Qard-al-Hasanah agreement.
-      BirthCertificateSerialNumber: customer.birthCertificateSerial ?? "",
-      EconomicCode: customer.companyEconomicCode ?? "",
 
     };
     for (const [field, value] of Object.entries(fields)) {
@@ -280,8 +277,9 @@ export default async function TemplatePage({ params }: PageProps) {
     remainingAmount: latestArchiveRecord?.remainingAmount ?? "",
     type: borrower?.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
   };
+  const baseTemplateData = getTemplateData(templateSource);
   const templateData = {
-    ...getTemplateData(templateSource),
+    ...baseTemplateData,
     // Shared bank and borrower values are explicit so source-sheet data cannot override linked records.
     branchName: bankDetails.branchName,
     branchAddress: bankDetails.branchAddress,
@@ -290,7 +288,7 @@ export default async function TemplatePage({ params }: PageProps) {
     loanAmount: contract.facilityAmount || latestArchiveRecord?.approvedAmount || contract.purchasePrice || contract.payableAmount || archiveRawData["مبلغ تسهیلات"] || archiveRawData["مبلغ اصل تسهیلات"] || "",
     contractDuration: contract.contractDuration || latestArchiveRecord?.duration || archiveRawData["مدت"] || archiveRawData["مدت تسهیلات(به ماه)"] || "",
     installmentInterval: contract.installmentInterval || archiveRawData["فاصله اقساط"] || archiveRawData["فاصله اقساط مبادله ای"] || "یک ماه",
-    firstInstallmentDate: contract.firstQardInstallmentDate || templateData.firstInstallmentDate || "",
+    firstInstallmentDate: contract.firstQardInstallmentDate || baseTemplateData.firstInstallmentDate || "",
     loanAmountWords: contract.salePriceWords || archiveRawData["مبلغ به حروف"] || "",
     collateralType: contract.collateralType || archiveRawData["نوع وثیقه"] || "",
     collateralDescription: contract.collateralDescription || archiveRawData["مشخصات وثیقه"] || "",
