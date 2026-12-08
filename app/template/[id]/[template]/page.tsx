@@ -278,10 +278,40 @@ export default async function TemplatePage({ params }: PageProps) {
   };
   const templateData = {
     ...getTemplateData(templateSource),
-    // Set these after getTemplateData so no merged contract/Excel field can override them.
+    // Shared bank and borrower values are explicit so source-sheet data cannot override linked records.
     branchName: bankDetails.branchName,
     branchAddress: bankDetails.branchAddress,
     bankRepresentative: bankDetails.branchManager,
+    contractNumber: contract.contractNumber || contract.contractReference || latestArchiveRecord?.facilityNumber || contract.facilityNumber || "",
+    loanAmount: contract.facilityAmount || latestArchiveRecord?.approvedAmount || contract.purchasePrice || contract.payableAmount || archiveRawData["مبلغ تسهیلات"] || archiveRawData["مبلغ اصل تسهیلات"] || "",
+    contractDuration: contract.contractDuration || latestArchiveRecord?.duration || archiveRawData["مدت"] || archiveRawData["مدت تسهیلات(به ماه)"] || "",
+    installmentInterval: contract.installmentInterval || archiveRawData["فاصله اقساط"] || archiveRawData["فاصله اقساط مبادله ای"] || "یک ماه",
+    loanAmountWords: contract.salePriceWords || archiveRawData["مبلغ به حروف"] || "",
+    collateralType: contract.collateralType || archiveRawData["نوع وثیقه"] || "",
+    collateralDescription: contract.collateralDescription || archiveRawData["مشخصات وثیقه"] || "",
+    collateralValue: contract.collateralValue || archiveRawData["ارزش وثایق"] || "",
+    collateralOwnerName: borrowerFullName,
+    collateralOwnerFatherName: borrower?.fatherName ?? "",
+    collateralOwnerBirthDate: borrower?.birthDate ?? "",
+    collateralOwnerBirthCertificate: borrower?.birthCertificateNumber ?? "",
+    collateralOwnerBirthPlace: borrower?.birthPlace ?? "",
+    collateralOwnerBirthCertificateSerial: borrower?.birthCertificateSerial ?? "",
+    collateralOwnerNationalCode: borrower?.nationalCode ?? "",
+    collateralOwnerAddress: borrower?.address ?? borrower?.residence ?? "",
+    collateralOwnerPostalCode: borrower?.postalCode ?? "",
+    collateralOwnerLandline: borrower?.landline ?? "",
+    collateralOwnerMobile: borrower?.mobile ?? "",
+    pledgedCollateralValue: archiveRawData["ارزش ترهین وثایق"] ?? "",
+    realEstateCollateral: archiveRawData["اموال غیرمنقول"] ?? "",
+    securitiesCollateral: archiveRawData["اوراق بهادار"] ?? "",
+    insuredCollateral: archiveRawData["بیمه وثایق"] ?? "",
+    checkCollateral: archiveRawData["چک"] ?? "",
+    otherCollateral: archiveRawData["سایر موارد"] ?? "",
+    depositCollateral: archiveRawData["سپرده بلند مدت"] ?? "",
+    promissoryCollateral: archiveRawData["سفته"] ?? "",
+    guaranteeCollateral: archiveRawData["ضمانت نامه"] ?? "",
+    goodsCollateral: archiveRawData["کالا"] ?? "",
+    cashCollateral: archiveRawData["نقدی"] ?? "",
   };
 
   // The Morabaha contract's purchase price is the loan principal (P).
