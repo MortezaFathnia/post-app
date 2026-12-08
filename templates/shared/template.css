@@ -201,6 +201,14 @@ img {
   border-style: solid;
 }
 
+.position-relative {
+  position: relative;
+}
+
+.position-absolute {
+  position: absolute;
+}
+
 .border-1 {
   border-width: 1px;
 }
@@ -265,4 +273,12 @@ header h2 {
 
 .side-text p {
   writing-mode: vertical-lr;
+}
+
+.stamp {
+  left: 15px;
+  top: 10px;
+  padding: 40px 10px;
+  border: 1px solid;
+  position: absolute;
 }
