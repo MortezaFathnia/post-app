@@ -213,6 +213,18 @@ export default async function TemplatePage({ params }: PageProps) {
     for (const [field, value] of Object.entries(fields)) {
       guarantorData[`guarantor${slot}${field}`] = value;
     }
+    if (customer.personType === "حقوقی" && !guarantorData.guarantorCompanyName) {
+      guarantorData.guarantorCompanyName = customer.companyName ?? "";
+      guarantorData.guarantorCompanyRegistrationNumber = customer.registrationNumber ?? "";
+      guarantorData.guarantorCompanyRegistrationDate = customer.registrationDate ?? "";
+      guarantorData.guarantorCompanyRegistrationOffice = customer.registrationOffice ?? "";
+      guarantorData.guarantorCompanyEconomicCode = customer.companyEconomicCode ?? "";
+      guarantorData.guarantorCompanyNationalId = customer.companyNationalId ?? "";
+      guarantorData.guarantorCompanyAddress = customer.address ?? customer.residence ?? "";
+      guarantorData.guarantorCompanyPostalCode = customer.postalCode ?? "";
+      guarantorData.guarantorCompanyLandline = customer.landline ?? "";
+      guarantorData.guarantorCompanyMobile = customer.mobile ?? "";
+    }
   });
   const borrowerFullName = borrower
     ? ([borrower.name, borrower.lastName].filter(Boolean).join(" ").trim() || borrower.companyName || "")
@@ -293,6 +305,10 @@ export default async function TemplatePage({ params }: PageProps) {
     collateralType: contract.collateralType || archiveRawData["نوع وثیقه"] || "",
     collateralDescription: contract.collateralDescription || archiveRawData["مشخصات وثیقه"] || "",
     collateralValue: contract.collateralValue || archiveRawData["ارزش وثایق"] || "",
+    companyAddress: borrower?.address ?? borrower?.residence ?? "",
+    companyPostalCode: borrower?.postalCode ?? "",
+    companyLandline: borrower?.landline ?? "",
+    companyMobile: borrower?.mobile ?? "",
     collateralOwnerName: borrowerFullName,
     collateralOwnerFatherName: borrower?.fatherName ?? "",
     collateralOwnerBirthDate: borrower?.birthDate ?? "",
