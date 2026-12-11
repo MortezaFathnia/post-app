@@ -81,3 +81,50 @@ export function calculateSimpleInterest(
   const days = Math.max(0, parseLoanNumber(daysValue));
   return (principal * annualRate * days) / 365;
 }
+
+
+const PERSIAN_NUMBER_UNITS = [
+  "", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه",
+];
+const PERSIAN_NUMBER_TEENS = [
+  "ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده",
+];
+const PERSIAN_NUMBER_TENS = [
+  "", "", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود",
+];
+const PERSIAN_NUMBER_HUNDREDS = [
+  "", "یکصد", "دویست", "سیصد", "چهارصد", "پانصد", "ششصد", "هفتصد", "هشتصد", "نهصد",
+];
+
+/** Converts a non-negative integer to Persian words. */
+export function numberToPersianWords(value: unknown): string {
+  let number = Math.floor(Math.max(0, parseLoanNumber(value)));
+  if (number === 0) return "صفر";
+  if (!Number.isSafeInteger(number)) return "";
+
+  const scales = ["", "هزار", "میلیون", "میلیارد", "تریلیون"];
+  const groups: string[] = [];
+  while (number > 0 && groups.length < scales.length) {
+    const group = number % 1000;
+    number = Math.floor(number / 1000);
+    if (!group) {
+      groups.unshift("");
+      continue;
+    }
+    const parts: string[] = [];
+    const hundreds = Math.floor(group / 100);
+    const remainder = group % 100;
+    if (hundreds) parts.push(PERSIAN_NUMBER_HUNDREDS[hundreds]);
+    if (remainder >= 10 && remainder < 20) {
+      parts.push(PERSIAN_NUMBER_TEENS[remainder - 10]);
+    } else {
+      const tens = Math.floor(remainder / 10);
+      const units = remainder % 10;
+      if (tens) parts.push(PERSIAN_NUMBER_TENS[tens]);
+      if (units) parts.push(PERSIAN_NUMBER_UNITS[units]);
+    }
+    const scale = scales[groups.length] || "";
+    groups.unshift([...parts, scale].filter(Boolean).join(" و "));
+  }
+  return groups.filter(Boolean).join(" و ");
+}
