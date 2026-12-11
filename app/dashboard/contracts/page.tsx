@@ -49,10 +49,33 @@ function formatUploadDate(date: Date) {
   }).format(date);
 }
 
-export default async function ContractsPage() {
+type ContractsPageProps = {
+  searchParams: Promise<{ page?: string; pageSize?: string }>;
+};
+
+export default async function ContractsPage({ searchParams }: ContractsPageProps) {
+  const query = await searchParams;
+  const requestedPage = Math.max(1, Number.parseInt(query.page ?? "1", 10) || 1);
+  const allowedPageSizes = [10, 20, 50, 100];
+  const pageSize = allowedPageSizes.includes(Number(query.pageSize))
+    ? Number(query.pageSize)
+    : 20;
+  const totalContracts = await prisma.contractDetails.count({
+    where: { creationSource: "EXCEL" },
+  });
+  const totalPages = Math.max(1, Math.ceil(totalContracts / pageSize));
+  const page = Math.min(requestedPage, totalPages);
+  const firstRecord = totalContracts === 0 ? 0 : (page - 1) * pageSize + 1;
+  const lastRecord = Math.min(page * pageSize, totalContracts);
+  const visiblePages = Array.from(
+    { length: Math.min(3, totalPages) },
+    (_, index) => Math.max(1, Math.min(page - 1, totalPages - 2)) + index,
+  );
   const contracts = await prisma.contractDetails.findMany({
     where: { creationSource: "EXCEL" },
     orderBy: { createdAt: "desc" },
+    skip: (page - 1) * pageSize,
+    take: pageSize,
     include: {
       customerLinks: {
         where: { role: "BORROWER" },
@@ -71,27 +94,16 @@ export default async function ContractsPage() {
     },
   });
 
-  const totalContracts = contracts.length;
+  const [morabahaCount, creditCardCount, maturityCount, installmentCount] =
+    await Promise.all([
+      prisma.contractDetails.count({ where: { creationSource: "EXCEL", contractType: "MORABAHA" } }),
+      prisma.contractDetails.count({ where: { creationSource: "EXCEL", contractType: "CREDIT_CARD" } }),
+      prisma.contractDetails.count({ where: { creationSource: "EXCEL", loanType: "MATURITY" } }),
+      prisma.contractDetails.count({ where: { creationSource: "EXCEL", loanType: "INSTALLMENT" } }),
+    ]);
 
-  const morabahaCount = contracts.filter(
-    (contract) =>
-      contract.contractType === "MORABAHA",
-  ).length;
-
-  const creditCardCount = contracts.filter(
-    (contract) =>
-      contract.contractType === "CREDIT_CARD",
-  ).length;
-
-  const maturityCount = contracts.filter(
-    (contract) =>
-      contract.loanType === "MATURITY",
-  ).length;
-
-  const installmentCount = contracts.filter(
-    (contract) =>
-      contract.loanType === "INSTALLMENT",
-  ).length;
+  const pageHref = (nextPage: number, nextPageSize = pageSize) =>
+    `/dashboard/contracts?page=${nextPage}&pageSize=${nextPageSize}`;
 
   return (
     <div
@@ -259,7 +271,7 @@ export default async function ContractsPage() {
                   >
                     {/* Row */}
                     <td className="whitespace-nowrap px-4 py-3 text-slate-400">
-                      {index + 1}
+                      {firstRecord + index}
                     </td>
 
                     {/* Contract number */}
@@ -337,6 +349,44 @@ export default async function ContractsPage() {
             </tbody>
           </table>
         </div>
+      <div className="flex flex-col gap-3 border-t border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="صفحه‌بندی قراردادها" className="flex flex-wrap items-center gap-1.5">
+          <Link href={pageHref(1)} aria-disabled={page <= 1} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page <= 1 ? "pointer-events-none opacity-40" : "hover:bg-slate-50"}`}>اولین</Link>
+          <Link href={pageHref(Math.max(1, page - 1))} aria-disabled={page <= 1} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page <= 1 ? "pointer-events-none opacity-40" : "hover:bg-slate-50"}`}>قبلی</Link>
+          {totalPages > 3 && visiblePages[0] > 1 && (
+            <>
+              <Link href={pageHref(1)} className="min-w-10 rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">۱</Link>
+              {visiblePages[0] > 2 && <span className="px-1 text-slate-500">…</span>}
+            </>
+          )}
+          {visiblePages.map((pageNumber) => (
+            <Link key={pageNumber} href={pageHref(pageNumber)} aria-current={pageNumber === page ? "page" : undefined}
+              className={`min-w-10 rounded-lg border px-3 py-2 text-sm ${pageNumber === page ? "border-blue-600 bg-blue-600 font-semibold text-white" : "border-slate-300 hover:bg-slate-50"}`}>
+              {pageNumber.toLocaleString("fa-IR")}
+            </Link>
+          ))}
+          {totalPages > 3 && visiblePages[visiblePages.length - 1] < totalPages - 1 && <span className="px-1 text-slate-500">…</span>}
+          {totalPages > 3 && visiblePages[visiblePages.length - 1] < totalPages && (
+            <Link href={pageHref(totalPages)} className="min-w-10 rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">{totalPages.toLocaleString("fa-IR")}</Link>
+          )}
+          <Link href={pageHref(Math.min(totalPages, page + 1))} aria-disabled={page >= totalPages} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:bg-slate-50"}`}>بعدی</Link>
+          <Link href={pageHref(totalPages)} aria-disabled={page >= totalPages} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:bg-slate-50"}`}>آخرین</Link>
+          <div className="flex items-center gap-1">
+            {[10, 20, 50, 100].map((size) => (
+              <Link key={size} href={pageHref(1, size)} aria-current={pageSize === size ? "true" : undefined}
+                className={`rounded-lg border px-2.5 py-2 text-xs ${pageSize === size ? "border-blue-600 bg-blue-50 font-semibold text-blue-700" : "border-slate-300 hover:bg-slate-50"}`}>
+                {size.toLocaleString("fa-IR")}
+              </Link>
+            ))}
+            <span className="text-xs text-slate-500">در صفحه</span>
+          </div>
+        </nav>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 sm:justify-end">
+          <span>تعداد کل: <strong className="text-slate-900">{totalContracts.toLocaleString("fa-IR")}</strong></span>
+          <span>رکوردهای این صفحه: <strong className="text-slate-900">{contracts.length.toLocaleString("fa-IR")}</strong></span>
+          <span>نمایش {firstRecord.toLocaleString("fa-IR")} تا {lastRecord.toLocaleString("fa-IR")}</span>
+        </div>
+      </div>
     </section>
     </div>
   );
