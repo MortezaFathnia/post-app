@@ -299,7 +299,7 @@ export default async function TemplatePage({ params }: PageProps) {
   ].find((value) => value !== null && value !== undefined && String(value).trim() !== "" && String(value).trim() !== "0") ?? "";
   const templateData = {
     ...baseTemplateData,
-    contractDisplayTitle: isMaturityLoan ? "مرابحه سررسیدی" : "مرابحه اقساطی",
+    contractDisplayTitle:"مرابحه",
     loanTypeTitle: isMaturityLoan ? "سررسیدی" : "اقساطی",
     maturityDate,
     maturityPayableAmount: contract.payableAmount || contract.salePrice || archiveRawData["مبلغ قابل پرداخت"] || "",
