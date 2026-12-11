@@ -133,49 +133,70 @@
       </p>
     </section>
 
-    <section class="contract-terms">
+    <section class="contract-terms" style="{{installmentArticle3Style}}">
       <header>
         <h2>ماده -3 کل بهای فروش مورد معامله</h2>
       </header>
       <p>
         کل بهای فروش مورد معامله به متقاضی (به عدد)
-        <span class="field">{{salePrice}}</span> ریال
-        و (به حروف) <span class="field">{{salePriceWords}}</span>،
-        مشتمل بر قیمت تمام‌شده خرید مورد معامله توسط بانک معادل
-        <span class="field">{{purchasePrice}}</span> ریال و سود بانک معادل
-        <span class="field">{{profitAmount}}</span> ریال می‌باشد.
-        نرخ سود: <span class="field">{{interestRate}}</span>.
+        <span class="field">{{salePrice}}</span> ریال (به حروف)
+        <span class="field">{{salePriceWords}}</span> مشتمل بر قیمت تمام‌شده خرید مورد معامله توسط بانک معادل
+        (به عدد) <span class="field">{{purchasePrice}}</span> ریال (به حروف)
+        <span class="field">{{purchasePriceWords}}</span> و سود بانک معادل
+        <span class="field">{{interestRate}}</span> درصد به مبلغ (به عدد)
+        <span class="field">{{profitAmount}}</span> ریال (به حروف)
+        <span class="field">{{profitAmountWords}}</span> ریال تعیین گردید.
       </p>
-
       <p>
-        بانک حسب مورد مبلغ <span class="field">{{prepayment}}</span> را به عنوان پیش‌دریافت اخذ نمود
-        و متقاضی متعهد شد مابقی به مبلغ <span class="field">{{payableAmount}}</span> را به شرح زیر پرداخت نماید:
+        بانک حسب مورد، مبلغ (به عدد) <span class="field">{{prepayment}}</span> ریال
+        (به حروف) <span class="field">{{prepaymentWords}}</span> را به عنوان پیش‌دریافت اخذ نمود
+        و متقاضی ضمن قبول موارد فوق متعهد شد مابقی به مبلغ (به عدد)
+        <span class="field">{{payableAmount}}</span> ریال (به حروف)
+        <span class="field">{{payableAmountWords}}</span> را به صورت نقدی* نسیه دفعی*
+        نسیه اقساطی مساوی* نسیه اقساطی غیرمساوی* در سررسید/های معینی به شرح ذیل به بانک پرداخت نماید.
       </p>
       <p class="check">
-        □ نقدی &nbsp;&nbsp;
+        <span>{{cashPaymentOption}}</span> نقدی &nbsp;&nbsp;
         <span>{{maturityPaymentOption}}</span> نسیه دفعی &nbsp;&nbsp;
         <span>{{equalInstallmentPaymentOption}}</span> نسیه اقساطی مساوی &nbsp;&nbsp;
         <span>{{unequalInstallmentPaymentOption}}</span> نسیه اقساطی غیرمساوی
       </p>
-      <div class="loan-box" style="{{installmentDetailsStyle}}">
+      <div class="loan-box">
         <strong>تعداد اقساط:</strong> {{installmentCount}} &nbsp;&nbsp;
         <strong>تاریخ پرداخت قسط اول:</strong> {{firstInstallmentDate}} &nbsp;&nbsp;
-        <strong>فاصله اقساط:</strong> {{installmentInterval}} &nbsp;&nbsp;
-        <strong>مبلغ هر قسط:</strong> {{installmentAmount}}
+        <strong>فاصله اقساط:</strong> {{installmentInterval}}
       </div>
-      <div class="loan-box" style="{{maturityDetailsStyle}}">
-        <strong>تاریخ سررسید نهایی:</strong> {{maturityDate}} &nbsp;&nbsp;
-        <strong>مبلغ قابل پرداخت در سررسید:</strong> {{maturityPayableAmount}}
+    </section>
+    <section class="contract-terms" style="{{maturityArticle3Style}}">
+      <header>
+        <h2>ماده 3- کل بهای فروش مورد معامله</h2>
+      </header>
+      <p>
+        کل بهای فروش مورد معامله به متقاضی (به عدد)
+        <span class="field">{{salePrice}}</span> (به حروف)
+        <span class="field">{{salePriceWords}}</span> مشتمل بر قیمت تمام‌شده خرید مورد معامله توسط بانک معادل
+        (به عدد) <span class="field">{{purchasePrice}}</span> ریال (به حروف)
+        <span class="field">{{purchasePriceWords}}</span> و سود بانک معادل
+        <span class="field">{{interestRate}}</span> درصد به مبلغ (به عدد)
+        <span class="field">{{profitAmount}}</span> ریال (به حروف)
+        <span class="field">{{profitAmountWords}}</span> ریال تعیین گردید که بانک حسب مورد،
+        مبلغ (به عدد) <span class="field">{{prepayment}}</span> (به حروف)
+        <span class="field">{{prepaymentWords}}</span> را به عنوان پیش‌دریافت اخذ نمود و متقاضی ضمن قبول موارد فوق متعهد شد
+        مابقی به مبلغ (به عدد) <span class="field">{{payableAmount}}</span>
+        (به حروف) <span class="field">{{payableAmountWords}}</span> را به صورت نقدی*
+        نسیه دفعي* نسیه اقساطی مساوی* نسیه اقساطی غیرمساوی* در سررسید/های معینی به شرح ذیل به بانک پرداخت نماید.
+      </p>
+      <p class="check">
+        <span>{{cashPaymentOption}}</span> نقدی &nbsp;&nbsp;
+        <span>{{maturityPaymentOption}}</span> نسیه دفعی &nbsp;&nbsp;
+        <span>{{equalInstallmentPaymentOption}}</span> نسیه اقساطی مساوی &nbsp;&nbsp;
+        <span>{{unequalInstallmentPaymentOption}}</span> نسیه اقساطی غیرمساوی
+      </p>
+      <div class="loan-box">
+        <strong>تعداد اقساط:</strong> {{installmentCount}} &nbsp;&nbsp;
+        <strong>تاریخ پرداخت قسط اول:</strong> {{firstInstallmentDate}} &nbsp;&nbsp;
+        <strong>فاصله اقساط:</strong> {{installmentInterval}}
       </div>
-      <p style="{{installmentDetailsStyle}}">
-        تبصره -1 متقاضی متعهد شد در سررسید آخرین قسط آنچه از بدهی، هزینه‌ها و مطالبات مندرج
-        در این قرارداد بر ذمه وی باقی مانده باشد، یکجا به بانک/مؤسسه اعتباری پرداخت و تسویه نماید.
-      </p>
-      <p style="{{installmentDetailsStyle}}">
-        تبصره -2 در صورتی که متقاضی قبل از سررسید اقساط مبادرت به تسویه تمام یا قسمتی از بدهی خود نماید،
-        بانک/مؤسسه اعتباری حداقل 90 درصد سود مستتر در اقساط زودپرداخت را متناسب با مدت باقی‌مانده
-        تا سررسید قسط یا اقساط پرداخت شده به عنوان پاداش به متقاضی مسترد می‌نماید.
-      </p>
     </section>
 
     <section class="contract-time">
