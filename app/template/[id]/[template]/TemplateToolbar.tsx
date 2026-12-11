@@ -1,26 +1,73 @@
 "use client";
 
+import { useEffect } from "react";
+
 type TemplateToolbarProps = {
   backUrl: string;
 };
 
+function getPreviewFrame() {
+  return document.querySelector<HTMLIFrameElement>(".template-preview-frame");
+}
+
+function printPreview() {
+  const previewWindow = getPreviewFrame()?.contentWindow;
+  if (!previewWindow) return;
+  previewWindow.focus();
+  previewWindow.print();
+}
+
+function downloadPreview() {
+  const previewDocument = getPreviewFrame()?.contentDocument;
+  if (!previewDocument?.documentElement) return;
+
+  const html = "<!doctype html>\\n" + previewDocument.documentElement.outerHTML;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const title = previewDocument.title?.trim() || "contract-document";
+  link.href = url;
+  link.download = `${title.replace(/[\\\\/:*?"<>|]+/g, "-")}.html`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export default function TemplateToolbar({
   backUrl,
 }: TemplateToolbarProps) {
+  useEffect(() => {
+    const action = new URLSearchParams(window.location.search).get("action");
+    if (action !== "print" && action !== "download") return;
+
+    const frame = getPreviewFrame();
+    if (!frame) return;
+
+    let handled = false;
+    const runAction = () => {
+      if (handled) return;
+      handled = true;
+      if (action === "print") printPreview();
+      if (action === "download") downloadPreview();
+    };
+
+    if (frame.contentDocument?.readyState === "complete") {
+      runAction();
+    } else {
+      frame.addEventListener("load", runAction, { once: true });
+    }
+
+    return () => frame.removeEventListener("load", runAction);
+  }, []);
+
   return (
     <div className="template-toolbar">
-      <button
-        type="button"
-        onClick={() => {
-          const previewFrame = document.querySelector<HTMLIFrameElement>(".template-preview-frame");
-          const previewWindow = previewFrame?.contentWindow;
+      <button type="button" onClick={downloadPreview}>
+        دانلود HTML
+      </button>
 
-          if (previewWindow) {
-            previewWindow.focus();
-            previewWindow.print();
-          }
-        }}
-      >
+      <button type="button" onClick={printPreview}>
         چاپ
       </button>
 
