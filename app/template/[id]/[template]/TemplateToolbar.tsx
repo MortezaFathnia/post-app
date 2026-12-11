@@ -21,7 +21,7 @@ function downloadPreview() {
   const previewDocument = getPreviewFrame()?.contentDocument;
   if (!previewDocument?.documentElement) return;
 
-  const html = "<!doctype html>\\n" + previewDocument.documentElement.outerHTML;
+  const html = "<!doctype html>\n" + previewDocument.documentElement.outerHTML;
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -52,7 +52,7 @@ export default function TemplateToolbar({
       if (action === "download") downloadPreview();
     };
 
-    if (frame.contentDocument?.readyState === "complete") {
+    if (frame.contentDocument?.readyState === "complete" && frame.contentDocument.body?.innerHTML.trim()) {
       runAction();
     } else {
       frame.addEventListener("load", runAction, { once: true });
