@@ -339,8 +339,66 @@ export default async function TemplatePage({ params }: PageProps) {
   );
   const maturitySalePrice = maturityPrincipal + maturityProfit;
   const maturityPayableAmount = Math.max(0, maturitySalePrice - maturityPrepayment);
+  const approvalValue = (...values: unknown[]): string => {
+    const value = values.find((item) => item !== null && item !== undefined && String(item).trim() !== "");
+    return value === undefined ? "" : String(value).trim();
+  };
+  const approvalRequestedAmount = approvalValue(
+    contract.facilityAmount,
+    latestArchiveRecord?.approvedAmount,
+    archiveRawData["مبلغ درخواست"],
+    archiveRawData["مبلغ تسهیلات"],
+    contract.purchasePrice,
+  );
+  const approvalPurchaseAmount = approvalValue(
+    contract.purchasePrice,
+    latestArchiveRecord?.approvedAmount,
+    archiveRawData["مبلغ خرید نقدی"],
+    archiveRawData["مبلغ اصل تسهیلات"],
+  );
+  const approvalPrepayment = approvalValue(
+    contract.prepayment,
+    archiveRawData["پیش پرداخت مشتری"],
+    archiveRawData["مبلغ پیش پرداخت"],
+  );
+
   const templateData = {
     ...baseTemplateData,
+    // Values used by the Morabaha approval form (فرم شماره ۱).
+    approvalType: approvalValue(archiveRawData["نوع مصوبه"], archiveRawData["نوع تصویب"]),
+    finalApprovalAuthority: approvalValue(archiveRawData["مرجع تصویب نهایی"]),
+    requestNumber: approvalValue(contract.requestNumber, archiveRawData["شماره درخواست"]),
+    requestDate: approvalValue(contract.requestDate, archiveRawData["تاریخ درخواست"]),
+    requestedAmount: approvalRequestedAmount,
+    nationalCode: borrower?.nationalCode ?? "",
+    economicCode: approvalValue(borrower?.companyEconomicCode, archiveRawData["شماره / کد اقتصادی"], archiveRawData["کد اقتصادی"]),
+    creditExpertName: bankDetails.ChairCreditCommittee,
+    reportNumber: approvalValue(archiveRawData["شماره گزارش"], archiveRawData["شماره گزارش کارشناسی"]),
+    reportDate: approvalValue(archiveRawData["تاریخ گزارش کارشناسی"], archiveRawData["تاریخ گزارش"]),
+    areaResponseNumber: approvalValue(archiveRawData["شماره پاسخ حوزه"], archiveRawData["شماره پاسخ حوزه مالیاتی"]),
+    taxResponseDate: approvalValue(archiveRawData["تاریخ پاسخ حوزه مالیاتی"], archiveRawData["تاریخ پاسخ حوزه"]),
+    financingSource: approvalValue(archiveRawData["منبع تأمین تسهیلات"], archiveRawData["منبع تامین تسهیلات"]),
+    placeOfUse: approvalValue(contract.useOfFunds, archiveRawData["محل مصرف"]),
+    sicCode: approvalValue(archiveRawData["کد فعالیت SIC"], archiveRawData["کد فعالیت"]),
+    purchasePrice: approvalPurchaseAmount,
+    purchasePriceWords: approvalValue(contract.salePriceWords, archiveRawData["مبلغ خرید نقدی به حروف"], archiveRawData["مبلغ به حروف خرید نقدی"]),
+    approvedFacilityAmount: approvalRequestedAmount,
+    approvedFacilityAmountWords: approvalValue(archiveRawData["مبلغ تسهیلات مصوب به حروف"], archiveRawData["مبلغ مصوب به حروف"]),
+    prepayment: approvalPrepayment,
+    prepaymentWords: approvalValue(archiveRawData["پیش پرداخت مشتری به حروف"], archiveRawData["مبلغ پیش پرداخت به حروف"]),
+    facilityPurpose: approvalValue(contract.facilityDescription, contract.transactionDescription, contract.useOfFunds, archiveRawData["هدف از پرداخت"]),
+    paymentMethod: approvalValue(contract.repaymentMethod, archiveRawData["نحوه پرداخت تسهیلات"]),
+    contractDuration: approvalValue(contract.contractDuration, latestArchiveRecord?.duration, archiveRawData["مدت تا سررسید قرارداد"], archiveRawData["مدت"]),
+    gracePeriodDays: approvalValue(contract.gracePeriod, archiveRawData["دوره تنفس (برحسب روز)"], archiveRawData["دوره تنفس"]),
+    installmentCount: approvalValue(contract.installmentCount, latestArchiveRecord?.installmentCount, archiveRawData["تعداد اقساط"]),
+    installmentInterval: approvalValue(contract.installmentInterval, archiveRawData["فاصله اقساط"]),
+    collateralDescription: approvalValue(contract.collateralDescription, archiveRawData["نوع وثیقه"], archiveRawData["وثیقه اول"]),
+    collateralDescription2: approvalValue(archiveRawData["وثیقه دوم"], archiveRawData["مشخصات وثیقه ۲"]),
+    collateralDescription3: approvalValue(archiveRawData["وثیقه سوم"], archiveRawData["مشخصات وثیقه ۳"]),
+    condition1: approvalValue(archiveRawData["شرط ۱"], archiveRawData["شرایط ۱"], archiveRawData["شرایط و توضیحات ۱"]),
+    condition2: approvalValue(archiveRawData["شرط ۲"], archiveRawData["شرایط ۲"], archiveRawData["شرایط و توضیحات ۲"]),
+    condition3: approvalValue(archiveRawData["شرط ۳"], archiveRawData["شرایط ۳"], archiveRawData["شرایط و توضیحات ۳"]),
+    condition4: approvalValue(archiveRawData["شرط ۴"], archiveRawData["شرایط ۴"], archiveRawData["شرایط و توضیحات ۴"]),
     contractDisplayTitle:"مرابحه",
     loanTypeTitle: isMaturityLoan ? "سررسیدی" : "اقساطی",
     maturityDate,
