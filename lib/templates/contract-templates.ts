@@ -53,10 +53,22 @@ export const contractTemplateSets: ContractTemplateSet[] = [
     title: "قرض الحسنه",
     templates: [
       {
+        id: "request",
+        title: "درخواست",
+        description: "فرم درخواست تسهیلات قرض الحسنه",
+        file: "request.html",
+      },
+      {
         id: "contract",
         title: "قرارداد قرض الحسنه",
         description: "قرارداد قرض الحسنه",
         file: "contract.html",
+      },
+      {
+        id: "approval",
+        title: "مصوبه",
+        description: "مصوبه تسهیلات قرض الحسنه",
+        file: "approval.html",
       },
     ],
   },
@@ -78,6 +90,12 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         title: "تعهدنامه",
         description: "تعهدنامه مرابحه کارت اعتباری",
         file: "commitment.html",
+      },
+      {
+        id: "approval",
+        title: "مصوبه",
+        description: "مصوبه تسهیلات مرابحه کارت اعتباری",
+        file: "approval.html",
       },
     ],
   },
