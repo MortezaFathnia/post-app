@@ -5,8 +5,8 @@ import path from "path";
 import { prisma } from "@/lib/prisma";
 import { getContractTemplate } from "@/lib/templates/contract-templates";
 import { getTemplateData } from "@/lib/templates/template-data";
-import { sumDatesJalali } from "@/lib/date/jalali";
-import { calculateEqualInstallment, formatLoanAmount } from "@/lib/finance/loan-calculations";
+import { getDaysBetweenJalaliDates, sumDatesJalali } from "@/lib/date/jalali";
+import { calculateEqualInstallment, calculateSimpleInterest, formatLoanAmount, parseLoanNumber } from "@/lib/finance/loan-calculations";
 
 import TemplateToolbar from "./TemplateToolbar";
 
@@ -296,13 +296,69 @@ export default async function TemplatePage({ params }: PageProps) {
     contract.maturityDate,
     archiveRawData["تاریخ سررسید نهایی"],
     archiveRawData["تاریخ سررسید"],
+    contract.firstQardInstallmentDate,
+    baseTemplateData.firstInstallmentDate,
   ].find((value) => value !== null && value !== undefined && String(value).trim() !== "" && String(value).trim() !== "0") ?? "";
+  const maturityStartDate = [
+    contract.startDate,
+    latestArchiveRecord?.startDate,
+    archiveRawData["تاریخ شروع"],
+    archiveRawData["تاریخ شروع قرارداد"],
+    contract.contractDate,
+    archiveRawData["تاریخ قرارداد"],
+  ].find((value) => value !== null && value !== undefined && String(value).trim() !== "" && String(value).trim() !== "0") ?? "";
+  const maturityDays = isMaturityLoan
+    ? getDaysBetweenJalaliDates(maturityStartDate, maturityDate)
+    : 0;
+  const maturityPrincipal = parseLoanNumber(
+    contract.purchasePrice
+      || contract.facilityAmount
+      || latestArchiveRecord?.approvedAmount
+      || archiveRawData["مبلغ اصل تسهیلات"]
+      || archiveRawData["مبلغ تسهیلات"]
+      || templateSource.approvedAmount
+      || 0,
+  );
+  const maturityRate = parseLoanNumber(
+    contract.interestRate
+      || archiveRawData["نرخ سود تسهیلات"]
+      || archiveRawData["نرخ سود"]
+      || 23,
+  );
+  const maturityProfit = isMaturityLoan
+    ? calculateSimpleInterest(maturityPrincipal, maturityRate, maturityDays)
+    : 0;
+  const maturityPrepayment = parseLoanNumber(
+    contract.prepaymentAmount || archiveRawData["مبلغ پیش‌دریافت"] || archiveRawData["پیش‌دریافت"] || 0,
+  );
+  const maturitySalePrice = maturityPrincipal + maturityProfit;
+  const maturityPayableAmount = Math.max(0, maturitySalePrice - maturityPrepayment);
   const templateData = {
     ...baseTemplateData,
     contractDisplayTitle:"مرابحه",
     loanTypeTitle: isMaturityLoan ? "سررسیدی" : "اقساطی",
     maturityDate,
-    maturityPayableAmount: contract.payableAmount || contract.salePrice || archiveRawData["مبلغ قابل پرداخت"] || "",
+    maturityPayableAmount: isMaturityLoan
+      ? formatLoanAmount(maturityPayableAmount)
+      : contract.payableAmount || contract.salePrice || archiveRawData["مبلغ قابل پرداخت"] || "",
+    maturityArticle3Style: isMaturityLoan ? "" : "display:none;",
+    installmentArticle3Style: isMaturityLoan ? "display:none;" : "",
+    salePrice: isMaturityLoan ? formatLoanAmount(maturitySalePrice) : baseTemplateData.salePrice || "",
+    purchasePrice: isMaturityLoan ? formatLoanAmount(maturityPrincipal) : baseTemplateData.purchasePrice || "",
+    profitAmount: isMaturityLoan ? formatLoanAmount(maturityProfit) : baseTemplateData.profitAmount || "",
+    interestRate: isMaturityLoan ? maturityRate : baseTemplateData.interestRate || "",
+    prepayment: isMaturityLoan ? formatLoanAmount(maturityPrepayment) : baseTemplateData.prepayment || "",
+    payableAmount: isMaturityLoan ? formatLoanAmount(maturityPayableAmount) : baseTemplateData.payableAmount || "",
+    installmentCount: isMaturityLoan
+      ? (contract.installmentCount || archiveRawData["تعداد اقساط"] || "1")
+      : baseTemplateData.installmentCount,
+    firstInstallmentDate: isMaturityLoan
+      ? (contract.firstQardInstallmentDate || archiveRawData["تاریخ پرداخت قسط اول"] || baseTemplateData.firstInstallmentDate || maturityDate)
+      : baseTemplateData.firstInstallmentDate,
+    installmentInterval: isMaturityLoan
+      ? (contract.installmentInterval || archiveRawData["فاصله اقساط"] || "9")
+      : baseTemplateData.installmentInterval,
+    cashPaymentOption: "□",
     maturityPaymentOption: isMaturityLoan ? "☑" : "□",
     equalInstallmentPaymentOption: isInstallmentLoan ? "☑" : "□",
     unequalInstallmentPaymentOption: "□",
