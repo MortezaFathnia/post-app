@@ -120,3 +120,19 @@ export function getCurrentShamsiDate(date = new Date()): string {
     parts.find((item) => item.type === type)?.value ?? "";
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
+
+
+/** Returns the signed number of calendar days from startDate to endDate.
+ * Both inputs may be Jalali (YYYY/MM/DD), Persian-digit, or Gregorian dates.
+ */
+export function getDaysBetweenJalaliDates(startDate: unknown, endDate: unknown): number {
+  const start = parseDate(startDate);
+  const end = parseDate(endDate);
+  if (!start || !end) return 0;
+
+  const startGregorian = findGregorianDateForJalali(start.year, start.month, start.day);
+  const endGregorian = findGregorianDateForJalali(end.year, end.month, end.day);
+  if (!startGregorian || !endGregorian) return 0;
+
+  return Math.round((endGregorian.getTime() - startGregorian.getTime()) / 86400000);
+}
