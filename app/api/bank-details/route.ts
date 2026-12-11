@@ -9,6 +9,9 @@ const fields = [
   "branchPhone",
   "branchAddress",
   "branchManager",
+  "ChairCreditCommittee",
+  "CreditCommitteeMember1",
+  "CreditCommitteeMember2",
 ] as const;
 
 type BankDetailsInput = Partial<Record<(typeof fields)[number], string | null>>;
