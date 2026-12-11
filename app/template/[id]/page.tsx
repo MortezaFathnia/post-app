@@ -426,47 +426,88 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
           </section>
 
           <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="border-b border-slate-100 px-5 py-5 sm:px-6">
-              <h2 className="text-lg font-bold text-slate-900">انتخاب سند</h2>
-              <p className="mt-1 text-sm text-slate-500">
-                برای مشاهده یا چاپ، سند مورد نظر را انتخاب کنید.
+            <div className="flex flex-col gap-2 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div>
+                <h2 className="text-lg font-bold text-slate-900">انتخاب سند</h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  فهرست اسناد قابل تهیه برای این قرارداد؛ برای هر سند می‌توانید جزئیات را مشاهده، فایل HTML را دریافت یا آن را چاپ کنید.
+                </p>
+              </div>
+              <span className="inline-flex w-fit items-center rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
+                {new Intl.NumberFormat("fa-IR").format(templateSet.templates.length)} سند
+              </span>
+            </div>
+
+            {templateSet.templates.length === 0 ? (
+              <p className="px-6 py-10 text-center text-sm text-slate-500">
+                سندی برای این نوع قرارداد تعریف نشده است.
               </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3 sm:p-6">
-              {templateSet.templates.map((template, index) => (
-                <article
-                  key={template.id}
-                  className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-xl text-blue-700">
-                    {template.id === "request"
-                      ? "▧"
-                      : template.id === "contract"
-                        ? "▤"
-                        : "✎"}
-                  </div>
-
-                  <p className="mt-4 text-xs font-semibold text-slate-400">
-                    سند {new Intl.NumberFormat("fa-IR").format(index + 1)}
-                  </p>
-                  <h3 className="mt-1 text-lg font-extrabold text-slate-900">
-                    {template.title}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-7 text-slate-500">
-                    {template.description}
-                  </p>
-
-                  <Link
-                    href={`/template/${contract.id}/${template.id}`}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
-                  >
-                    مشاهده سند
-                    <span aria-hidden="true">←</span>
-                  </Link>
-                </article>
-              ))}
-            </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[760px] text-right">
+                  <thead className="bg-slate-50 text-xs font-bold text-slate-500">
+                    <tr>
+                      <th className="whitespace-nowrap px-5 py-4">ردیف</th>
+                      <th className="whitespace-nowrap px-5 py-4">عنوان سند</th>
+                      <th className="px-5 py-4">جزئیات</th>
+                      <th className="whitespace-nowrap px-5 py-4">عملیات</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {templateSet.templates.map((template, index) => {
+                      const documentUrl = `/template/${contract.id}/${template.id}`;
+                      return (
+                        <tr key={template.id} className="align-middle transition hover:bg-slate-50/80">
+                          <td className="px-5 py-4 text-sm font-semibold tabular-nums text-slate-500">
+                            {new Intl.NumberFormat("fa-IR").format(index + 1)}
+                          </td>
+                          <td className="px-5 py-4">
+                            <div className="flex items-center gap-3">
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-lg text-blue-700" aria-hidden="true">
+                                {template.id === "request" ? "▧" : template.id === "contract" ? "▤" : template.id === "approval" ? "▣" : "✎"}
+                              </span>
+                              <div>
+                                <p className="font-bold text-slate-900">{template.title}</p>
+                                <p className="mt-1 text-xs text-slate-400">سند {new Intl.NumberFormat("fa-IR").format(index + 1)}</p>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-5 py-4 text-sm leading-6 text-slate-600">
+                            {template.description || "سند مرتبط با قرارداد"}
+                          </td>
+                          <td className="px-5 py-4">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Link
+                                href={documentUrl}
+                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
+                              >
+                                مشاهده
+                              </Link>
+                              <Link
+                                href={`${documentUrl}?action=download`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+                              >
+                                دانلود HTML
+                              </Link>
+                              <Link
+                                href={`${documentUrl}?action=print`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
+                              >
+                                چاپ
+                              </Link>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
         </div>
       </main>
