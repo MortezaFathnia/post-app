@@ -154,6 +154,9 @@ export default async function TemplatePage({ params }: PageProps) {
     branchPhone: bankDetailsRecords.find((record) => record.branchPhone?.trim())?.branchPhone ?? "",
     branchAddress: bankDetailsRecords.find((record) => record.branchAddress?.trim())?.branchAddress ?? "",
     branchManager: bankDetailsRecords.find((record) => record.branchManager?.trim())?.branchManager ?? "",
+    ChairCreditCommittee: bankDetailsRecords.find((record) => record.ChairCreditCommittee?.trim())?.ChairCreditCommittee ?? "",
+    CreditCommitteeMember1: bankDetailsRecords.find((record) => record.CreditCommitteeMember1?.trim())?.CreditCommitteeMember1 ?? "",
+    CreditCommitteeMember2: bankDetailsRecords.find((record) => record.CreditCommitteeMember2?.trim())?.CreditCommitteeMember2 ?? "",
   };
   const archiveRawData = latestArchiveRecord?.rawData
     && typeof latestArchiveRecord.rawData === "object"
