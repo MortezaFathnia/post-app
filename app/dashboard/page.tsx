@@ -6,21 +6,28 @@ function getContractTypeTitle(contractType: string) {
     case "MORABAHA": return "مرابحه";
     case "CREDIT_CARD": return "مرابحه کارت اعتباری";
     case "DEBT_DISCOUNTING": return "خرید دین";
+    case "INTEREST_FREE_LOAN": return "قرض الحسنه";
     default: return "نامشخص";
   }
 }
 
-function getLoanTypeTitle(loanType: string | null) {
-  switch (loanType) {
-    case "MATURITY": return "سررسیدی";
-    case "INSTALLMENT": return "اقساط";
-    default: return "—";
-  }
+function getLoanTypeTitle(loanType: string | null, installmentCount: string | null, repaymentMethod: string | null) {
+  if (loanType === "MATURITY") return "سررسیدی";
+  if (loanType === "INSTALLMENT") return "اقساط";
+
+  const count = Number.parseInt((installmentCount ?? "").replace(/[^0-9]/g, ""), 10);
+  if (Number.isFinite(count) && count > 1) return "اقساط";
+  if (Number.isFinite(count) && count === 1) return "سررسیدی";
+
+  const method = (repaymentMethod ?? "").trim();
+  if (/اقساط|قسطی/.test(method)) return "اقساط";
+  if (/سررسید|یکجا/.test(method)) return "سررسیدی";
+  return "—";
 }
 
-function getApplicantName(customer: { name: string | null; companyName: string | null } | undefined) {
+function getApplicantName(customer: { name: string | null; lastName: string | null; companyName: string | null } | null | undefined) {
   if (!customer) return "—";
-  return customer.companyName || customer.name || "—";
+  return customer.companyName || [customer.name, customer.lastName].filter(Boolean).join(" ") || "—";
 }
 
 function formatCount(value: number) {
@@ -50,14 +57,23 @@ export default async function DashboardPage() {
         id: true,
         contractNumber: true,
         contractDate: true,
+        approvalDate: true,
+        requestDate: true,
+        contractReference: true,
+        facilityNumber: true,
         contractType: true,
         loanType: true,
+        installmentCount: true,
+        repaymentMethod: true,
+        customer: {
+          select: { name: true, lastName: true, companyName: true },
+        },
         customerLinks: {
           where: { role: "BORROWER" },
           take: 1,
           select: {
             customer: {
-              select: { name: true, companyName: true },
+              select: { name: true, lastName: true, companyName: true },
             },
           },
         },
@@ -142,11 +158,11 @@ export default async function DashboardPage() {
               <tbody className="divide-y divide-slate-100">
                 {recentContracts.map((contract) => (
                   <tr key={contract.id} className="transition hover:bg-slate-50/80">
-                    <td className="whitespace-nowrap px-5 py-4 font-bold text-slate-800">{contract.contractNumber || "—"}</td>
-                    <td className="px-5 py-4 text-slate-700">{getApplicantName(contract.customerLinks[0]?.customer)}</td>
+                    <td className="whitespace-nowrap px-5 py-4 font-bold text-slate-800">{contract.contractNumber || contract.contractReference || "—"}</td>
+                    <td className="px-5 py-4 text-slate-700">{getApplicantName(contract.customerLinks[0]?.customer ?? contract.customer)}</td>
                     <td className="px-5 py-4"><span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{getContractTypeTitle(contract.contractType)}</span></td>
-                    <td className="px-5 py-4 text-slate-600">{getLoanTypeTitle(contract.loanType)}</td>
-                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">{contract.contractDate || "—"}</td>
+                    <td className="px-5 py-4 text-slate-600">{getLoanTypeTitle(contract.loanType, contract.installmentCount, contract.repaymentMethod)}</td>
+                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">{contract.contractDate || contract.approvalDate || contract.requestDate || "—"}</td>
                     <td className="px-5 py-4"><Link href={`/template/${contract.id}`} className="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">مشاهده</Link></td>
                   </tr>
                 ))}
