@@ -34,6 +34,15 @@ function formatCount(value: number) {
   return new Intl.NumberFormat("fa-IR").format(value);
 }
 
+function formatUploadDate(date: Date) {
+  return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: "Asia/Tehran",
+  }).format(date);
+}
+
 export default async function DashboardPage() {
   const [
     totalContracts,
@@ -51,12 +60,13 @@ export default async function DashboardPage() {
     prisma.contractDetails.count({ where: { loanType: "MATURITY" } }),
     prisma.contractDetails.count({ where: { loanType: "INSTALLMENT" } }),
     prisma.contractDetails.findMany({
+      where: { creationSource: "EXCEL" },
       orderBy: { createdAt: "desc" },
       take: 8,
       select: {
         id: true,
+        createdAt: true,
         contractNumber: true,
-        contractDate: true,
         approvalDate: true,
         requestDate: true,
         contractReference: true,
@@ -144,26 +154,35 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-sm">
-              <thead className="bg-slate-50 text-slate-500">
+            <table className="w-full min-w-[1200px] text-right text-sm">
+              <thead className="border-b border-slate-100 bg-slate-50 text-slate-600">
                 <tr>
-                  <th className="px-5 py-4 text-right font-semibold">شماره قرارداد</th>
-                  <th className="px-5 py-4 text-right font-semibold">نام مدیون / شرکت</th>
-                  <th className="px-5 py-4 text-right font-semibold">نوع قرارداد</th>
-                  <th className="px-5 py-4 text-right font-semibold">نوع تسهیلات</th>
-                  <th className="px-5 py-4 text-right font-semibold">تاریخ قرارداد</th>
-                  <th className="px-5 py-4 text-right font-semibold">عملیات</th>
+                  <th className="whitespace-nowrap px-4 py-3 font-semibold text-slate-700">#</th>
+                  <th className="px-5 py-4 font-semibold text-gray-700">شماره قرارداد</th>
+                  <th className="px-5 py-4 font-semibold text-gray-700">شماره تسهیلات</th>
+                  <th className="px-5 py-4 font-semibold text-gray-700">متقاضی</th>
+                  <th className="px-5 py-4 font-semibold text-gray-700">نوع قرارداد</th>
+                  <th className="px-5 py-4 font-semibold text-gray-700">نوع تسهیلات</th>
+                  <th className="px-5 py-4 font-semibold text-gray-700">تاریخ قرارداد</th>
+                  <th className="px-5 py-4 font-semibold text-gray-700">عملیات</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {recentContracts.map((contract) => (
-                  <tr key={contract.id} className="transition hover:bg-slate-50/80">
-                    <td className="whitespace-nowrap px-5 py-4 font-bold text-slate-800">{contract.contractNumber || contract.contractReference || "—"}</td>
-                    <td className="px-5 py-4 text-slate-700">{getApplicantName(contract.customerLinks[0]?.customer ?? contract.customer)}</td>
-                    <td className="px-5 py-4"><span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{getContractTypeTitle(contract.contractType)}</span></td>
-                    <td className="px-5 py-4 text-slate-600">{getLoanTypeTitle(contract.loanType, contract.installmentCount, contract.repaymentMethod)}</td>
-                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">{contract.contractDate || contract.approvalDate || contract.requestDate || "—"}</td>
-                    <td className="px-5 py-4"><Link href={`/template/${contract.id}`} className="inline-flex rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">مشاهده</Link></td>
+                {recentContracts.map((contract, index) => (
+                  <tr key={contract.id} className="transition hover:bg-slate-50">
+                    <td className="whitespace-nowrap px-4 py-3 text-slate-400">{formatCount(index + 1)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">{contract.contractNumber || contract.contractReference || "—"}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-slate-600">{contract.facilityNumber || "—"}</td>
+                    <td className="px-4 py-3 font-medium text-slate-700">{getApplicantName(contract.customerLinks[0]?.customer ?? contract.customer)}</td>
+                    <td className="whitespace-nowrap px-4 py-3"><span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">{getContractTypeTitle(contract.contractType)}</span></td>
+                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">{getLoanTypeTitle(contract.loanType, contract.installmentCount, contract.repaymentMethod)}</td>
+                    <td className="whitespace-nowrap px-5 py-4 text-gray-600">{formatUploadDate(contract.createdAt)}</td>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-2">
+                        <Link href={`/template/${contract.id}`} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">مشاهده</Link>
+                        <Link href={`/template/${contract.id}/contract`} className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700">قرارداد</Link>
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
