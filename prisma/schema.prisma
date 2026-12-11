@@ -174,16 +174,19 @@ model ContractCustomer {
 }
 
 model BankDetails {
-  id                 Int             @id @default(autoincrement())
-  bankName           String?
-  branchName         String?
-  branchCode         String?
-  branchPostalCode   String?
-  branchPhone        String?
-  branchAddress      String?
-  branchManager      String?
-  createdAt          DateTime        @default(now())
-  updatedAt          DateTime        @updatedAt
+  id                      Int      @id @default(autoincrement())
+  bankName                String?
+  branchName              String?
+  branchCode              String?
+  branchPostalCode        String?
+  branchPhone             String?
+  branchAddress           String?
+  branchManager           String?
+  ChairCreditCommittee    String?
+  CreditCommitteeMember1  String?
+  CreditCommitteeMember2  String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
 }
 
 model CounterDetails {
