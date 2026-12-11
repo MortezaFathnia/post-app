@@ -9,6 +9,9 @@ function getContractTypeTitle(contractType: string) {
     case "CREDIT_CARD":
       return "مرابحه کارت اعتباری";
 
+    case "INTEREST_FREE_LOAN":
+      return "قرض الحسنه";
+
     default:
       return "-";
   }
