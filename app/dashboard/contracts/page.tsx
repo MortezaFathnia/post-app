@@ -127,12 +127,12 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
       {/* Statistics */}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {/* Total */}
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-          <p className="text-sm text-gray-500 dark:text-slate-300">
+        <div className="rounded-xl border bg-white p-5 shadow-sm">
+          <p className="text-sm text-gray-500">
             کل قراردادها
           </p>
 
-          <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
+          <p className="mt-2 text-3xl font-bold text-gray-900">
             {totalContracts}
           </p>
         </div>
