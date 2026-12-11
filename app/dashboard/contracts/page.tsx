@@ -318,7 +318,7 @@ export default async function ContractsPage() {
                     </td>
 
                     {/* Date */}
-                    <td className="whitespace-nowrap px-5 py-4 text-gray-600">
+                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">
                       {formatUploadDate(contract.createdAt)}
                     </td>
 

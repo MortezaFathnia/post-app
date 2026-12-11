@@ -176,7 +176,7 @@ export default async function DashboardPage() {
                     <td className="px-4 py-3 font-medium text-slate-700">{getApplicantName(contract.customerLinks[0]?.customer ?? contract.customer)}</td>
                     <td className="whitespace-nowrap px-4 py-3"><span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">{getContractTypeTitle(contract.contractType)}</span></td>
                     <td className="whitespace-nowrap px-5 py-4 text-slate-600">{getLoanTypeTitle(contract.loanType, contract.installmentCount, contract.repaymentMethod)}</td>
-                    <td className="whitespace-nowrap px-5 py-4 text-gray-600">{formatUploadDate(contract.createdAt)}</td>
+                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">{formatUploadDate(contract.createdAt)}</td>
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2">
                         <Link href={`/template/${contract.id}`} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">مشاهده</Link>
