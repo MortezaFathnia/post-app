@@ -292,14 +292,17 @@ export default async function TemplatePage({ params }: PageProps) {
   const baseTemplateData = getTemplateData(templateSource);
   const isMaturityLoan = contract.loanType === "MATURITY";
   const isInstallmentLoan = !isMaturityLoan;
-  const maturityDate = contract.maturityDate
-    || String(archiveRawData["تاریخ سررسید نهایی"] ?? archiveRawData["تاریخ سررسید"] ?? "");
+  const maturityDate = [
+    contract.maturityDate,
+    archiveRawData["تاریخ سررسید نهایی"],
+    archiveRawData["تاریخ سررسید"],
+  ].find((value) => value !== null && value !== undefined && String(value).trim() !== "" && String(value).trim() !== "0") ?? "";
   const templateData = {
     ...baseTemplateData,
     contractDisplayTitle: isMaturityLoan ? "مرابحه سررسیدی" : "مرابحه اقساطی",
     loanTypeTitle: isMaturityLoan ? "سررسیدی" : "اقساطی",
     maturityDate,
-    maturityPayableAmount: contract.salePrice || contract.payableAmount || archiveRawData["مبلغ قابل پرداخت"] || "",
+    maturityPayableAmount: contract.payableAmount || contract.salePrice || archiveRawData["مبلغ قابل پرداخت"] || "",
     maturityPaymentOption: isMaturityLoan ? "☑" : "□",
     equalInstallmentPaymentOption: isInstallmentLoan ? "☑" : "□",
     unequalInstallmentPaymentOption: "□",
