@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { getContractTemplate } from "@/lib/templates/contract-templates";
 import { getTemplateData } from "@/lib/templates/template-data";
 import { getDaysBetweenJalaliDates, sumDatesJalali } from "@/lib/date/jalali";
-import { calculateEqualInstallment, calculateSimpleInterest, formatLoanAmount, parseLoanNumber } from "@/lib/finance/loan-calculations";
+import { calculateEqualInstallment, calculateSimpleInterest, formatLoanAmount, numberToPersianWords, parseLoanNumber } from "@/lib/finance/loan-calculations";
 
 import TemplateToolbar from "./TemplateToolbar";
 
@@ -344,11 +344,16 @@ export default async function TemplatePage({ params }: PageProps) {
     maturityArticle3Style: isMaturityLoan ? "" : "display:none;",
     installmentArticle3Style: isMaturityLoan ? "display:none;" : "",
     salePrice: isMaturityLoan ? formatLoanAmount(maturitySalePrice) : baseTemplateData.salePrice || "",
+    salePriceWords: isMaturityLoan ? numberToPersianWords(maturitySalePrice) : baseTemplateData.salePriceWords || "",
     purchasePrice: isMaturityLoan ? formatLoanAmount(maturityPrincipal) : baseTemplateData.purchasePrice || "",
+    purchasePriceWords: isMaturityLoan ? numberToPersianWords(maturityPrincipal) : baseTemplateData.purchasePriceWords || "",
     profitAmount: isMaturityLoan ? formatLoanAmount(maturityProfit) : baseTemplateData.profitAmount || "",
+    profitAmountWords: isMaturityLoan ? numberToPersianWords(maturityProfit) : baseTemplateData.profitAmountWords || "",
     interestRate: isMaturityLoan ? maturityRate : baseTemplateData.interestRate || "",
     prepayment: isMaturityLoan ? formatLoanAmount(maturityPrepayment) : baseTemplateData.prepayment || "",
+    prepaymentWords: isMaturityLoan ? numberToPersianWords(maturityPrepayment) : baseTemplateData.prepaymentWords || "",
     payableAmount: isMaturityLoan ? formatLoanAmount(maturityPayableAmount) : baseTemplateData.payableAmount || "",
+    payableAmountWords: isMaturityLoan ? numberToPersianWords(maturityPayableAmount) : baseTemplateData.payableAmountWords || "",
     installmentCount: isMaturityLoan
       ? (contract.installmentCount || archiveRawData["تعداد اقساط"] || "1")
       : baseTemplateData.installmentCount,
