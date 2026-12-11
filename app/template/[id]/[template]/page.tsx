@@ -840,7 +840,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
 
   return (
     <div style={{ minHeight: "100vh", background: "#f3f4f6" }}>
-      <TemplateToolbar backUrl={`/template/${contract.id}`} />
+      <TemplateToolbar backUrl={`/template/${contract.id}`} showDownload={template !== "request"} />
       <main style={{ padding: "20px" }}>
         <iframe
           title={templateDefinition.title}
