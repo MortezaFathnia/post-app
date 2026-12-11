@@ -290,8 +290,28 @@ export default async function TemplatePage({ params }: PageProps) {
     type: borrower?.personType === "حقوقی" ? "COMPANY" : "INDIVIDUAL",
   };
   const baseTemplateData = getTemplateData(templateSource);
+  const isMaturityLoan = contract.loanType === "MATURITY";
+  const isInstallmentLoan = !isMaturityLoan;
+  const maturityDate = contract.maturityDate
+    || String(archiveRawData["تاریخ سررسید نهایی"] ?? archiveRawData["تاریخ سررسید"] ?? "");
   const templateData = {
     ...baseTemplateData,
+    contractDisplayTitle: isMaturityLoan ? "مرابحه سررسیدی" : "مرابحه اقساطی",
+    loanTypeTitle: isMaturityLoan ? "سررسیدی" : "اقساطی",
+    maturityDate,
+    maturityPayableAmount: contract.salePrice || contract.payableAmount || archiveRawData["مبلغ قابل پرداخت"] || "",
+    maturityPaymentOption: isMaturityLoan ? "☑" : "□",
+    equalInstallmentPaymentOption: isInstallmentLoan ? "☑" : "□",
+    unequalInstallmentPaymentOption: "□",
+    installmentDetailsStyle: isInstallmentLoan ? "" : "display:none;",
+    maturityDetailsStyle: isMaturityLoan ? "" : "display:none;",
+    latePaymentStartLabel: isMaturityLoan ? "سررسید نهایی" : "سررسید اقساط",
+    noticeDueCondition: isMaturityLoan
+      ? "گذشت حداکثر دو ماه از تاریخ سررسید نهایی"
+      : "گذشت حداکثر دو ماه از سررسید هر یک از اقساط",
+    article9RepaymentText: isMaturityLoan
+      ? "متقاضی اظهار نمود از مقررات و ضوابط بانک در خصوص تسهیلات مرابحه مطلع گردیده و حائز شرایط دریافت تسهیلات می‌باشد. در صورتی که به تشخیص بانک، متقاضی از مفاد این قرارداد از جمله هرگونه معامله ناقله تحت هر عنوان نسبت به عین مورد وثیقه این قرارداد تخطی نموده و یا از تسهیلات به نحو غیرمجاز استفاده نموده باشد، بانک می‌تواند مانده مطالبات را به دین حال تبدیل نماید. چنانچه متقاضی مبلغ قابل پرداخت موضوع ماده (3) را در تاریخ سررسید نهایی پرداخت ننماید، بانک حق مطالبه تمام مطالبات خود را مطابق مفاد این قرارداد خواهد داشت."
+      : "متقاضی اظهار نمود از مقررات و ضوابط بانک در خصوص تسهیلات مرابحه مطلع گردیده و حائز شرایط دریافت تسهیلات می‌باشد. در صورتی که به تشخیص بانک، متقاضی از مفاد این قرارداد از جمله هرگونه معامله ناقله تحت هر عنوان نسبت به عین مورد وثیقه این قرارداد تخطی نموده و یا از تسهیلات به نحو غیرمجاز استفاده نموده باشد، بانک می‌تواند مانده مطالبات را به دین حال تبدیل نماید. چنانچه متقاضی اقساط مذکور در ماده (3) را در سررسید مقرر پرداخت ننماید، باقی‌مانده اقساط حسب ضوابط ابلاغی از سوی بانک مرکزی جمهوری اسلامی ایران، تبدیل به دین حال شده و بانک حق مطالبه تمامی طلب خود را از متقاضی به صورت یک‌جا خواهد داشت.",
     // Shared bank and borrower values are explicit so source-sheet data cannot override linked records.
     branchName: bankDetails.branchName,
     branchAddress: bankDetails.branchAddress,
@@ -349,20 +369,18 @@ export default async function TemplatePage({ params }: PageProps) {
     templateData.purchasePrice || templateData.approvedAmount || templateData.payableAmount;
   const installmentRate = templateData.interestRate;
   const installmentCount = templateData.installmentCount || templateData.contractDuration || templateData.duration;
-  const installmentCalculation = calculateEqualInstallment(
-    installmentPrincipal,
-    installmentRate,
-    installmentCount,
-  );
+  const installmentCalculation = isInstallmentLoan
+    ? calculateEqualInstallment(installmentPrincipal, installmentRate, installmentCount)
+    : null;
   const finalTemplateData = {
     ...templateData,
-    installmentAmount: installmentCalculation.installment > 0
+    installmentAmount: installmentCalculation && installmentCalculation.installment > 0
       ? formatLoanAmount(installmentCalculation.installment)
       : templateData.installmentAmount ?? "",
-    totalRepayment: installmentCalculation.totalRepayment > 0
+    totalRepayment: installmentCalculation && installmentCalculation.totalRepayment > 0
       ? formatLoanAmount(installmentCalculation.totalRepayment)
       : templateData.totalRepayment ?? "",
-    totalInterest: installmentCalculation.totalInterest > 0
+    totalInterest: installmentCalculation && installmentCalculation.totalInterest > 0
       ? formatLoanAmount(installmentCalculation.totalInterest)
       : templateData.totalInterest ?? "",
   };
