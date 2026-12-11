@@ -1,674 +1,649 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>فرم شماره (۱) - اطلاعات تسهیلات</title>
 
-  </head>
+</head>
 
-<body class="template-credit-card-approval">
+<body class="template-credit-card-approval table-bordered">
   <div class="document-date-top"><strong>تاریخ:</strong> {{documentDate}}</div>
+  <div class="page">
 
-
-<div class="page">
-
-  <!-- =====================================================
+    <!-- =====================================================
        HEADER
        ===================================================== -->
 
-  <header class="header">
+    <header class="header">
 
-    <div class="header-code">
-      V030304
-    </div>
+      <div class="header-code">
+        V030304
+      </div>
 
-    <div class="header-title">
-      فرم شماره (۱)
-    </div>
+      <div class="header-title">
+        فرم شماره (۱)
+      </div>
 
-    <div class="header-subtitle">
-      اطلاعات تسهیلات
-    </div>
+      <div class="header-subtitle">
+        اطلاعات تسهیلات
+      </div>
 
-  </header>
+    </header>
 
 
-  <!-- =====================================================
+    <!-- =====================================================
        جدول (1)
        اطلاعات متقاضی
        ===================================================== -->
 
-  <div class="section-title">
-    جدول (۱)
-  </div>
+    <table class="table-bordered table">
 
-  <table class="table-1">
+      <thead>
+        <tr>
+          <th>نام متقاضی</th>
+          <th>شخصیت متقاضی</th>
+          <th>نوع مصوبه</th>
+          <th>شعبه مجری</th>
+          <th>مرجع تصویب نهایی</th>
+        </tr>
+      </thead>
 
-    <thead>
-      <tr>
-        <th>نام متقاضی</th>
-        <th>شخصیت متقاضی</th>
-        <th>نوع مصوبه</th>
-        <th>شعبه</th>
-        <th>مرجع تصویب نهایی</th>
-      </tr>
-    </thead>
+      <tbody>
+        <tr>
 
-    <tbody>
-      <tr>
+          <td>
+            {{applicantName}}
+          </td>
 
-        <td>
-          {{applicantName}}
-        </td>
+          <td>
+            {{customerTypeTitle}}
+          </td>
 
-        <td>
-          {{customerTypeTitle}}
-        </td>
+          <td>
+            عادی
+            {{approvalType}}
+          </td>
 
-        <td>
-          {{approvalType}}
-        </td>
+          <td>
+            {{branchName}}
+          </td>
 
-        <td>
-          {{branchName}}
-        </td>
+          <td>
+            کمیته اعتبارات شعبه
+            {{finalApprovalAuthority}}
+          </td>
 
-        <td>
-          {{finalApprovalAuthority}}
-        </td>
+        </tr>
+      </tbody>
 
-      </tr>
-    </tbody>
-
-  </table>
-
-
-  <!-- =====================================================
+    </table>
+    <!-- =====================================================
        جدول (2)
        اطلاعات درخواست
        ===================================================== -->
+    <table class="table-2">
+      <tbody>
+        <tr>
+          <th class="label">
+            شماره درخواست
+          </th>
+          <td class="value-cell">
+            {{requestNumber}}
+          </td>
+          <th class="label">
+            تاریخ درخواست
+          </th>
+          <td class="value-cell">
+            {{requestDate}}
+          </td>
+        </tr>
+        <tr>
+          <th class="label">
+            مبلغ درخواست
+          </th>
+          <td class="value-cell">
+            {{requestedAmount}}
+          </td>
+          <th class="label">
+            شناسه / کد ملی
+          </th>
+          <td class="value-cell">
+            {{nationalCode}}
+          </td>
+        </tr>
 
-  <div class="section-title">
-    جدول (۲)
-  </div>
+        <tr>
 
-  <table class="table-2">
+          <th class="label">
+            شماره / کد اقتصادی
+          </th>
 
-    <tbody>
+          <td class="value-cell">
+            {{economicCode}}
+          </td>
 
-      <tr>
+          <td colspan="2">
+          </td>
 
-        <th class="label">
-          شماره درخواست
-        </th>
+        </tr>
 
-        <td class="value-cell">
-          {{requestNumber}}
-        </td>
+        <tr>
 
-        <th class="label">
-          تاریخ درخواست
-        </th>
+          <th class="label">
+            نام کارشناس اعتباری /
+            مسئول تهیه گزارش
+          </th>
 
-        <td class="value-cell">
-          {{requestDate}}
-        </td>
+          <td colspan="3">
+            {{creditExpertName}}
+          </td>
 
-      </tr>
+        </tr>
 
-      <tr>
+        <tr>
 
-        <th class="label">
-          مبلغ درخواست
-        </th>
+          <th class="label">
+            شماره گزارش
+          </th>
 
-        <td class="value-cell">
-          {{requestedAmount}}
-        </td>
+          <td>
+            {{reportNumber}}
+          </td>
 
-        <th class="label">
-          شناسه / کد ملی
-        </th>
+          <th class="label">
+            تاریخ گزارش کارشناسی
+          </th>
 
-        <td class="value-cell">
-          {{nationalCode}}
-        </td>
+          <td>
+            {{reportDate}}
+          </td>
 
-      </tr>
+        </tr>
 
-      <tr>
+        <tr>
 
-        <th class="label">
-          شماره / کد اقتصادی
-        </th>
+          <th class="label">
+            شماره پاسخ حوزه
+          </th>
 
-        <td class="value-cell">
-          {{economicCode}}
-        </td>
+          <td>
+            {{areaResponseNumber}}
+          </td>
 
-        <td colspan="2">
-        </td>
+          <th class="label">
+            تاریخ پاسخ حوزه مالیاتی
+          </th>
 
-      </tr>
+          <td>
+            {{taxResponseDate}}
+          </td>
 
-      <tr>
+        </tr>
 
-        <th class="label">
-          نام کارشناس اعتباری /
-          مسئول تهیه گزارش
-        </th>
+        <tr>
 
-        <td colspan="3">
-          {{creditExpertName}}
-        </td>
+          <th class="label">
+            منبع تأمین تسهیلات
+          </th>
 
-      </tr>
+          <td colspan="3">
+            منابع داخلی
+            {{financingSource}}
+          </td>
 
-      <tr>
+        </tr>
 
-        <th class="label">
-          شماره گزارش
-        </th>
+        <tr>
 
-        <td>
-          {{reportNumber}}
-        </td>
+          <th class="label">
+            محل مصرف
+          </th>
 
-        <th class="label">
-          تاریخ گزارش کارشناسی
-        </th>
+          <td colspan="3">
+            گناباد
+            {{placeOfUse}}
+          </td>
 
-        <td>
-          {{reportDate}}
-        </td>
+        </tr>
 
-      </tr>
+        <tr>
 
-      <tr>
+          <th class="label">
+            کد فعالیت SIC
+          </th>
 
-        <th class="label">
-          شماره پاسخ حوزه
-        </th>
+          <td colspan="3">
+            01
+            {{sicCode}}
+          </td>
 
-        <td>
-          {{areaResponseNumber}}
-        </td>
+        </tr>
 
-        <th class="label">
-          تاریخ پاسخ حوزه مالیاتی
-        </th>
+      </tbody>
 
-        <td>
-          {{taxResponseDate}}
-        </td>
-
-      </tr>
-
-      <tr>
-
-        <th class="label">
-          منبع تأمین تسهیلات
-        </th>
-
-        <td colspan="3">
-          {{financingSource}}
-        </td>
-
-      </tr>
-
-      <tr>
-
-        <th class="label">
-          محل مصرف
-        </th>
-
-        <td colspan="3">
-          {{placeOfUse}}
-        </td>
-
-      </tr>
-
-      <tr>
-
-        <th class="label">
-          کد فعالیت SIC
-        </th>
-
-        <td colspan="3">
-          {{sicCode}}
-        </td>
-
-      </tr>
-
-    </tbody>
-
-  </table>
+    </table>
 
 
-  <!-- =====================================================
+    <!-- =====================================================
        جدول (3)
        مبلغ و شرایط تسهیلات
        ===================================================== -->
 
-  <div class="section-title">
-    جدول (۳)
-  </div>
+    <div class="section-title">
+      مبلغ و شرایط تسهیلات
+    </div>
 
-  <table class="table-3">
+    <table class="table-3">
 
-    <thead>
-      <tr>
-        <th>ردیف</th>
-        <th>شرح</th>
-        <th>حروف</th>
-        <th>مبلغ / توضیحات</th>
-        <th>واحد</th>
-      </tr>
-    </thead>
+      <thead>
+        <tr>
+          <th>ردیف</th>
+          <th>شرح</th>
+          <th>حروف</th>
+          <th>مبلغ / توضیحات</th>
+          <th>واحد</th>
+        </tr>
+      </thead>
 
-    <tbody>
+      <tbody>
 
-      <tr>
+        <tr>
 
-        <td>۱</td>
+          <td>۱</td>
 
-        <td>
-          مبلغ خرید نقدی
-        </td>
+          <td>
+            مبلغ خرید نقدی
+          </td>
 
-        <td>
-          حروف
-        </td>
+          <td>
+            {{purchasePriceWords}}
+          </td>
 
-        <td>
-          {{purchasePriceWords}}
-        </td>
+          <td>
+            {{purchasePrice}}
+          </td>
 
-        <td>
-          {{purchasePrice}}
-          ریال
-        </td>
+          <td>
+            ریال
+          </td>
+        </tr>
 
-      </tr>
+        <tr>
 
-      <tr>
+          <td>۲</td>
 
-        <td>۲</td>
+          <td>
+            مبلغ تسهیلات مصوب
+          </td>
 
-        <td>
-          مبلغ تسهیلات مصوب
-        </td>
+          <td>
+            {{approvedFacilityAmountWords}}
+          </td>
 
-        <td>
-          حروف
-        </td>
+          <td>
+            {{approvedFacilityAmount}}
+          </td>
 
-        <td>
-          {{approvedFacilityAmountWords}}
-        </td>
+          <td>
+            ریال
+          </td>
 
-        <td>
-          {{approvedFacilityAmount}}
-          ریال
-        </td>
+        </tr>
 
-      </tr>
+        <tr>
 
-      <tr>
+          <td>۳</td>
 
-        <td>۳</td>
+          <td>
+            پیش پرداخت مشتری
+          </td>
 
-        <td>
-          پیش پرداخت مشتری
-        </td>
+          <td>
+            {{prepaymentWords}}
+          </td>
 
-        <td>
-          حروف
-        </td>
+          <td>
+            {{prepayment}}
+          </td>
+          <td>
+            ریال
+          </td>
+        </tr>
 
-        <td>
-          {{prepaymentWords}}
-        </td>
+        <tr>
 
-        <td>
-          {{prepayment}}
-          ریال
-        </td>
+          <td>۴</td>
 
-      </tr>
+          <td colspan="2">
+            هدف از پرداخت
+          </td>
 
-      <tr>
+          <td colspan="2">
+            {{facilityPurpose}}
+          </td>
 
-        <td>۴</td>
+        </tr>
 
-        <td colspan="2">
-          هدف از پرداخت
-        </td>
+        <tr>
 
-        <td colspan="2">
-          {{facilityPurpose}}
-        </td>
+          <td>۵</td>
 
-      </tr>
+          <td colspan="2">
+            نحوه پرداخت تسهیلات
+          </td>
 
-      <tr>
+          <td colspan="2">
+            {{paymentMethod}}
+          </td>
 
-        <td>۵</td>
+        </tr>
 
-        <td colspan="2">
-          نحوه پرداخت تسهیلات
-        </td>
+        <tr>
 
-        <td colspan="2">
-          {{paymentMethod}}
-        </td>
+          <td>۶</td>
 
-      </tr>
+          <td colspan="2">
+            نرخ سود
+          </td>
 
-      <tr>
+          <td colspan="2">
+            {{interestRate}}
+            درصد
+          </td>
 
-        <td>۶</td>
+        </tr>
 
-        <td colspan="2">
-          نرخ سود
-        </td>
+      </tbody>
 
-        <td colspan="2">
-          {{interestRate}}
-          درصد
-        </td>
-
-      </tr>
-
-    </tbody>
-
-  </table>
+    </table>
 
 
-  <!-- =====================================================
+    <!-- =====================================================
        جدول (4)
        دوره بازپرداخت
        ===================================================== -->
 
-  <div class="section-title">
-    جدول (۴)
-  </div>
+    <div class="section-title">
+      جدول (۴)
+    </div>
 
-  <table class="table-4">
+    <table class="table-4">
 
-    <thead>
-      <tr>
-        <th>
-          مدت تا سررسید قرارداد
-        </th>
+      <thead>
+        <tr>
+          <th>
+            مدت تا سررسید قرارداد
+          </th>
 
-        <th>
-          دوره تنفس (برحسب روز)
-        </th>
+          <th>
+            دوره تنفس (برحسب روز)
+          </th>
 
-        <th>
-          تعداد اقساط
-        </th>
+          <th>
+            تعداد اقساط
+          </th>
 
-        <th>
-          فاصله اقساط
-        </th>
-      </tr>
-    </thead>
+          <th>
+            فاصله اقساط
+          </th>
+        </tr>
+      </thead>
 
-    <tbody>
+      <tbody>
 
-      <tr>
+        <tr>
 
-        <td>
-          {{contractDuration}}
-        </td>
+          <td>
+            {{contractDuration}}
+          </td>
 
-        <td>
-          {{gracePeriodDays}}
-        </td>
+          <td>
+            {{gracePeriodDays}}
+          </td>
 
-        <td>
-          {{installmentCount}}
-        </td>
+          <td>
+            {{installmentCount}}
+          </td>
 
-        <td>
-          {{installmentInterval}}
-        </td>
+          <td>
+            {{installmentInterval}}
+          </td>
 
-      </tr>
+        </tr>
 
-    </tbody>
+      </tbody>
 
-  </table>
+    </table>
 
 
-  <!-- =====================================================
+    <!-- =====================================================
        جدول (5)
        وثایق و تضمینات
        ===================================================== -->
 
-  <div class="section-title">
-    جدول (۵) - وثایق و تضمینات
-  </div>
+    <div class="section-title">
+      جدول (۵) - وثایق و تضمینات
+    </div>
 
-  <table class="table-5">
+    <table class="table-5">
 
-    <thead>
-      <tr>
-        <th>ردیف</th>
-        <th>نوع وثیقه / تضمین</th>
-      </tr>
-    </thead>
+      <thead>
+        <tr>
+          <th>ردیف</th>
+          <th>نوع وثیقه / تضمین</th>
+        </tr>
+      </thead>
 
-    <tbody>
+      <tbody>
 
-      <tr>
+        <tr>
 
-        <td>۱</td>
+          <td>۱</td>
 
-        <td class="right">
-          {{collateralDescription}}
-        </td>
+          <td class="right">
+            {{collateralDescription}}
+          </td>
 
-      </tr>
+        </tr>
 
-      <tr>
+        <tr>
 
-        <td>۲</td>
+          <td>۲</td>
 
-        <td class="right">
-          {{collateralDescription2}}
-        </td>
+          <td class="right">
+            {{collateralDescription2}}
+          </td>
 
-      </tr>
+        </tr>
 
-      <tr>
+        <tr>
 
-        <td>۳</td>
+          <td>۳</td>
 
-        <td class="right">
-          {{collateralDescription3}}
-        </td>
+          <td class="right">
+            {{collateralDescription3}}
+          </td>
 
-      </tr>
+        </tr>
 
-    </tbody>
+      </tbody>
 
-  </table>
+    </table>
 
 
-  <!-- =====================================================
+    <!-- =====================================================
        جدول (6)
        شرایط
        ===================================================== -->
 
-  <div class="section-title">
-    جدول (۶) - شرایط
-  </div>
+    <div class="section-title">
+      جدول (۶) - شرایط
+    </div>
 
-  <table class="table-6">
+    <table class="table-6">
 
-    <thead>
-      <tr>
-        <th>ردیف</th>
-        <th>شرایط و توضیحات</th>
-      </tr>
-    </thead>
+      <thead>
+        <tr>
+          <th>ردیف</th>
+          <th>شرایط و توضیحات</th>
+        </tr>
+      </thead>
 
-    <tbody>
+      <tbody>
 
-      <tr>
+        <tr>
 
-        <td>۱</td>
+          <td>۱</td>
 
-        <td class="right">
-          {{condition1}}
-        </td>
+          <td class="right">
+            {{condition1}}
+          </td>
 
-      </tr>
+        </tr>
 
-      <tr>
+        <tr>
 
-        <td>۲</td>
+          <td>۲</td>
 
-        <td class="right">
-          {{condition2}}
-        </td>
+          <td class="right">
+            {{condition2}}
+          </td>
 
-      </tr>
+        </tr>
 
-      <tr>
+        <tr>
 
-        <td>۳</td>
+          <td>۳</td>
 
-        <td class="right">
-          {{condition3}}
-        </td>
+          <td class="right">
+            {{condition3}}
+          </td>
 
-      </tr>
+        </tr>
 
-      <tr>
+        <tr>
 
-        <td>۴</td>
+          <td>۴</td>
 
-        <td class="right">
-          {{condition4}}
-        </td>
+          <td class="right">
+            {{condition4}}
+          </td>
 
-      </tr>
+        </tr>
 
-    </tbody>
+      </tbody>
 
-  </table>
+    </table>
 
 
-  <!-- =====================================================
+    <!-- =====================================================
        جدول (7)
        اعضای کمیته اعتباری
        ===================================================== -->
 
-  <div class="section-title">
-    جدول (۷) - اعضای کمیته اعتباری
-  </div>
+    <div class="section-title">
+      جدول (۷) - اعضای کمیته اعتباری
+    </div>
 
-  <table class="committee-table">
+    <table class="committee-table">
 
-    <thead>
+      <thead>
 
-      <tr>
+        <tr>
 
-        <th>
-          رئیس شعبه
-        </th>
+          <th>
+            رئیس شعبه
+          </th>
 
-        <th>
-          معاون شعبه
-        </th>
+          <th>
+            معاون شعبه
+          </th>
 
-        <th>
-          رئیس دایره اعتبارات /
-          اعضای کمیته اعتباری
-        </th>
+          <th>
+            رئیس دایره اعتبارات /
+            اعضای کمیته اعتباری
+          </th>
 
-        <th>
-          رئیس دایره صندوق
-        </th>
+          <th>
+            رئیس دایره صندوق
+          </th>
 
-      </tr>
+        </tr>
 
-    </thead>
+      </thead>
 
-    <tbody>
+      <tbody>
 
-      <tr>
+        <tr>
 
-        <td>
+          <td>
 
-          <div class="value">
-            {{branchManager}}
-          </div>
+            <div class="value">
+              {{branchManager}}
+            </div>
 
-          <div class="signature-space"></div>
+            <div class="signature-space"></div>
 
-          امضاء
+            امضاء
 
-        </td>
+          </td>
 
-        <td>
+          <td>
 
-          <div class="value">
-            {{branchDeputy}}
-          </div>
+            <div class="value">
+              {{branchDeputy}}
+            </div>
 
-          <div class="signature-space"></div>
+            <div class="signature-space"></div>
 
-          امضاء
+            امضاء
 
-        </td>
+          </td>
 
-        <td>
+          <td>
 
-          <div class="value">
-            {{creditCommitteeMember}}
-          </div>
+            <div class="value">
+              {{creditCommitteeMember}}
+            </div>
 
-          <div class="signature-space"></div>
+            <div class="signature-space"></div>
 
-          امضاء
+            امضاء
 
-        </td>
+          </td>
 
-        <td>
+          <td>
 
-          <div class="value">
-            {{fundManager}}
-          </div>
+            <div class="value">
+              {{fundManager}}
+            </div>
 
-          <div class="signature-space"></div>
+            <div class="signature-space"></div>
 
-          امضاء
+            امضاء
 
-        </td>
+          </td>
 
-      </tr>
+        </tr>
 
-    </tbody>
+      </tbody>
 
-  </table>
+    </table>
 
 
-  <!-- =====================================================
+    <!-- =====================================================
        FOOTER
        ===================================================== -->
 
-  <div class="footer">
-    فرم شماره (۱) - اطلاعات تسهیلات
+    <div class="footer">
+      فرم شماره (۱) - اطلاعات تسهیلات
+    </div>
+
   </div>
 
-</div>
-
 </body>
-</html>
+
+</html> 
