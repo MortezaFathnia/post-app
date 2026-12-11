@@ -40,6 +40,15 @@ function getApplicantName(customer: {
   return [customer.name, customer.lastName].filter(Boolean).join(" ") || "-";
 }
 
+function formatUploadDate(date: Date) {
+  return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: "Asia/Tehran",
+  }).format(date);
+}
+
 export default async function ContractsPage() {
   const contracts = await prisma.contractDetails.findMany({
     where: { creationSource: "EXCEL" },
@@ -310,7 +319,7 @@ export default async function ContractsPage() {
 
                     {/* Date */}
                     <td className="whitespace-nowrap px-5 py-4 text-gray-600">
-                      {contract.contractDate || "-"}
+                      {formatUploadDate(contract.createdAt)}
                     </td>
 
                     {/* Actions */}
