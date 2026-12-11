@@ -519,13 +519,10 @@ export default async function TemplatePage({ params }: PageProps) {
     const inactiveArticleHeading = isMaturityLoan
       ? "ماده -3 کل بهای فروش مورد معامله"
       : "ماده 3- کل بهای فروش مورد معامله";
-    const escapedHeading = inactiveArticleHeading.replace(/[.*+?^${}()|[\]\\]/g, "\\  const replacedHtml = replaceTemplate(templateHtml, finalTemplateData);
-");
-    const inactiveArticlePattern = new RegExp(
-      `<section\\b(?=[^>]*class="contract-terms")[^>]*>\\s*<header>\\s*<h2>\\s*${escapedHeading}\\s*</h2>[\\s\\S]*?<\\/section>`,
-      "i",
+    replacedHtml = replacedHtml.replace(
+      /<section\\b(?=[^>]*class="contract-terms")[^>]*>[\\s\\S]*?<\\/section>/gi,
+      (section) => section.includes(inactiveArticleHeading) ? "" : section,
     );
-    replacedHtml = replacedHtml.replace(inactiveArticlePattern, "");
   }
   const sharedStylePath = path.join(process.cwd(), "templates", "shared", "template.css");
   const sharedStyles = await readFile(sharedStylePath, "utf8");
