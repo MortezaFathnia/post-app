@@ -65,3 +65,19 @@ export function calculateEqualInstallment(
 export function formatLoanAmount(value: number): string {
   return new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(Math.round(value));
 }
+
+
+/** Calculates simple interest using: principal × annual rate × days ÷ 365.
+ * Rates may be supplied as 23 (percent) or 0.23 (decimal).
+ */
+export function calculateSimpleInterest(
+  principalValue: unknown,
+  annualRateValue: unknown,
+  daysValue: unknown,
+): number {
+  const principal = Math.max(0, parseLoanNumber(principalValue));
+  const rawRate = Math.max(0, parseLoanNumber(annualRateValue));
+  const annualRate = rawRate > 1 ? rawRate / 100 : rawRate;
+  const days = Math.max(0, parseLoanNumber(daysValue));
+  return (principal * annualRate * days) / 365;
+}
