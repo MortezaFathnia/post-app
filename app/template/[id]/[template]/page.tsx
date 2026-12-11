@@ -145,18 +145,24 @@ export default async function TemplatePage({ params }: PageProps) {
   ]);
 
   const latestArchiveRecord = archiveRecords[0] ?? null;
-  // Ignore empty legacy rows and take the first populated value for each shared bank setting.
+  // Resolve bank details for the branch encoded in the facility number (segment 2).
+  // This prevents another branch's settings from appearing on this approval form.
+  const contractBranchCode = contract.facilityNumber?.split(".")[1]?.trim() ?? "";
+  const bankDetailsRecord =
+    bankDetailsRecords.find((record) => record.branchCode?.trim() === contractBranchCode)
+    ?? bankDetailsRecords.find((record) => record.branchName?.trim() || record.bankName?.trim())
+    ?? null;
   const bankDetails = {
-    bankName: bankDetailsRecords.find((record) => record.bankName?.trim())?.bankName ?? "",
-    branchName: bankDetailsRecords.find((record) => record.branchName?.trim())?.branchName ?? "",
-    branchCode: bankDetailsRecords.find((record) => record.branchCode?.trim())?.branchCode ?? "",
-    branchPostalCode: bankDetailsRecords.find((record) => record.branchPostalCode?.trim())?.branchPostalCode ?? "",
-    branchPhone: bankDetailsRecords.find((record) => record.branchPhone?.trim())?.branchPhone ?? "",
-    branchAddress: bankDetailsRecords.find((record) => record.branchAddress?.trim())?.branchAddress ?? "",
-    branchManager: bankDetailsRecords.find((record) => record.branchManager?.trim())?.branchManager ?? "",
-    ChairCreditCommittee: bankDetailsRecords.find((record) => record.ChairCreditCommittee?.trim())?.ChairCreditCommittee ?? "",
-    CreditCommitteeMember1: bankDetailsRecords.find((record) => record.CreditCommitteeMember1?.trim())?.CreditCommitteeMember1 ?? "",
-    CreditCommitteeMember2: bankDetailsRecords.find((record) => record.CreditCommitteeMember2?.trim())?.CreditCommitteeMember2 ?? "",
+    bankName: bankDetailsRecord?.bankName ?? "",
+    branchName: bankDetailsRecord?.branchName ?? "",
+    branchCode: bankDetailsRecord?.branchCode ?? "",
+    branchPostalCode: bankDetailsRecord?.branchPostalCode ?? "",
+    branchPhone: bankDetailsRecord?.branchPhone ?? "",
+    branchAddress: bankDetailsRecord?.branchAddress ?? "",
+    branchManager: bankDetailsRecord?.branchManager ?? "",
+    ChairCreditCommittee: bankDetailsRecord?.ChairCreditCommittee ?? "",
+    CreditCommitteeMember1: bankDetailsRecord?.CreditCommitteeMember1 ?? "",
+    CreditCommitteeMember2: bankDetailsRecord?.CreditCommitteeMember2 ?? "",
   };
   const archiveRawData = latestArchiveRecord?.rawData
     && typeof latestArchiveRecord.rawData === "object"
