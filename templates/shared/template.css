@@ -292,3 +292,8 @@ header h2 {
   border: 1px solid;
   position: absolute;
 }
+
+.signature-space {
+  height: 10rem;
+  text-align: center;
+}
