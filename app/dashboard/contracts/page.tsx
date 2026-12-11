@@ -201,10 +201,6 @@ export default async function ContractsPage() {
                 </th>
 
                 <th className="px-5 py-4 text-right font-semibold text-gray-700">
-                  شماره تسهیلات
-                </th>
-
-                <th className="px-5 py-4 text-right font-semibold text-gray-700">
                   متقاضی
                 </th>
 
@@ -269,11 +265,6 @@ export default async function ContractsPage() {
                     {/* Contract number */}
                     <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">
                       {contract.contractNumber || "-"}
-                    </td>
-
-                    {/* Contract code */}
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-600">
-                      {contract.facilityNumber || "-"}
                     </td>
 
                     {/* Applicant */}
