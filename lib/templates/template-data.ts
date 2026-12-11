@@ -109,6 +109,11 @@ export function getTemplateData(customer: TemplateDataSource) {
     // installment loans, calculate it as one month after the server date.
     firstInstallmentDate: calculatedFirstInstallmentDate,
     installmentCount: rawInstallmentCount,
+    interestRate: firstNonEmpty(
+      customer.interestRate,
+      rawDbData["نرخ سود تسهیلات"],
+      rawDbData["نرخ سود"],
+    ),
     serverDate: getTodayDateJalali(),
     // Date displayed at the top of every generated contract/template.
     documentDate: firstNonEmpty(customer.contractDate, getTodayDateJalali()),
