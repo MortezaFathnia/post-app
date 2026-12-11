@@ -53,12 +53,6 @@ export const contractTemplateSets: ContractTemplateSet[] = [
     title: "قرض الحسنه",
     templates: [
       {
-        id: "request",
-        title: "درخواست",
-        description: "فرم درخواست تسهیلات قرض الحسنه",
-        file: "request.html",
-      },
-      {
         id: "contract",
         title: "قرارداد قرض الحسنه",
         description: "قرارداد قرض الحسنه",
