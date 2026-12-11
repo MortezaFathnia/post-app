@@ -108,7 +108,7 @@ function replaceTemplate(html: string, data: Record<string, unknown>): string {
   });
 }
 
-export default async function TemplatePage({ params }: PageProps) {
+export default async function TemplatePage({ params, searchParams }: PageProps) {
   const [{ id, template }, query] = await Promise.all([params, searchParams]);
   const contractId = Number(id);
   const shouldDownloadPdf = query.action === "pdf";
