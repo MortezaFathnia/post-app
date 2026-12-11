@@ -405,6 +405,11 @@ export default async function TemplatePage({ params }: PageProps) {
     installmentPaymentOption: contract.loanType === "MATURITY" ? "□" : "☑",
     maturityPaymentOption: contract.loanType === "MATURITY" ? "☑" : "□",
     repaymentMethodTitle: contract.loanType === "MATURITY" ? "یکجا در سررسید" : "اقساط ماهیانه",
+    cardInstallmentOnlyStyle: contract.loanType === "MATURITY" ? "display:none;" : "",
+    cardLastPaymentTerm: contract.loanType === "MATURITY" ? "سررسید نهایی صورت‌حساب" : "سررسید آخرین قسط",
+    cardNoticeCondition: contract.loanType === "MATURITY"
+      ? "گذشت حداکثر دو ماه از تاریخ سررسید صورت‌حساب"
+      : "گذشت حداکثر دو ماه از سررسید هر یک از اقساط",
     cardIssuanceFee: archiveRawData["کارمزد صدور کارت اعتباری مرابحه"]
       || archiveRawData["کارمزد صدور کارت"]
       || "",
