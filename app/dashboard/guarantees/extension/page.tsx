@@ -141,10 +141,6 @@ export default function GuaranteeExtensionPage() {
         </div>
       </section>
 
-      <section className="no-print text-center text-xs text-amber-700">
-        تصویر پس‌زمینه باید در مسیر public/guarantee-extension-background.jpeg قرار داشته باشد.
-      </section>
-
       <section className="guarantee-a4 mx-auto relative w-full overflow-hidden bg-white shadow-xl" aria-label="پیش‌نمایش فرم تمدید ضمانتنامه">
         <img
           src="/guarantee-extension-background.jpeg"
