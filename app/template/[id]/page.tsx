@@ -430,7 +430,7 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
               <div>
                 <h2 className="text-lg font-bold text-slate-900">انتخاب سند</h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  فهرست اسناد قابل تهیه برای این قرارداد؛ برای هر سند می‌توانید جزئیات را مشاهده، فایل HTML را دریافت یا آن را چاپ کنید.
+                  فهرست اسناد قابل تهیه برای این قرارداد؛ جزئیات هر سند را مشاهده، خروجی PDF دریافت یا سند را چاپ کنید.
                 </p>
               </div>
               <span className="inline-flex w-fit items-center rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
@@ -484,12 +484,12 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
                                 مشاهده
                               </Link>
                               <Link
-                                href={`${documentUrl}?action=download`}
+                                href={`${documentUrl}?action=pdf`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
                               >
-                                دانلود HTML
+                                دانلود PDF
                               </Link>
                               <Link
                                 href={`${documentUrl}?action=print`}
