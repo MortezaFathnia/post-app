@@ -38,6 +38,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         description: "تعهدنامه مرتبط با قرارداد مرابحه",
         file: "commitment.html",
       },
+
+      {
+        id: "approval",
+        title: "مصوبه",
+        description: "مصوبه تسهیلات مرابحه",
+        file: "approval.html",
+      },
     ],
   },
 
