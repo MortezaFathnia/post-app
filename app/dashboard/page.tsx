@@ -70,7 +70,6 @@ export default async function DashboardPage() {
         approvalDate: true,
         requestDate: true,
         contractReference: true,
-        facilityNumber: true,
         contractType: true,
         loanType: true,
         installmentCount: true,
@@ -154,12 +153,11 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1200px] text-right text-sm">
+            <table className="w-full min-w-[1050px] text-right text-sm">
               <thead className="border-b border-slate-100 bg-slate-50 text-slate-600">
                 <tr>
                   <th className="whitespace-nowrap px-4 py-3 font-semibold text-slate-700">#</th>
                   <th className="px-5 py-4 font-semibold text-gray-700">شماره قرارداد</th>
-                  <th className="px-5 py-4 font-semibold text-gray-700">شماره تسهیلات</th>
                   <th className="px-5 py-4 font-semibold text-gray-700">متقاضی</th>
                   <th className="px-5 py-4 font-semibold text-gray-700">نوع قرارداد</th>
                   <th className="px-5 py-4 font-semibold text-gray-700">نوع تسهیلات</th>
@@ -172,7 +170,6 @@ export default async function DashboardPage() {
                   <tr key={contract.id} className="transition hover:bg-slate-50">
                     <td className="whitespace-nowrap px-4 py-3 text-slate-400">{formatCount(index + 1)}</td>
                     <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">{contract.contractNumber || contract.contractReference || "—"}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-600">{contract.facilityNumber || "—"}</td>
                     <td className="px-4 py-3 font-medium text-slate-700">{getApplicantName(contract.customerLinks[0]?.customer ?? contract.customer)}</td>
                     <td className="whitespace-nowrap px-4 py-3"><span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">{getContractTypeTitle(contract.contractType)}</span></td>
                     <td className="whitespace-nowrap px-5 py-4 text-slate-600">{getLoanTypeTitle(contract.loanType, contract.installmentCount, contract.repaymentMethod)}</td>
