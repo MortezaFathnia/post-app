@@ -132,7 +132,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
             کل قراردادها
           </p>
 
-          <p className="mt-2 text-3xl font-bold text-gray-900">
+          <p className="mt-2 text-3xl font-bold text-slate-900">
             {totalContracts}
           </p>
         </div>
