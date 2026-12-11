@@ -520,7 +520,7 @@ export default async function TemplatePage({ params }: PageProps) {
       ? "ماده -3 کل بهای فروش مورد معامله"
       : "ماده 3- کل بهای فروش مورد معامله";
     replacedHtml = replacedHtml.replace(
-      /<section\\b(?=[^>]*class="contract-terms")[^>]*>[\\s\\S]*?<\\/section>/gi,
+      /<section\b(?=[^>]*class="contract-terms")[^>]*>[\s\S]*?<\/section>/gi,
       (section) => section.includes(inactiveArticleHeading) ? "" : section,
     );
   }
