@@ -15,6 +15,9 @@ type PageProps = {
     id: string;
     template: string;
   }>;
+  searchParams: Promise<{
+    action?: string;
+  }>;
 };
 
 function getTemplateFolder(contractType: string): string {
@@ -106,8 +109,9 @@ function replaceTemplate(html: string, data: Record<string, unknown>): string {
 }
 
 export default async function TemplatePage({ params }: PageProps) {
-  const { id, template } = await params;
+  const [{ id, template }, query] = await Promise.all([params, searchParams]);
   const contractId = Number(id);
+  const shouldDownloadPdf = query.action === "pdf";
 
   if (!Number.isInteger(contractId) || contractId <= 0) notFound();
 
@@ -815,9 +819,24 @@ export default async function TemplatePage({ params }: PageProps) {
         }
       })();
     </script>` : "";
-  const paginatedHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
-    ? generatedHtml.replace(/<\/body\s*>/i, `${paginationScript}</body>`)
-    : generatedHtml;
+  const pdfDownloadScript = shouldDownloadPdf
+    ? `<script id="pdf-download-trigger">
+        (() => {
+          const startPrint = () => {
+            const run = () => setTimeout(() => window.print(), 700);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+            else run();
+          };
+          if (document.readyState === "complete") startPrint();
+          else window.addEventListener("load", startPrint, { once: true });
+        })();
+      </script>`
+    : "";
+  const finalHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
+    ? generatedHtml.replace(/<\/body\s*>/i, `${paginationScript}${pdfDownloadScript}</body>`)
+    : /<\/body\s*>/i.test(generatedHtml)
+      ? generatedHtml.replace(/<\/body\s*>/i, `${pdfDownloadScript}</body>`)
+      : generatedHtml;
 
   return (
     <div style={{ minHeight: "100vh", background: "#f3f4f6" }}>
@@ -825,7 +844,7 @@ export default async function TemplatePage({ params }: PageProps) {
       <main style={{ padding: "20px" }}>
         <iframe
           title={templateDefinition.title}
-          srcDoc={paginatedHtml}
+          srcDoc={finalHtml}
           className="template-preview-frame"
           style={{
             display: "block", width: "100%", height: "calc(100vh - 90px)",
