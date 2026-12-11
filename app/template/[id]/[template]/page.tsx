@@ -145,13 +145,12 @@ export default async function TemplatePage({ params }: PageProps) {
   ]);
 
   const latestArchiveRecord = archiveRecords[0] ?? null;
-  // Resolve bank details for the branch encoded in the facility number (segment 2).
-  // This prevents another branch's settings from appearing on this approval form.
-  const contractBranchCode = contract.facilityNumber?.split(".")[1]?.trim() ?? "";
-  const bankDetailsRecord =
-    bankDetailsRecords.find((record) => record.branchCode?.trim() === contractBranchCode)
-    ?? bankDetailsRecords.find((record) => record.branchName?.trim() || record.bankName?.trim())
-    ?? null;
+  // The branch code is the first segment of the facility number (for example, 1538.616...).
+  // Resolve all branch and committee fields from that exact BankDetails row.
+  const contractBranchCode = contract.facilityNumber?.split(".")[0]?.trim() ?? "";
+  const bankDetailsRecord = contractBranchCode
+    ? bankDetailsRecords.find((record) => record.branchCode?.trim() === contractBranchCode) ?? null
+    : bankDetailsRecords[0] ?? null;
   const bankDetails = {
     bankName: bankDetailsRecord?.bankName ?? "",
     branchName: bankDetailsRecord?.branchName ?? "",
