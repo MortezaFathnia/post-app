@@ -11,6 +11,9 @@ type BankDetails = {
   branchPhone: string | null;
   branchAddress: string | null;
   branchManager: string | null;
+  ChairCreditCommittee: string | null;
+  CreditCommitteeMember1: string | null;
+  CreditCommitteeMember2: string | null;
 };
 
 type FormValues = Omit<BankDetails, "id">;
@@ -23,11 +26,15 @@ const fields: { key: keyof FormValues; label: string; placeholder?: string }[] =
   { key: "branchPhone", label: "تلفن شعبه" },
   { key: "branchAddress", label: "نشانی شعبه" },
   { key: "branchManager", label: "نام رئیس شعبه" },
+  { key: "ChairCreditCommittee", label: "رئیس کمیته اعتباری" },
+  { key: "CreditCommitteeMember1", label: "عضو اول کمیته اعتباری" },
+  { key: "CreditCommitteeMember2", label: "عضو دوم کمیته اعتباری" },
 ];
 
 const emptyForm: FormValues = {
   bankName: "", branchName: "", branchCode: "", branchPostalCode: "",
   branchPhone: "", branchAddress: "", branchManager: "",
+  ChairCreditCommittee: "", CreditCommitteeMember1: "", CreditCommitteeMember2: "",
 };
 
 const inputClass = "w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100";
