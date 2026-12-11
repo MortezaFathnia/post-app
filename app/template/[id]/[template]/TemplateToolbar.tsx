@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 type TemplateToolbarProps = {
   backUrl: string;
+  showDownload?: boolean;
 };
 
 function getPreviewFrame() {
@@ -36,6 +37,7 @@ function downloadPreview() {
 
 export default function TemplateToolbar({
   backUrl,
+  showDownload = true,
 }: TemplateToolbarProps) {
   useEffect(() => {
     const action = new URLSearchParams(window.location.search).get("action");
@@ -63,9 +65,11 @@ export default function TemplateToolbar({
 
   return (
     <div className="template-toolbar">
-      <button type="button" onClick={downloadPreview}>
-        دانلود HTML
-      </button>
+      {showDownload && (
+        <button type="button" onClick={downloadPreview}>
+          دانلود HTML
+        </button>
+      )}
 
       <button type="button" onClick={printPreview}>
         چاپ
