@@ -366,17 +366,73 @@ export default async function TemplatePage({ params }: PageProps) {
     cashCollateral: archiveRawData["نقدی"] ?? "",
   };
 
+  const isCreditCardContract = contract.contractType === "CREDIT_CARD";
+  const cardInterestRate = contract.interestRate
+    || archiveRawData["نرخ سود تسهیلات"]
+    || archiveRawData["نرخ سود"]
+    || "23";
+  const cardInterestRateNumber = Number(String(cardInterestRate).replace(/[^0-9.]/g, "")) || 23;
+  const cardLatePaymentRate = contract.latePaymentRate
+    || archiveRawData["نرخ وجه التزام تأخیر تأدیه دین"]
+    || String(cardInterestRateNumber + 6);
+  const cardCreditLimit = contract.facilityAmount
+    || latestArchiveRecord?.approvedAmount
+    || archiveRawData["سقف اعتبار تخصیص کارت اعتباری مرابحه"]
+    || archiveRawData["سقف اعتبار کارت اعتباری"]
+    || archiveRawData["سقف اعتبار"]
+    || contract.purchasePrice
+    || "";
+  const creditCardTemplateData = isCreditCardContract ? {
+    creditLimit: cardCreditLimit ? formatLoanAmount(cardCreditLimit) : "",
+    creditLimitWords: archiveRawData["سقف اعتبار به حروف"]
+      || archiveRawData["مبلغ به حروف"]
+      || contract.salePriceWords
+      || "",
+    cardContractDuration: archiveRawData["مدت قرارداد"]
+      || archiveRawData["مدت اعتبار قرارداد"]
+      || "12",
+    cardValidityDays: archiveRawData["مدت اعتبار کارت اعتباری مرابحه"]
+      || archiveRawData["مدت اعتبار کارت"]
+      || "365",
+    cardExpiryDate: archiveRawData["تاریخ اعتبار کارت"]
+      || archiveRawData["تاریخ انقضای کارت"]
+      || "",
+    interestRate: cardInterestRate,
+    repaymentMonths: contract.contractDuration
+      || archiveRawData["مدت بازپرداخت تسهیلات"]
+      || archiveRawData["مدت بازپرداخت"]
+      || "9",
+    installmentPaymentOption: contract.loanType === "MATURITY" ? "□" : "☑",
+    maturityPaymentOption: contract.loanType === "MATURITY" ? "☑" : "□",
+    repaymentMethodTitle: contract.loanType === "MATURITY" ? "یکجا در سررسید" : "اقساط ماهیانه",
+    cardIssuanceFee: archiveRawData["کارمزد صدور کارت اعتباری مرابحه"]
+      || archiveRawData["کارمزد صدور کارت"]
+      || "",
+    cardAnnualFee: archiveRawData["آبونمان سالانه کارت اعتباری مرابحه"]
+      || archiveRawData["آبونمان سالانه کارت"]
+      || "",
+    cardAnnualFeePercent: archiveRawData["درصد آبونمان سالانه"] || "1",
+    latePaymentRate: cardLatePaymentRate,
+    collateralType: contract.collateralType || archiveRawData["نوع وثیقه"] || "",
+    collateralDescription: contract.collateralDescription || archiveRawData["مشخصات وثیقه"] || "",
+    collateralValue: contract.collateralValue || archiveRawData["ارزش وثایق"] || "",
+    collateralTotalValue: archiveRawData["مجموع مبلغ وثایق"] || contract.collateralValue || "",
+    promissoryNoteDetails: archiveRawData["شماره سفته"] || archiveRawData["مشخصات سفته"] || "",
+    copyCount: archiveRawData["تعداد نسخه"] || "3",
+  } : {};
+
   // The Morabaha contract's purchase price is the loan principal (P).
   // Use the archive approved amount / payable amount only when purchasePrice is absent.
   const installmentPrincipal =
     templateData.purchasePrice || templateData.approvedAmount || templateData.payableAmount;
   const installmentRate = templateData.interestRate;
   const installmentCount = templateData.installmentCount || templateData.contractDuration || templateData.duration;
-  const installmentCalculation = isInstallmentLoan
+  const installmentCalculation = contract.contractType === "MORABAHA" && isInstallmentLoan
     ? calculateEqualInstallment(installmentPrincipal, installmentRate, installmentCount)
     : null;
   const finalTemplateData = {
     ...templateData,
+    ...creditCardTemplateData,
     installmentAmount: installmentCalculation && installmentCalculation.installment > 0
       ? formatLoanAmount(installmentCalculation.installment)
       : templateData.installmentAmount ?? "",
