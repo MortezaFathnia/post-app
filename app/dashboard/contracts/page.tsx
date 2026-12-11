@@ -351,35 +351,39 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
         </div>
       <div className="flex flex-col gap-3 border-t border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
         <nav aria-label="صفحه‌بندی قراردادها" className="flex flex-wrap items-center gap-1.5">
-          <Link href={pageHref(1)} aria-disabled={page <= 1} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page <= 1 ? "pointer-events-none opacity-40" : "hover:bg-slate-50"}`}>اولین</Link>
-          <Link href={pageHref(Math.max(1, page - 1))} aria-disabled={page <= 1} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page <= 1 ? "pointer-events-none opacity-40" : "hover:bg-slate-50"}`}>قبلی</Link>
+          <Link href={pageHref(1)} aria-disabled={page <= 1} tabIndex={page <= 1 ? -1 : undefined} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page <= 1 ? "pointer-events-none cursor-not-allowed opacity-40" : "hover:bg-slate-50"}`}>اولین</Link>
+          <Link href={pageHref(Math.max(1, page - 1))} aria-disabled={page <= 1} tabIndex={page <= 1 ? -1 : undefined} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page <= 1 ? "pointer-events-none cursor-not-allowed opacity-40" : "hover:bg-slate-50"}`}>قبلی</Link>
           {totalPages > 3 && visiblePages[0] > 1 && (
-            <>
-              <Link href={pageHref(1)} className="min-w-10 rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">۱</Link>
-              {visiblePages[0] > 2 && <span className="px-1 text-slate-500">…</span>}
-            </>
+            <Link href={pageHref(1)} aria-label="صفحه اول" aria-current={page === 1 ? "page" : undefined}
+              className={`min-w-10 rounded-lg border px-3 py-2 text-sm ${page === 1 ? "border-blue-600 bg-blue-600 font-semibold text-white" : "border-slate-300 hover:bg-slate-50"}`}>۱</Link>
           )}
+          {totalPages > 3 && visiblePages[0] > 2 && <span aria-hidden="true" className="px-1 text-slate-500">…</span>}
           {visiblePages.map((pageNumber) => (
             <Link key={pageNumber} href={pageHref(pageNumber)} aria-current={pageNumber === page ? "page" : undefined}
               className={`min-w-10 rounded-lg border px-3 py-2 text-sm ${pageNumber === page ? "border-blue-600 bg-blue-600 font-semibold text-white" : "border-slate-300 hover:bg-slate-50"}`}>
               {pageNumber.toLocaleString("fa-IR")}
             </Link>
           ))}
-          {totalPages > 3 && visiblePages[visiblePages.length - 1] < totalPages - 1 && <span className="px-1 text-slate-500">…</span>}
+          {totalPages > 3 && visiblePages[visiblePages.length - 1] < totalPages - 1 && <span aria-hidden="true" className="px-1 text-slate-500">…</span>}
           {totalPages > 3 && visiblePages[visiblePages.length - 1] < totalPages && (
-            <Link href={pageHref(totalPages)} className="min-w-10 rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">{totalPages.toLocaleString("fa-IR")}</Link>
+            <Link href={pageHref(totalPages)} aria-label="صفحه آخر" aria-current={page === totalPages ? "page" : undefined}
+              className={`min-w-10 rounded-lg border px-3 py-2 text-sm ${page === totalPages ? "border-blue-600 bg-blue-600 font-semibold text-white" : "border-slate-300 hover:bg-slate-50"}`}>
+              {totalPages.toLocaleString("fa-IR")}
+            </Link>
           )}
-          <Link href={pageHref(Math.min(totalPages, page + 1))} aria-disabled={page >= totalPages} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:bg-slate-50"}`}>بعدی</Link>
-          <Link href={pageHref(totalPages)} aria-disabled={page >= totalPages} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:bg-slate-50"}`}>آخرین</Link>
-          <div className="flex items-center gap-1">
-            {[10, 20, 50, 100].map((size) => (
-              <Link key={size} href={pageHref(1, size)} aria-current={pageSize === size ? "true" : undefined}
-                className={`rounded-lg border px-2.5 py-2 text-xs ${pageSize === size ? "border-blue-600 bg-blue-50 font-semibold text-blue-700" : "border-slate-300 hover:bg-slate-50"}`}>
-                {size.toLocaleString("fa-IR")}
-              </Link>
-            ))}
-            <span className="text-xs text-slate-500">در صفحه</span>
-          </div>
+          <Link href={pageHref(Math.min(totalPages, page + 1))} aria-disabled={page >= totalPages} tabIndex={page >= totalPages ? -1 : undefined} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page >= totalPages ? "pointer-events-none cursor-not-allowed opacity-40" : "hover:bg-slate-50"}`}>بعدی</Link>
+          <Link href={pageHref(totalPages)} aria-disabled={page >= totalPages} tabIndex={page >= totalPages ? -1 : undefined} className={`rounded-lg border border-slate-300 px-3 py-2 text-sm ${page >= totalPages ? "pointer-events-none cursor-not-allowed opacity-40" : "hover:bg-slate-50"}`}>آخرین</Link>
+          <form action="/dashboard/contracts" method="get" className="flex items-center gap-1">
+            <input type="hidden" name="page" value="1" />
+            <select name="pageSize" defaultValue={String(pageSize)} aria-label="تعداد قرارداد در هر صفحه"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+              <option value="10">۱۰ در صفحه</option>
+              <option value="20">۲۰ در صفحه</option>
+              <option value="50">۵۰ در صفحه</option>
+              <option value="100">۱۰۰ در صفحه</option>
+            </select>
+            <button type="submit" className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">اعمال</button>
+          </form>
         </nav>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 sm:justify-end">
           <span>تعداد کل: <strong className="text-slate-900">{totalContracts.toLocaleString("fa-IR")}</strong></span>
