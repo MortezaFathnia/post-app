@@ -65,11 +65,6 @@ export default function TemplateToolbar({
 
   return (
     <div className="template-toolbar">
-      {showDownload && (
-        <button type="button" onClick={downloadPreview}>
-          دانلود HTML
-        </button>
-      )}
 
       <button type="button" onClick={printPreview}>
         چاپ
