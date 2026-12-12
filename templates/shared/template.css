@@ -634,3 +634,243 @@ body.template-morabaha-commitment {
     break-after: page;
   }
 }
+
+
+/* فرم دو صفحه‌ای درخواست انجام معامله مرابحه - مطابق فایل نمونه */
+body.template-morabaha-request-form {
+  margin: 0;
+  padding: 0;
+  background: #e5e7eb;
+  color: #111;
+  direction: rtl;
+  font-family: inherit;
+}
+.template-morabaha-request-form .morabaha-request-sheet {
+  box-sizing: border-box;
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  padding: 4mm;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.14);
+  page-break-after: always;
+  break-after: page;
+}
+.template-morabaha-request-form .morabaha-request-frame {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1.2px solid #111;
+  padding: 5mm 6mm 8mm;
+  font-size: 8.3pt;
+  line-height: 1.55;
+  overflow: hidden;
+}
+.template-morabaha-request-form .morabaha-request-header {
+  position: relative;
+  min-height: 37mm;
+  text-align: center;
+  padding-top: 1mm;
+}
+.template-morabaha-request-form .morabaha-request-basmala {
+  font-weight: 700;
+  margin-bottom: 1mm;
+}
+.template-morabaha-request-form .morabaha-request-logo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 27mm;
+  height: 27mm;
+}
+.template-morabaha-request-form .morabaha-request-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.template-morabaha-request-form .morabaha-request-branch {
+  position: absolute;
+  top: 23mm;
+  right: 0;
+  display: flex;
+  gap: 7mm;
+  font-size: 8pt;
+}
+.template-morabaha-request-form .morabaha-request-numbering {
+  position: absolute;
+  top: 7mm;
+  left: 0;
+  width: 35mm;
+  text-align: right;
+  line-height: 2.2;
+}
+.template-morabaha-request-form .morabaha-request-header h1 {
+  margin: 7mm 0 0;
+  font-size: 11pt;
+  font-weight: 900;
+}
+.template-morabaha-request-form .morabaha-request-header h2 {
+  margin: 0;
+  font-size: 9pt;
+  font-weight: 700;
+}
+.template-morabaha-request-form .morabaha-request-person {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  column-gap: 4mm;
+  row-gap: 1.5mm;
+  padding: 2mm 0;
+  border-top: 1px solid #555;
+  border-bottom: 1px solid #555;
+}
+.template-morabaha-request-form .morabaha-request-person div {
+  min-height: 5mm;
+  border-bottom: 1px dotted #aaa;
+}
+.template-morabaha-request-form .morabaha-request-person b,
+.template-morabaha-request-form .morabaha-request-fields span {
+  font-weight: 700;
+}
+.template-morabaha-request-form .morabaha-request-intro {
+  margin: 2mm 0;
+  text-align: justify;
+  line-height: 1.65;
+}
+.template-morabaha-request-form .morabaha-request-intro i {
+  display: inline-block;
+  min-width: 13mm;
+  border-bottom: 1px dotted #333;
+}
+.template-morabaha-request-form .morabaha-request-intro i.wide {
+  min-width: 42mm;
+}
+.template-morabaha-request-form .morabaha-request-fields {
+  margin-top: 1mm;
+  line-height: 1.7;
+}
+.template-morabaha-request-form .morabaha-request-fields > div {
+  min-height: 6.1mm;
+  border-bottom: 1px dotted #aaa;
+  text-align: justify;
+}
+.template-morabaha-request-form .morabaha-request-fields b {
+  display: inline-block;
+  min-width: 7mm;
+}
+.template-morabaha-request-form .morabaha-request-page-number {
+  position: absolute;
+  bottom: 1mm;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8pt;
+}
+.template-morabaha-request-form .morabaha-request-page-two-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1mm 4mm;
+  align-items: center;
+  min-height: 15mm;
+  border-bottom: 1px solid #777;
+  margin-bottom: 2mm;
+}
+.template-morabaha-request-form .morabaha-request-page-two-header strong {
+  text-align: center;
+}
+.template-morabaha-request-form .morabaha-request-financial h2,
+.template-morabaha-request-form .morabaha-request-properties h2,
+.template-morabaha-request-form .morabaha-request-attachments h2,
+.template-morabaha-request-form .morabaha-request-branch-approval h2 {
+  margin: 1.5mm 0;
+  font-size: 9pt;
+  font-weight: 900;
+}
+.template-morabaha-request-form .morabaha-request-financial p {
+  margin: 0;
+  min-height: 6mm;
+  border-bottom: 1px dotted #aaa;
+}
+.template-morabaha-request-form .morabaha-request-financial h3 {
+  margin: 1mm 0;
+  font-size: 8pt;
+}
+.template-morabaha-request-form .morabaha-request-properties {
+  margin-top: 2mm;
+}
+.template-morabaha-request-form .morabaha-request-properties table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 7pt;
+}
+.template-morabaha-request-form .morabaha-request-properties th,
+.template-morabaha-request-form .morabaha-request-properties td {
+  border: 1px solid #111;
+  padding: 1mm;
+  height: 7mm;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.template-morabaha-request-form .morabaha-request-applicant-sign {
+  margin: 2mm 0;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.template-morabaha-request-form .morabaha-request-attachments {
+  margin-top: 1mm;
+  font-size: 7.2pt;
+  line-height: 1.55;
+}
+.template-morabaha-request-form .morabaha-request-attachments ol {
+  margin: 0;
+  padding-right: 5mm;
+  columns: 2;
+  column-gap: 8mm;
+}
+.template-morabaha-request-form .morabaha-request-attachments li {
+  break-inside: avoid;
+  padding-left: 1mm;
+}
+.template-morabaha-request-form .morabaha-request-branch-approval {
+  margin-top: 2mm;
+  border-top: 1px solid #777;
+  padding-top: 1mm;
+  font-size: 7.5pt;
+  line-height: 1.6;
+}
+.template-morabaha-request-form .morabaha-request-branch-approval p {
+  margin: 0;
+  text-align: justify;
+}
+.template-morabaha-request-form .morabaha-request-branch-signs {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 4mm;
+  font-weight: 800;
+}
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body.template-morabaha-request-form {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  body.template-morabaha-request-form .morabaha-request-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  body.template-morabaha-request-form .morabaha-request-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
