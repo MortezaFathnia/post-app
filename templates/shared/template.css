@@ -309,3 +309,148 @@ header h2 {
   height: 10rem;
   text-align: center;
 }
+
+/* تعهدنامه عدم تبدیل تعهد */
+.template-non-novation {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 12mm 16mm 14mm;
+  background: #fff;
+  color: #111;
+  font-size: 11pt;
+  line-height: 2;
+}
+.template-non-novation .non-novation-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas: "meta logo title";
+  align-items: start;
+  min-height: 38mm;
+  position: relative;
+}
+.template-non-novation .non-novation-meta {
+  grid-area: meta;
+  justify-self: start;
+  line-height: 2.2;
+  font-weight: 600;
+}
+.template-non-novation .non-novation-logo {
+  grid-area: logo;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.template-non-novation .non-novation-logo img {
+  width: 27mm;
+  height: 27mm;
+  object-fit: contain;
+}
+.template-non-novation .non-novation-title {
+  grid-area: title;
+  text-align: center;
+  font-size: 15pt;
+  font-weight: 900;
+  white-space: nowrap;
+  padding-top: 8mm;
+}
+.template-non-novation .non-novation-stamp {
+  position: absolute;
+  top: 34mm;
+  right: 0;
+  width: 21mm;
+  min-height: 27mm;
+  border: 1px solid #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.8;
+  font-weight: 700;
+  padding: 2mm;
+}
+.template-non-novation .non-novation-bank {
+  margin: 12mm 0 5mm;
+  text-align: left;
+  font-size: 12pt;
+  font-weight: 800;
+}
+.template-non-novation .non-novation-body {
+  padding-top: 2mm;
+  text-align: justify;
+  line-height: 2.05;
+}
+.template-non-novation .non-novation-body p {
+  margin: 0 0 2.5mm;
+}
+.template-non-novation .non-novation-fields {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  flex-wrap: wrap;
+}
+.template-non-novation .non-novation-line {
+  display: inline-block;
+  min-width: 34mm;
+  height: 1em;
+  border-bottom: 1px dotted #111;
+  vertical-align: baseline;
+}
+.template-non-novation .non-novation-cheques {
+  margin: 2mm 0 3mm;
+}
+.template-non-novation .non-novation-cheque-row {
+  display: grid;
+  grid-template-columns: 9mm 1fr 1fr 1fr;
+  gap: 2mm;
+  align-items: baseline;
+  margin: 1mm 0;
+  white-space: nowrap;
+}
+.template-non-novation .non-novation-cheque-row .non-novation-line {
+  min-width: 0;
+  width: 100%;
+}
+.template-non-novation .non-novation-signatures {
+  margin-top: 5mm;
+  text-align: center;
+  font-weight: 800;
+}
+.template-non-novation .non-novation-signature-space {
+  height: 17mm;
+}
+.template-non-novation .non-novation-certification {
+  margin-top: 4mm;
+  text-align: right;
+}
+.template-non-novation .non-novation-branch-sign {
+  margin-top: 5mm;
+  text-align: center;
+  font-weight: 800;
+}
+.template-non-novation .non-novation-bottom-signatures {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 7mm;
+  font-weight: 800;
+}
+.template-non-novation .non-novation-side-text {
+  position: absolute;
+  left: 5mm;
+  top: 52%;
+  writing-mode: vertical-rl;
+  font-size: 8pt;
+  font-weight: 700;
+}
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  .template-non-novation {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 12mm 16mm 14mm;
+    page-break-after: always;
+    break-after: page;
+  }
+}
