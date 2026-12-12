@@ -357,7 +357,7 @@ header h2 {
 .template-non-novation .non-novation-stamp {
   position: absolute;
   top: 34mm;
-  right: 0;
+  left: 0;
   width: 21mm;
   min-height: 27mm;
   border: 1px solid #111;
