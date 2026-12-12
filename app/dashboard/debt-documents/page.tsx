@@ -300,7 +300,7 @@ export default function DebtDocumentsArchivePage() {
                           {record.checkStatus === "نقدشده" ? "نقد شده" : "تغییر به نقد شده"}
                         </button>
                         <Link href={"/dashboard/debt-documents/" + record.id} className="rounded-lg border border-blue-300 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">
-                          جزئیات چک
+                          ویرایش چک
                         </Link>
                       </div>
                     </td>
