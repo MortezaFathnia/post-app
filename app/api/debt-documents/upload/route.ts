@@ -277,6 +277,107 @@ export async function GET(request: NextRequest) {
   }
 }
 
+export async function PUT(request: NextRequest) {
+  try {
+    const body = (await request.json()) as {
+      id?: number;
+      counterLabel?: string;
+      facilityNumber?: string;
+      customerNumber?: string | null;
+      serial?: string | null;
+      checkNumber?: string | null;
+      checkStatus?: string | null;
+      domesticForeign?: string | null;
+      dueDate?: string | null;
+      paidAmount?: string | null;
+      unpaidAmount?: string | null;
+      embeddedProfit?: string | null;
+      delayDays?: string | null;
+      delayPenalty?: string | null;
+      bankAgent?: string | null;
+      checkBranch?: string | null;
+      description?: string | null;
+      administrativeNumber?: string | null;
+    };
+    const id = Number(body.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return NextResponse.json({ success: false, error: "شناسه چک معتبر نیست." }, { status: 400 });
+    }
+    const existing = await prisma.debtDiscountingRecord.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ success: false, error: "چک موردنظر پیدا نشد." }, { status: 404 });
+    }
+    const nullableText = (value: string | null | undefined) =>
+      value === undefined ? undefined : value.trim() || null;
+    const requiredText = (value: string | undefined, fallback: string) =>
+      value === undefined ? fallback : value.trim();
+    const data = {
+      counterLabel: requiredText(body.counterLabel, existing.counterLabel),
+      facilityNumber: requiredText(body.facilityNumber, existing.facilityNumber),
+      customerNumber: nullableText(body.customerNumber),
+      serial: nullableText(body.serial),
+      checkNumber: nullableText(body.checkNumber),
+      checkStatus: nullableText(body.checkStatus) ?? existing.checkStatus,
+      domesticForeign: nullableText(body.domesticForeign),
+      dueDate: nullableText(body.dueDate),
+      paidAmount: nullableText(body.paidAmount),
+      unpaidAmount: nullableText(body.unpaidAmount),
+      embeddedProfit: nullableText(body.embeddedProfit),
+      delayDays: nullableText(body.delayDays),
+      delayPenalty: nullableText(body.delayPenalty),
+      bankAgent: nullableText(body.bankAgent),
+      checkBranch: nullableText(body.checkBranch),
+      description: nullableText(body.description),
+      administrativeNumber: nullableText(body.administrativeNumber),
+    };
+    if (!data.counterLabel || !data.facilityNumber) {
+      return NextResponse.json({ success: false, error: "کدباجه و شماره تسهیلات الزامی هستند." }, { status: 400 });
+    }
+    const rawData = existing.rawData && typeof existing.rawData === "object" && !Array.isArray(existing.rawData)
+      ? { ...(existing.rawData as Record<string, unknown>) }
+      : {};
+    const rawFields: Record<string, string | null> = {
+      "سریال سفته/ چک": data.serial,
+      "شماره سفته / چک": data.checkNumber,
+      "وضعیت سفته / چک": data.checkStatus,
+      "تاريخ سررسيد": data.dueDate,
+      "تاریخ سررسید": data.dueDate,
+      "پرداخت شده": data.paidAmount,
+      "مبلغ چک": data.paidAmount,
+      "پرداخت نشده": data.unpaidAmount,
+      "سود/کارمزد مستتر": data.embeddedProfit,
+      "مدت تاخير به روز": data.delayDays,
+      "جريمه تاخير": data.delayPenalty,
+      "بانک عامل": data.bankAgent,
+      "شعبه چک": data.checkBranch,
+      "چک داخلی یا خارجی": data.domesticForeign,
+      "توضیحات": data.description,
+      "شماره انتظامی": data.administrativeNumber,
+      "شماره انتظامی(سری)": data.administrativeNumber,
+    };
+    for (const [key, value] of Object.entries(rawFields)) {
+      if (key in rawData || value !== null) rawData[key] = value ?? "";
+    }
+    const record = await prisma.debtDiscountingRecord.update({
+      where: { id },
+      data: { ...data, rawData: rawData as Prisma.InputJsonObject },
+    });
+    return NextResponse.json({ success: true, record });
+  } catch (error) {
+    console.error("Debt check edit error:", error);
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return NextResponse.json(
+        { success: false, error: "ترکیب شماره چک و شماره انتظامی با رکورد دیگری تکراری است." },
+        { status: 409 },
+      );
+    }
+    return NextResponse.json(
+      { success: false, error: error instanceof Error ? error.message : "ذخیره تغییرات چک ناموفق بود." },
+      { status: 500 },
+    );
+  }
+}
+
 export async function PATCH(request: NextRequest) {
   try {
     const body = (await request.json()) as { id?: number; checkStatus?: string };
