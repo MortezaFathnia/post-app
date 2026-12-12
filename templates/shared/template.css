@@ -312,14 +312,18 @@ header h2 {
 
 /* تعهدنامه عدم تبدیل تعهد */
 .template-non-novation {
+  position: relative;
+  box-sizing: border-box;
   width: 210mm;
+  min-width: 210mm;
   min-height: 297mm;
-  margin: 0 auto;
+  margin: 10mm auto;
   padding: 12mm 16mm 14mm;
   background: #fff;
   color: #111;
   font-size: 11pt;
   line-height: 2;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
 }
 .template-non-novation .non-novation-header {
   display: grid;
@@ -442,14 +446,32 @@ header h2 {
   font-size: 8pt;
   font-weight: 700;
 }
+@media screen {
+  html, body {
+    min-width: 210mm;
+    min-height: 100%;
+    margin: 0;
+    background: #e5e7eb;
+  }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 0; }
-  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  html, body {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
   .template-non-novation {
-    width: 210mm;
-    min-height: 297mm;
-    margin: 0;
+    box-sizing: border-box;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
     padding: 12mm 16mm 14mm;
+    box-shadow: none !important;
     page-break-after: always;
     break-after: page;
   }
