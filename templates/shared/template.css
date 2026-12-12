@@ -476,3 +476,161 @@ header h2 {
     break-after: page;
   }
 }
+
+
+/* تعهدنامه قرارداد مرابحه - فرم مطابق فایل نمونه */
+body.template-morabaha-commitment {
+  width: 210mm;
+  min-width: 210mm;
+  min-height: 297mm;
+  margin: 0;
+  padding: 0;
+  background: #e5e7eb;
+  color: #111;
+}
+.template-morabaha-commitment .morabaha-commitment-page {
+  position: relative;
+  box-sizing: border-box;
+  width: 210mm;
+  min-width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  padding: 12mm 15mm 10mm;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.14);
+  font-size: 10.2pt;
+  line-height: 1.9;
+}
+.template-morabaha-commitment .morabaha-commitment-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas: "meta logo heading";
+  align-items: start;
+  height: 43mm;
+}
+.template-morabaha-commitment .morabaha-commitment-meta {
+  grid-area: meta;
+  justify-self: start;
+  padding-top: 5mm;
+  font-weight: 600;
+  line-height: 2.4;
+  white-space: nowrap;
+}
+.template-morabaha-commitment .morabaha-commitment-logo {
+  grid-area: logo;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.template-morabaha-commitment .morabaha-commitment-logo img {
+  display: block;
+  width: 28mm;
+  height: 28mm;
+  object-fit: contain;
+}
+.template-morabaha-commitment .morabaha-commitment-heading {
+  grid-area: heading;
+  padding-top: 31mm;
+  text-align: center;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.template-morabaha-commitment .morabaha-commitment-heading h1,
+.template-morabaha-commitment .morabaha-commitment-heading h2 {
+  margin: 0;
+  font-size: 14pt;
+  font-weight: 900;
+}
+.template-morabaha-commitment .morabaha-commitment-heading h2 {
+  margin-top: 2mm;
+  font-size: 13pt;
+}
+.template-morabaha-commitment .morabaha-commitment-stamp {
+  position: absolute;
+  top: 36mm;
+  left: 0;
+  width: 20mm;
+  height: 27mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #111;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.9;
+}
+.template-morabaha-commitment .morabaha-commitment-content {
+  padding-top: 2mm;
+  text-align: justify;
+  line-height: 1.9;
+}
+.template-morabaha-commitment .morabaha-commitment-content h3 {
+  margin: 0 0 7mm;
+  text-align: right;
+  font-size: 10.5pt;
+  font-weight: 800;
+}
+.template-morabaha-commitment .morabaha-commitment-content p {
+  margin: 0 0 2.5mm;
+  text-align: justify;
+}
+.template-morabaha-commitment .morabaha-commitment-content strong {
+  font-weight: 900;
+}
+.template-morabaha-commitment .morabaha-commitment-fill {
+  display: inline;
+  min-width: 25mm;
+  border-bottom: 1px dotted #222;
+  padding: 0 1mm;
+}
+.template-morabaha-commitment .morabaha-commitment-signature {
+  position: relative;
+  margin: 7mm 0 0;
+  text-align: center;
+  font-size: 11pt;
+  font-weight: 900;
+  line-height: 1.8;
+}
+.template-morabaha-commitment .morabaha-commitment-signature p {
+  margin: 0 0 1mm;
+}
+.template-morabaha-commitment .morabaha-commitment-signature-name,
+.template-morabaha-commitment .morabaha-commitment-signature-date {
+  min-height: 5mm;
+}
+.template-morabaha-commitment .morabaha-commitment-signature-space {
+  height: 7mm;
+}
+.template-morabaha-commitment .morabaha-commitment-side-text {
+  position: absolute;
+  left: 4mm;
+  top: 48%;
+  writing-mode: vertical-rl;
+  font-size: 8pt;
+  font-weight: 700;
+}
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body.template-morabaha-commitment {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  body.template-morabaha-commitment .morabaha-commitment-page {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+}
