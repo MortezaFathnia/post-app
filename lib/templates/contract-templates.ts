@@ -40,6 +40,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
       },
 
       {
+        id: "non-novation",
+        title: "تعهدنامه عدم تبدیل تعهد",
+        description: "فرم تعهدنامه عدم تبدیل تعهد و تحویل چک یا سفته",
+        file: "non-novation.html",
+      },
+
+      {
         id: "approval",
         title: "مصوبه",
         description: "مصوبه تسهیلات مرابحه",
@@ -63,6 +70,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         title: "قرارداد قرض الحسنه",
         description: "قرارداد قرض الحسنه",
         file: "contract.html",
+      },
+
+      {
+        id: "non-novation",
+        title: "تعهدنامه عدم تبدیل تعهد",
+        description: "فرم تعهدنامه عدم تبدیل تعهد و تحویل چک یا سفته",
+        file: "non-novation.html",
       },
       {
         id: "approval",
@@ -90,6 +104,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         title: "تعهدنامه",
         description: "تعهدنامه مرابحه کارت اعتباری",
         file: "commitment.html",
+      },
+
+      {
+        id: "non-novation",
+        title: "تعهدنامه عدم تبدیل تعهد",
+        description: "فرم تعهدنامه عدم تبدیل تعهد و تحویل چک یا سفته",
+        file: "non-novation.html",
       },
       {
         id: "approval",
