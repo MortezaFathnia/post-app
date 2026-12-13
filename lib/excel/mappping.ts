@@ -87,7 +87,9 @@ export function mapDbExcelRow(row: DbExcelRow) {
     .trim();
   const contractType = facilityType.includes("قرض الحسنه")
     ? ContractType.INTEREST_FREE_LOAN
-    : ContractType.MORABAHA;
+    : facilityType.includes("مرابحه کارت اعتباری")
+      ? ContractType.CREDIT_CARD
+      : ContractType.MORABAHA;
 
   const mapped = {
     contractType,
