@@ -88,13 +88,33 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
         },
         take: 1,
       },
+      bayeganiRecords: {
+        select: { facilityTitle: true },
+        take: 1,
+      },
     },
   });
 
   const [morabahaCount, creditCardCount, maturityCount, installmentCount] =
     await Promise.all([
-      prisma.contractDetails.count({ where: { creationSource: "EXCEL", contractType: "MORABAHA" } }),
-      prisma.contractDetails.count({ where: { creationSource: "EXCEL", contractType: "CREDIT_CARD" } }),
+      prisma.contractDetails.count({
+        where: {
+          creationSource: "EXCEL",
+          contractType: "MORABAHA",
+          bayeganiRecords: {
+            none: { facilityTitle: { contains: "مرابحه کارت اعتباری" } },
+          },
+        },
+      }),
+      prisma.contractDetails.count({
+        where: {
+          creationSource: "EXCEL",
+          OR: [
+            { contractType: "CREDIT_CARD" },
+            { bayeganiRecords: { some: { facilityTitle: { contains: "مرابحه کارت اعتباری" } } } },
+          ],
+        },
+      }),
       prisma.contractDetails.count({ where: { creationSource: "EXCEL", loanType: "MATURITY" } }),
       prisma.contractDetails.count({ where: { creationSource: "EXCEL", loanType: "INSTALLMENT" } }),
     ]);
@@ -280,18 +300,27 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
 
                     {/* Contract type */}
                     <td className="whitespace-nowrap px-4 py-3">
-                      <span
-                        className={
-                          contract.contractType ===
-                          "MORABAHA"
-                            ? "rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700"
-                            : "rounded-full bg-purple-50 px-3 py-1 text-xs font-medium text-purple-700"
-                        }
-                      >
-                        {getContractTypeTitle(
-                          contract.contractType ?? "",
-                        )}
-                      </span>
+                      {(() => {
+                        // BayeganiRecord preserves the original Persian facility type.
+                        const isCreditCard = contract.bayeganiRecords.some((record) =>
+                          record.facilityTitle?.includes("مرابحه کارت اعتباری"),
+                        );
+                        const displayedType = isCreditCard
+                          ? "CREDIT_CARD"
+                          : contract.contractType ?? "";
+
+                        return (
+                          <span
+                            className={
+                              displayedType === "MORABAHA"
+                                ? "rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700"
+                                : "rounded-full bg-purple-50 px-3 py-1 text-xs font-medium text-purple-700"
+                            }
+                          >
+                            {getContractTypeTitle(displayedType)}
+                          </span>
+                        );
+                      })()}
                     </td>
 
                     {/* Loan type */}
