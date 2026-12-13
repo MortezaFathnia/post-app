@@ -182,10 +182,20 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     classificationRules, archiveFacilityType, archiveDuration,
   ) || latestArchiveRecord?.classification || "";
 
-  const templateDefinition = getContractTemplate(contract.contractType, template);
+  const normalizedArchiveFacilityType = archiveFacilityType
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[\u200c\s]+/g, " ")
+    .trim()
+    .toLocaleLowerCase();
+  const effectiveContractType = normalizedArchiveFacilityType.includes("مرابحه کارت اعتباری")
+    ? "CREDIT_CARD"
+    : contract.contractType;
+
+  const templateDefinition = getContractTemplate(effectiveContractType, template);
   if (!templateDefinition) notFound();
 
-  const folder = getTemplateFolder(contract.contractType);
+  const folder = getTemplateFolder(effectiveContractType);
   const templatePath = path.join(process.cwd(), "templates", folder, templateDefinition.file);
 
   let templateHtml: string;
@@ -500,7 +510,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     cashCollateral: archiveRawData["نقدی"] ?? "",
   };
 
-  const isCreditCardContract = contract.contractType === "CREDIT_CARD";
+  const isCreditCardContract = effectiveContractType === "CREDIT_CARD";
   const cardInterestRate = contract.interestRate
     || archiveRawData["نرخ سود تسهیلات"]
     || archiveRawData["نرخ سود"]
@@ -566,7 +576,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     templateData.purchasePrice || templateData.approvedAmount || templateData.payableAmount;
   const installmentRate = templateData.interestRate;
   const installmentCount = templateData.installmentCount || templateData.contractDuration || templateData.duration;
-  const installmentCalculation = contract.contractType === "MORABAHA" && isInstallmentLoan
+  const installmentCalculation = effectiveContractType === "MORABAHA" && isInstallmentLoan
     ? calculateEqualInstallment(installmentPrincipal, installmentRate, installmentCount)
     : null;
   const finalTemplateData = {
@@ -588,7 +598,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   // The Morabaha source contains two alternative versions of Article 3.
   // Remove the inactive version after placeholder replacement so it cannot
   // appear even if an inline visibility style is overridden by template CSS.
-  if (template === "contract" && contract.contractType === "MORABAHA") {
+  if (template === "contract" && effectiveContractType === "MORABAHA") {
     const inactiveArticleHeading = isMaturityLoan
       ? "ماده -3 کل بهای فروش مورد معامله"
       : "ماده 3- کل بهای فروش مورد معامله";
