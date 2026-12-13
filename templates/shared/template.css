@@ -874,3 +874,80 @@ body.template-morabaha-request-form {
     break-after: auto;
   }
 }
+
+
+/* قرارداد مرابحه صدور کارت اعتباری - چیدمان مطابق نمونه PDF */
+body.template-credit-card-contract {
+  margin: 0; padding: 0; color: #111; direction: rtl; text-align: right;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif; font-size: 9.1pt; line-height: 1.62;
+}
+body.template-credit-card-contract .document { width: 210mm; margin: 0 auto; padding: 0; }
+body.template-credit-card-contract .header {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas: "meta bismillah empty" "title logo stamp";
+  align-items: center; min-height: 39mm; margin: 0 0 3mm; padding: 0 0 2mm;
+  border-bottom: 1px solid #333;
+}
+body.template-credit-card-contract .bismillah { grid-area: bismillah; margin: 0; text-align: center; font-size: 10pt; }
+body.template-credit-card-contract .logo-container { grid-area: logo; justify-content: center; align-items: center; }
+body.template-credit-card-contract .logo { display: block; width: 25mm; height: 25mm; object-fit: contain; }
+body.template-credit-card-contract .meta {
+  grid-area: meta; justify-self: start; align-items: flex-start; margin: 0; padding-top: 4mm;
+  font-size: 9pt; line-height: 2; white-space: nowrap;
+}
+body.template-credit-card-contract .title-container {
+  grid-area: title; min-height: 22mm; align-items: center; justify-content: flex-end;
+}
+body.template-credit-card-contract .title-container h1 {
+  margin: 0; font-size: 12pt; line-height: 1.8; font-weight: 900; text-align: center;
+}
+body.template-credit-card-contract .stamp {
+  grid-area: stamp; position: absolute; top: 13mm; left: 2mm; width: 19mm; min-height: 24mm;
+  display: flex; align-items: center; justify-content: center; padding: 2mm;
+  border: 1px solid #111; font-size: 9pt; font-weight: 700; text-align: center;
+}
+body.template-credit-card-contract .contract-info,
+body.template-credit-card-contract .contract-terms {
+  margin: 0 0 2.2mm; padding: 0; text-align: justify; line-height: 1.62; font-size: 9.1pt;
+}
+body.template-credit-card-contract .contract-info > header,
+body.template-credit-card-contract .contract-terms > header { margin: 0 0 1mm; }
+body.template-credit-card-contract .contract-info h2,
+body.template-credit-card-contract .contract-terms h2,
+body.template-credit-card-contract .contract-info > h2 {
+  margin: 1.2mm 0; font-size: 9.5pt; font-weight: 900; line-height: 1.55;
+}
+body.template-credit-card-contract .contract-info p,
+body.template-credit-card-contract .contract-terms p {
+  margin: 0 0 1.3mm; text-align: justify; line-height: inherit;
+}
+body.template-credit-card-contract .field {
+  display: inline; min-width: 8mm; padding: 0 .5mm; border-bottom: 1px dotted #555; font-weight: 700;
+}
+body.template-credit-card-contract .check { font-weight: 700; }
+body.template-credit-card-contract .loan-box {
+  margin: 1.5mm 0; padding: 1.5mm 2mm; border: 1px solid #555; line-height: 1.7;
+}
+body.template-credit-card-contract .side-text {
+  position: absolute; left: 4mm; top: 42%; font-size: 7.5pt; font-weight: 700;
+}
+body.template-credit-card-contract .side-text p { writing-mode: vertical-rl; }
+body.template-credit-card-contract .signature-footer { background: #fff; }
+body.template-credit-card-contract .signature-table { direction: rtl; }
+body.template-credit-card-contract .signature-cell { border-color: #222; }
+body.template-credit-card-contract .signature-title,
+body.template-credit-card-contract .signature-note { font-size: 8pt; }
+body.template-credit-card-contract .signature { min-height: 23mm; }
+body.template-credit-card-contract .a4-page-content { font-size: 9.1pt; }
+body.template-credit-card-contract .a4-page-side-text {
+  position: absolute; left: 4mm; top: 42%; font-size: 7.5pt; font-weight: 700;
+}
+body.template-credit-card-contract .a4-page-side-text p { writing-mode: vertical-rl; }
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body.template-credit-card-contract {
+    width: 210mm !important; min-width: 210mm !important; margin: 0 !important;
+    padding: 0 !important; background: #fff !important;
+  }
+  body.template-credit-card-contract .document { width: 210mm !important; margin: 0 !important; }
+}
