@@ -100,13 +100,6 @@ export const contractTemplateSets: ContractTemplateSet[] = [
       },
 
       {
-        id: "commitment",
-        title: "تعهدنامه",
-        description: "تعهدنامه مرابحه کارت اعتباری",
-        file: "commitment.html",
-      },
-
-      {
         id: "non-novation",
         title: "تعهدنامه عدم تبدیل تعهد",
         description: "فرم تعهدنامه عدم تبدیل تعهد و تحویل چک یا سفته",
