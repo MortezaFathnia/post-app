@@ -209,7 +209,17 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
     }),
   ]);
 
-  const templateSet = getContractTemplateSet(contract.contractType);
+  const archiveFacilityTypeForRouting = bayeganiRecords.map((record) => {
+    const rawData = record.rawData && typeof record.rawData === "object" && !Array.isArray(record.rawData)
+      ? record.rawData as Record<string, unknown>
+      : {};
+    return String(rawData["نوع تسهیلات"] ?? record.facilityTitle ?? rawData["عنوان تسهیلات"] ?? "");
+  }).join(" ");
+  const normalizedArchiveFacilityType = normalizeClassificationText(archiveFacilityTypeForRouting);
+  const effectiveContractType = normalizedArchiveFacilityType.includes(normalizeClassificationText("مرابحه کارت اعتباری"))
+    ? "CREDIT_CARD"
+    : contract.contractType;
+  const templateSet = getContractTemplateSet(effectiveContractType);
 
   if (!templateSet) {
     notFound();
