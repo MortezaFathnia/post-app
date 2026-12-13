@@ -951,3 +951,122 @@ body.template-credit-card-contract .a4-page-side-text p { writing-mode: vertical
   }
   body.template-credit-card-contract .document { width: 210mm !important; margin: 0 !important; }
 }
+
+
+/* قرارداد خرید دین - بازسازی فرم مطابق نمونه ۹ صفحه‌ای */
+body.template-debt-discounting-contract {
+  margin: 0; padding: 0; color: #111; background: #e5e7eb; direction: rtl;
+  text-align: right; font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-size: 9pt; line-height: 1.72;
+}
+body.template-debt-discounting-contract .document {
+  position: relative; box-sizing: border-box; width: 210mm; min-height: 297mm;
+  margin: 10mm auto; padding: 10mm 16mm 34mm; background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.14);
+}
+body.template-debt-discounting-contract .header {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas: "meta bismillah logo" "stamp title logo";
+  align-items: start; min-height: 42mm; margin: 0 0 3mm; padding: 0 0 2mm;
+  border-bottom: 0;
+}
+body.template-debt-discounting-contract .bismillah {
+  grid-area: bismillah; margin: 0; text-align: center; font-size: 9pt; font-weight: 700;
+}
+body.template-debt-discounting-contract .logo-container {
+  grid-area: logo; display: flex; justify-content: center; align-items: flex-start;
+}
+body.template-debt-discounting-contract .logo {
+  display: block; width: 29mm; height: 29mm; object-fit: contain;
+}
+body.template-debt-discounting-contract .meta {
+  grid-area: meta; justify-self: start; padding-top: 8mm; font-size: 9pt;
+  line-height: 2; white-space: nowrap;
+}
+body.template-debt-discounting-contract .meta p { margin: 0; }
+body.template-debt-discounting-contract .title-container {
+  grid-area: title; position: relative; min-height: 22mm; padding-top: 4mm;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+}
+body.template-debt-discounting-contract .title-container h1 {
+  margin: 0; font-size: 12pt; font-weight: 900; line-height: 1.8;
+}
+body.template-debt-discounting-contract .stamp {
+  grid-area: stamp; position: absolute; top: 20mm; left: 0; width: 23mm; height: 27mm;
+  display: flex; align-items: center; justify-content: center; padding: 2mm;
+  border: 1px solid #111; font-size: 8.5pt; font-weight: 700; text-align: center;
+  line-height: 2;
+}
+body.template-debt-discounting-contract .contract-info,
+body.template-debt-discounting-contract .contract-terms {
+  margin: 0 0 2.5mm; padding: 0; text-align: justify; font-size: 9pt; line-height: 1.72;
+}
+body.template-debt-discounting-contract .contract-info h2,
+body.template-debt-discounting-contract .contract-terms h2 {
+  margin: 1mm 0 1.5mm; font-size: 9.2pt; font-weight: 900; line-height: 1.6;
+}
+body.template-debt-discounting-contract .contract-info p,
+body.template-debt-discounting-contract .contract-terms p {
+  margin: 0 0 1.7mm; text-align: justify; line-height: inherit;
+}
+body.template-debt-discounting-contract .field {
+  display: inline; min-width: 8mm; padding: 0 .5mm; border-bottom: 1px dotted #555; font-weight: 700;
+}
+body.template-debt-discounting-contract .documents-table {
+  width: 100%; table-layout: fixed; border-collapse: collapse; margin: 3mm 0;
+  font-size: 7.2pt; line-height: 1.45;
+}
+body.template-debt-discounting-contract .documents-table th,
+body.template-debt-discounting-contract .documents-table td {
+  border: 1px solid #222; padding: 1.4mm .8mm; text-align: center; vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+body.template-debt-discounting-contract .documents-table th { font-weight: 800; }
+body.template-debt-discounting-contract .documents-table td { height: 9mm; }
+body.template-debt-discounting-contract .documents-table .total-row { font-weight: 800; }
+body.template-debt-discounting-contract .formula {
+  margin: 2mm auto; padding: 2mm; max-width: 95mm; text-align: center;
+  font-weight: 800; border-bottom: 1px solid #222; line-height: 1.9;
+}
+body.template-debt-discounting-contract .formula span { display: block; border-top: 1px solid #222; }
+body.template-debt-discounting-contract .collateral-box {
+  min-height: 22mm; margin: 2mm 0; padding: 3mm; border: 1px dotted #444;
+}
+body.template-debt-discounting-contract .side-text {
+  position: absolute; left: 4mm; top: 42%; font-size: 7.5pt; font-weight: 700;
+}
+body.template-debt-discounting-contract .side-text p { margin: 0; writing-mode: vertical-rl; }
+body.template-debt-discounting-contract .signature-footer {
+  position: relative; margin-top: 5mm; background: #fff; break-inside: avoid;
+}
+body.template-debt-discounting-contract .signature-table {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); direction: rtl; width: 100%;
+}
+body.template-debt-discounting-contract .signature-cell {
+  min-width: 0; min-height: 29mm; display: flex; flex-direction: column; align-items: stretch;
+  border: 1px solid #222; text-align: center; font-size: 7.4pt;
+}
+body.template-debt-discounting-contract .signature-cell strong {
+  display: block; min-height: 9mm; padding: 1.5mm .5mm; border-bottom: 1px solid #222;
+}
+body.template-debt-discounting-contract .signature-cell span { min-height: 5mm; padding: 1mm; border-bottom: 1px solid #aaa; }
+body.template-debt-discounting-contract .signature { min-height: 14mm; }
+body.template-debt-discounting-contract .page-number { margin-top: 1mm; text-align: center; font-size: 8pt; }
+@media screen {
+  html:has(body.template-debt-discounting-contract) { background: #e5e7eb; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body.template-debt-discounting-contract {
+    width: 210mm !important; min-width: 210mm !important; margin: 0 !important;
+    padding: 0 !important; background: #fff !important;
+  }
+  body.template-debt-discounting-contract .document {
+    width: 210mm !important; min-height: 297mm !important; margin: 0 !important;
+    box-shadow: none !important;
+  }
+  body.template-debt-discounting-contract .contract-info,
+  body.template-debt-discounting-contract .contract-terms,
+  body.template-debt-discounting-contract .documents-table,
+  body.template-debt-discounting-contract .signature-footer { break-inside: avoid; page-break-inside: avoid; }
+}
