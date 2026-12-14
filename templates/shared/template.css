@@ -95,8 +95,24 @@ img {
   display: flex;
 }
 
+.no-margin {
+  margin: 0;
+}
+
+.no-padding {
+  padding: 0;
+}
+
 .justify-space-between {
   justify-content: space-between;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
+}
+
+.justify-content-start {
+  justify-content: flex-start;
 }
 
 .justify-space-around {
@@ -301,8 +317,15 @@ header h2 {
   left: 15px;
   top: 10px;
   padding: 40px 10px;
-  border: 1px solid;
+  border: 2px solid;
   position: absolute;
+  width: 89px;
+  text-align: center;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
 }
 
 .signature-space {
@@ -325,6 +348,7 @@ header h2 {
   line-height: 2;
   box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
 }
+
 .template-non-novation .non-novation-header {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -333,23 +357,27 @@ header h2 {
   min-height: 38mm;
   position: relative;
 }
+
 .template-non-novation .non-novation-meta {
   grid-area: meta;
   justify-self: start;
   line-height: 2.2;
   font-weight: 600;
 }
+
 .template-non-novation .non-novation-logo {
   grid-area: logo;
   display: flex;
   justify-content: center;
   align-items: flex-start;
 }
+
 .template-non-novation .non-novation-logo img {
   width: 27mm;
   height: 27mm;
   object-fit: contain;
 }
+
 .template-non-novation .non-novation-title {
   grid-area: title;
   text-align: center;
@@ -358,6 +386,7 @@ header h2 {
   white-space: nowrap;
   padding-top: 8mm;
 }
+
 .template-non-novation .non-novation-stamp {
   position: absolute;
   top: 34mm;
@@ -373,26 +402,31 @@ header h2 {
   font-weight: 700;
   padding: 2mm;
 }
+
 .template-non-novation .non-novation-bank {
   margin: 12mm 0 5mm;
-  text-align: left;
+  text-align: center;
   font-size: 12pt;
   font-weight: 800;
 }
+
 .template-non-novation .non-novation-body {
   padding-top: 2mm;
   text-align: justify;
   line-height: 2.05;
 }
+
 .template-non-novation .non-novation-body p {
   margin: 0 0 2.5mm;
 }
+
 .template-non-novation .non-novation-fields {
   display: flex;
   align-items: baseline;
   gap: 2mm;
   flex-wrap: wrap;
 }
+
 .template-non-novation .non-novation-line {
   display: inline-block;
   min-width: 34mm;
@@ -400,9 +434,11 @@ header h2 {
   border-bottom: 1px dotted #111;
   vertical-align: baseline;
 }
+
 .template-non-novation .non-novation-cheques {
   margin: 2mm 0 3mm;
 }
+
 .template-non-novation .non-novation-cheque-row {
   display: grid;
   grid-template-columns: 9mm 1fr 1fr 1fr;
@@ -411,33 +447,40 @@ header h2 {
   margin: 1mm 0;
   white-space: nowrap;
 }
+
 .template-non-novation .non-novation-cheque-row .non-novation-line {
   min-width: 0;
   width: 100%;
 }
+
 .template-non-novation .non-novation-signatures {
   margin-top: 5mm;
   text-align: center;
   font-weight: 800;
 }
+
 .template-non-novation .non-novation-signature-space {
   height: 17mm;
 }
+
 .template-non-novation .non-novation-certification {
   margin-top: 4mm;
   text-align: right;
 }
+
 .template-non-novation .non-novation-branch-sign {
   margin-top: 5mm;
   text-align: center;
   font-weight: 800;
 }
+
 .template-non-novation .non-novation-bottom-signatures {
   display: flex;
   justify-content: space-around;
   margin-top: 7mm;
   font-weight: 800;
 }
+
 .template-non-novation .non-novation-side-text {
   position: absolute;
   left: 5mm;
@@ -446,8 +489,11 @@ header h2 {
   font-size: 8pt;
   font-weight: 700;
 }
+
 @media screen {
-  html, body {
+
+  html,
+  body {
     min-width: 210mm;
     min-height: 100%;
     margin: 0;
@@ -456,14 +502,20 @@ header h2 {
 }
 
 @media print {
-  @page { size: A4 portrait; margin: 0; }
-  html, body {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
     width: 210mm !important;
     min-width: 210mm !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
   }
+
   .template-non-novation {
     box-sizing: border-box;
     width: 210mm !important;
@@ -488,6 +540,7 @@ body.template-morabaha-commitment {
   background: #e5e7eb;
   color: #111;
 }
+
 .template-morabaha-commitment .morabaha-commitment-page {
   position: relative;
   box-sizing: border-box;
@@ -499,10 +552,11 @@ body.template-morabaha-commitment {
   padding: 12mm 15mm 10mm;
   overflow: hidden;
   background: #fff;
-  box-shadow: 0 2px 12px rgba(0,0,0,.14);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
   font-size: 10.2pt;
   line-height: 1.9;
 }
+
 .template-morabaha-commitment .morabaha-commitment-header {
   position: relative;
   display: grid;
@@ -511,6 +565,7 @@ body.template-morabaha-commitment {
   align-items: start;
   height: 43mm;
 }
+
 .template-morabaha-commitment .morabaha-commitment-meta {
   grid-area: meta;
   justify-self: start;
@@ -519,18 +574,21 @@ body.template-morabaha-commitment {
   line-height: 2.4;
   white-space: nowrap;
 }
+
 .template-morabaha-commitment .morabaha-commitment-logo {
   grid-area: logo;
   display: flex;
   justify-content: center;
   align-items: flex-start;
 }
+
 .template-morabaha-commitment .morabaha-commitment-logo img {
   display: block;
   width: 28mm;
   height: 28mm;
   object-fit: contain;
 }
+
 .template-morabaha-commitment .morabaha-commitment-heading {
   grid-area: heading;
   padding-top: 31mm;
@@ -538,16 +596,19 @@ body.template-morabaha-commitment {
   line-height: 1.7;
   white-space: nowrap;
 }
+
 .template-morabaha-commitment .morabaha-commitment-heading h1,
 .template-morabaha-commitment .morabaha-commitment-heading h2 {
   margin: 0;
   font-size: 14pt;
   font-weight: 900;
 }
+
 .template-morabaha-commitment .morabaha-commitment-heading h2 {
   margin-top: 2mm;
   font-size: 13pt;
 }
+
 .template-morabaha-commitment .morabaha-commitment-stamp {
   position: absolute;
   top: 36mm;
@@ -562,30 +623,36 @@ body.template-morabaha-commitment {
   font-weight: 700;
   line-height: 1.9;
 }
+
 .template-morabaha-commitment .morabaha-commitment-content {
   padding-top: 2mm;
   text-align: justify;
   line-height: 1.9;
 }
+
 .template-morabaha-commitment .morabaha-commitment-content h3 {
   margin: 0 0 7mm;
   text-align: right;
   font-size: 10.5pt;
   font-weight: 800;
 }
+
 .template-morabaha-commitment .morabaha-commitment-content p {
   margin: 0 0 2.5mm;
   text-align: justify;
 }
+
 .template-morabaha-commitment .morabaha-commitment-content strong {
   font-weight: 900;
 }
+
 .template-morabaha-commitment .morabaha-commitment-fill {
   display: inline;
   min-width: 25mm;
   border-bottom: 1px dotted #222;
   padding: 0 1mm;
 }
+
 .template-morabaha-commitment .morabaha-commitment-signature {
   position: relative;
   margin: 7mm 0 0;
@@ -594,16 +661,20 @@ body.template-morabaha-commitment {
   font-weight: 900;
   line-height: 1.8;
 }
+
 .template-morabaha-commitment .morabaha-commitment-signature p {
   margin: 0 0 1mm;
 }
+
 .template-morabaha-commitment .morabaha-commitment-signature-name,
 .template-morabaha-commitment .morabaha-commitment-signature-date {
   min-height: 5mm;
 }
+
 .template-morabaha-commitment .morabaha-commitment-signature-space {
   height: 7mm;
 }
+
 .template-morabaha-commitment .morabaha-commitment-side-text {
   position: absolute;
   left: 4mm;
@@ -612,9 +683,15 @@ body.template-morabaha-commitment {
   font-size: 8pt;
   font-weight: 700;
 }
+
 @media print {
-  @page { size: A4 portrait; margin: 0; }
-  html, body.template-morabaha-commitment {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body.template-morabaha-commitment {
     width: 210mm !important;
     min-width: 210mm !important;
     height: 297mm !important;
@@ -623,6 +700,7 @@ body.template-morabaha-commitment {
     padding: 0 !important;
     background: #fff !important;
   }
+
   body.template-morabaha-commitment .morabaha-commitment-page {
     width: 210mm !important;
     min-width: 210mm !important;
@@ -645,6 +723,7 @@ body.template-morabaha-request-form {
   direction: rtl;
   font-family: inherit;
 }
+
 .template-morabaha-request-form .morabaha-request-sheet {
   box-sizing: border-box;
   width: 210mm;
@@ -653,10 +732,11 @@ body.template-morabaha-request-form {
   margin: 10mm auto;
   padding: 4mm;
   background: #fff;
-  box-shadow: 0 2px 12px rgba(0,0,0,.14);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
   page-break-after: always;
   break-after: page;
 }
+
 .template-morabaha-request-form .morabaha-request-frame {
   position: relative;
   box-sizing: border-box;
@@ -668,16 +748,19 @@ body.template-morabaha-request-form {
   line-height: 1.55;
   overflow: hidden;
 }
+
 .template-morabaha-request-form .morabaha-request-header {
   position: relative;
   min-height: 37mm;
   text-align: center;
   padding-top: 1mm;
 }
+
 .template-morabaha-request-form .morabaha-request-basmala {
   font-weight: 700;
   margin-bottom: 1mm;
 }
+
 .template-morabaha-request-form .morabaha-request-logo {
   position: absolute;
   top: 0;
@@ -685,11 +768,13 @@ body.template-morabaha-request-form {
   width: 27mm;
   height: 27mm;
 }
+
 .template-morabaha-request-form .morabaha-request-logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
+
 .template-morabaha-request-form .morabaha-request-branch {
   position: absolute;
   top: 23mm;
@@ -698,6 +783,7 @@ body.template-morabaha-request-form {
   gap: 7mm;
   font-size: 8pt;
 }
+
 .template-morabaha-request-form .morabaha-request-numbering {
   position: absolute;
   top: 7mm;
@@ -706,59 +792,71 @@ body.template-morabaha-request-form {
   text-align: right;
   line-height: 2.2;
 }
+
 .template-morabaha-request-form .morabaha-request-header h1 {
   margin: 7mm 0 0;
   font-size: 11pt;
   font-weight: 900;
 }
+
 .template-morabaha-request-form .morabaha-request-header h2 {
   margin: 0;
   font-size: 9pt;
   font-weight: 700;
 }
+
 .template-morabaha-request-form .morabaha-request-person {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 4mm;
   row-gap: 1.5mm;
   padding: 2mm 0;
   border-top: 1px solid #555;
   border-bottom: 1px solid #555;
 }
+
 .template-morabaha-request-form .morabaha-request-person div {
   min-height: 5mm;
   border-bottom: 1px dotted #aaa;
 }
+
 .template-morabaha-request-form .morabaha-request-person b,
 .template-morabaha-request-form .morabaha-request-fields span {
   font-weight: 700;
 }
+
 .template-morabaha-request-form .morabaha-request-intro {
   margin: 2mm 0;
   text-align: justify;
   line-height: 1.65;
 }
+
 .template-morabaha-request-form .morabaha-request-intro i {
   display: inline-block;
   min-width: 13mm;
   border-bottom: 1px dotted #333;
 }
+
 .template-morabaha-request-form .morabaha-request-intro i.wide {
   min-width: 42mm;
 }
+
 .template-morabaha-request-form .morabaha-request-fields {
   margin-top: 1mm;
   line-height: 1.7;
 }
-.template-morabaha-request-form .morabaha-request-fields > div {
+
+.template-morabaha-request-form .morabaha-request-fields>div {
   min-height: 6.1mm;
   border-bottom: 1px dotted #aaa;
   text-align: justify;
 }
+
 .template-morabaha-request-form .morabaha-request-fields b {
   display: inline-block;
   min-width: 7mm;
 }
+
 .template-morabaha-request-form .morabaha-request-page-number {
   position: absolute;
   bottom: 1mm;
@@ -766,6 +864,7 @@ body.template-morabaha-request-form {
   transform: translateX(-50%);
   font-size: 8pt;
 }
+
 .template-morabaha-request-form .morabaha-request-page-two-header {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -775,9 +874,11 @@ body.template-morabaha-request-form {
   border-bottom: 1px solid #777;
   margin-bottom: 2mm;
 }
+
 .template-morabaha-request-form .morabaha-request-page-two-header strong {
   text-align: center;
 }
+
 .template-morabaha-request-form .morabaha-request-financial h2,
 .template-morabaha-request-form .morabaha-request-properties h2,
 .template-morabaha-request-form .morabaha-request-attachments h2,
@@ -786,24 +887,29 @@ body.template-morabaha-request-form {
   font-size: 9pt;
   font-weight: 900;
 }
+
 .template-morabaha-request-form .morabaha-request-financial p {
   margin: 0;
   min-height: 6mm;
   border-bottom: 1px dotted #aaa;
 }
+
 .template-morabaha-request-form .morabaha-request-financial h3 {
   margin: 1mm 0;
   font-size: 8pt;
 }
+
 .template-morabaha-request-form .morabaha-request-properties {
   margin-top: 2mm;
 }
+
 .template-morabaha-request-form .morabaha-request-properties table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
   font-size: 7pt;
 }
+
 .template-morabaha-request-form .morabaha-request-properties th,
 .template-morabaha-request-form .morabaha-request-properties td {
   border: 1px solid #111;
@@ -812,27 +918,32 @@ body.template-morabaha-request-form {
   text-align: center;
   overflow-wrap: anywhere;
 }
+
 .template-morabaha-request-form .morabaha-request-applicant-sign {
   margin: 2mm 0;
   text-align: center;
   font-weight: 700;
   line-height: 1.7;
 }
+
 .template-morabaha-request-form .morabaha-request-attachments {
   margin-top: 1mm;
   font-size: 7.2pt;
   line-height: 1.55;
 }
+
 .template-morabaha-request-form .morabaha-request-attachments ol {
   margin: 0;
   padding-right: 5mm;
   columns: 2;
   column-gap: 8mm;
 }
+
 .template-morabaha-request-form .morabaha-request-attachments li {
   break-inside: avoid;
   padding-left: 1mm;
 }
+
 .template-morabaha-request-form .morabaha-request-branch-approval {
   margin-top: 2mm;
   border-top: 1px solid #777;
@@ -840,25 +951,34 @@ body.template-morabaha-request-form {
   font-size: 7.5pt;
   line-height: 1.6;
 }
+
 .template-morabaha-request-form .morabaha-request-branch-approval p {
   margin: 0;
   text-align: justify;
 }
+
 .template-morabaha-request-form .morabaha-request-branch-signs {
   display: flex;
   justify-content: space-around;
   margin-top: 4mm;
   font-weight: 800;
 }
+
 @media print {
-  @page { size: A4 portrait; margin: 0; }
-  html, body.template-morabaha-request-form {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body.template-morabaha-request-form {
     width: 210mm !important;
     min-width: 210mm !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
   }
+
   body.template-morabaha-request-form .morabaha-request-sheet {
     width: 210mm !important;
     height: 297mm !important;
@@ -869,6 +989,7 @@ body.template-morabaha-request-form {
     page-break-after: always;
     break-after: page;
   }
+
   body.template-morabaha-request-form .morabaha-request-sheet:last-child {
     page-break-after: auto;
     break-after: auto;
@@ -878,195 +999,502 @@ body.template-morabaha-request-form {
 
 /* قرارداد مرابحه صدور کارت اعتباری - چیدمان مطابق نمونه PDF */
 body.template-credit-card-contract {
-  margin: 0; padding: 0; color: #111; direction: rtl; text-align: right;
-  font-family: "Vazirmatn", Tahoma, Arial, sans-serif; font-size: 9.1pt; line-height: 1.62;
+  margin: 0;
+  padding: 0;
+  color: #111;
+  direction: rtl;
+  text-align: right;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
 }
-body.template-credit-card-contract .document { width: 210mm; margin: 0 auto; padding: 0; }
+
+body.template-credit-card-contract .document {
+  width: 210mm;
+  margin: 0 auto;
+  padding: 0;
+}
+
 body.template-credit-card-contract .header {
-  position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   grid-template-areas: "meta bismillah empty" "title logo stamp";
-  align-items: center; min-height: 39mm; margin: 0 0 3mm; padding: 0 0 2mm;
+  align-items: center;
+  min-height: 39mm;
+  margin: 0 0 3mm;
+  padding: 0 0 2mm;
   border-bottom: 1px solid #333;
 }
-body.template-credit-card-contract .bismillah { grid-area: bismillah; margin: 0; text-align: center; font-size: 10pt; }
-body.template-credit-card-contract .logo-container { grid-area: logo; justify-content: center; align-items: center; }
-body.template-credit-card-contract .logo { display: block; width: 25mm; height: 25mm; object-fit: contain; }
+
+body.template-credit-card-contract .bismillah {
+  grid-area: bismillah;
+  margin: 0;
+  text-align: center;
+  font-size: 10pt;
+}
+
+body.template-credit-card-contract .logo-container {
+  grid-area: logo;
+  justify-content: center;
+  align-items: center;
+}
+
+body.template-credit-card-contract .logo {
+  display: block;
+  width: 25mm;
+  height: 25mm;
+  object-fit: contain;
+}
+
 body.template-credit-card-contract .meta {
-  grid-area: meta; justify-self: start; align-items: flex-start; margin: 0; padding-top: 4mm;
-  font-size: 9pt; line-height: 2; white-space: nowrap;
+  grid-area: meta;
+  justify-self: start;
+  align-items: flex-start;
+  margin: 0;
+  padding-top: 4mm;
+  font-size: 9pt;
+  line-height: 2;
+  white-space: nowrap;
 }
+
 body.template-credit-card-contract .title-container {
-  grid-area: title; min-height: 22mm; align-items: center; justify-content: flex-end;
+  grid-area: title;
+  min-height: 22mm;
+  align-items: center;
+  justify-content: flex-end;
 }
+
 body.template-credit-card-contract .title-container h1 {
-  margin: 0; font-size: 12pt; line-height: 1.8; font-weight: 900; text-align: center;
+  margin: 0;
+  font-size: 12pt;
+  line-height: 1.8;
+  font-weight: 900;
+  text-align: center;
 }
+
 body.template-credit-card-contract .stamp {
-  grid-area: stamp; position: absolute; top: 13mm; left: 2mm; width: 19mm; min-height: 24mm;
-  display: flex; align-items: center; justify-content: center; padding: 2mm;
-  border: 1px solid #111; font-size: 9pt; font-weight: 700; text-align: center;
+  grid-area: stamp;
+  position: absolute;
+  top: 13mm;
+  left: 2mm;
+  width: 19mm;
+  min-height: 24mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2mm;
+  border: 1px solid #111;
+  font-size: 9pt;
+  font-weight: 700;
+  text-align: center;
 }
+
 body.template-credit-card-contract .contract-info,
 body.template-credit-card-contract .contract-terms {
-  margin: 0 0 2.2mm; padding: 0; text-align: justify; line-height: 1.62; font-size: 9.1pt;
+  margin: 0 0 2.2mm;
+  padding: 0;
+  text-align: justify;
+  line-height: 1.62;
+  font-size: 9.1pt;
 }
-body.template-credit-card-contract .contract-info > header,
-body.template-credit-card-contract .contract-terms > header { margin: 0 0 1mm; }
+
+body.template-credit-card-contract .contract-info>header,
+body.template-credit-card-contract .contract-terms>header {
+  margin: 0 0 1mm;
+}
+
 body.template-credit-card-contract .contract-info h2,
 body.template-credit-card-contract .contract-terms h2,
-body.template-credit-card-contract .contract-info > h2 {
-  margin: 1.2mm 0; font-size: 9.5pt; font-weight: 900; line-height: 1.55;
+body.template-credit-card-contract .contract-info>h2 {
+  margin: 1.2mm 0;
+  font-size: 9.5pt;
+  font-weight: 900;
+  line-height: 1.55;
 }
+
 body.template-credit-card-contract .contract-info p,
 body.template-credit-card-contract .contract-terms p {
-  margin: 0 0 1.3mm; text-align: justify; line-height: inherit;
+  margin: 0 0 1.3mm;
+  text-align: justify;
+  line-height: inherit;
 }
+
 body.template-credit-card-contract .field {
-  display: inline; min-width: 8mm; padding: 0 .5mm; border-bottom: 1px dotted #555; font-weight: 700;
+  display: inline;
+  min-width: 8mm;
+  padding: 0 .5mm;
+  border-bottom: 1px dotted #555;
+  font-weight: 700;
 }
-body.template-credit-card-contract .check { font-weight: 700; }
+
+body.template-credit-card-contract .check {
+  font-weight: 700;
+}
+
 body.template-credit-card-contract .loan-box {
-  margin: 1.5mm 0; padding: 1.5mm 2mm; border: 1px solid #555; line-height: 1.7;
+  margin: 1.5mm 0;
+  padding: 1.5mm 2mm;
+  border: 1px solid #555;
+  line-height: 1.7;
 }
+
 body.template-credit-card-contract .side-text {
-  position: absolute; left: 4mm; top: 42%; font-size: 7.5pt; font-weight: 700;
+  position: absolute;
+  left: 4mm;
+  top: 42%;
+  font-size: 7.5pt;
+  font-weight: 700;
 }
-body.template-credit-card-contract .side-text p { writing-mode: vertical-rl; }
-body.template-credit-card-contract .signature-footer { background: #fff; }
-body.template-credit-card-contract .signature-table { direction: rtl; }
-body.template-credit-card-contract .signature-cell { border-color: #222; }
+
+body.template-credit-card-contract .side-text p {
+  writing-mode: vertical-rl;
+}
+
+body.template-credit-card-contract .signature-footer {
+  background: #fff;
+}
+
+body.template-credit-card-contract .signature-table {
+  direction: rtl;
+}
+
+body.template-credit-card-contract .signature-cell {
+  border-color: #222;
+}
+
 body.template-credit-card-contract .signature-title,
-body.template-credit-card-contract .signature-note { font-size: 8pt; }
-body.template-credit-card-contract .signature { min-height: 23mm; }
-body.template-credit-card-contract .a4-page-content { font-size: 9.1pt; }
-body.template-credit-card-contract .a4-page-side-text {
-  position: absolute; left: 4mm; top: 42%; font-size: 7.5pt; font-weight: 700;
+body.template-credit-card-contract .signature-note {
+  font-size: 8pt;
 }
-body.template-credit-card-contract .a4-page-side-text p { writing-mode: vertical-rl; }
+
+body.template-credit-card-contract .signature {
+  min-height: 23mm;
+}
+
+body.template-credit-card-contract .a4-page-content {
+  font-size: 9.1pt;
+}
+
+body.template-credit-card-contract .a4-page-side-text {
+  position: absolute;
+  left: 4mm;
+  top: 42%;
+  font-size: 7.5pt;
+  font-weight: 700;
+}
+
+body.template-credit-card-contract .a4-page-side-text p {
+  writing-mode: vertical-rl;
+}
+
 @media print {
-  @page { size: A4 portrait; margin: 0; }
-  html, body.template-credit-card-contract {
-    width: 210mm !important; min-width: 210mm !important; margin: 0 !important;
-    padding: 0 !important; background: #fff !important;
+  @page {
+    size: A4 portrait;
+    margin: 0;
   }
-  body.template-credit-card-contract .document { width: 210mm !important; margin: 0 !important; }
+
+  html,
+  body.template-credit-card-contract {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  body.template-credit-card-contract .document {
+    width: 210mm !important;
+    margin: 0 !important;
+  }
 }
 
 
 /* قرارداد خرید دین - بازسازی فرم مطابق نمونه ۹ صفحه‌ای */
 body.template-debt-discounting-contract {
-  margin: 0; padding: 0; color: #111; background: #e5e7eb; direction: rtl;
-  text-align: right; font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
-  font-size: 9pt; line-height: 1.72;
+  margin: 0;
+  padding: 0;
+  color: #111;
+  background: #e5e7eb;
+  direction: rtl;
+  text-align: right;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-size: 9pt;
+  line-height: 1.72;
 }
+
 body.template-debt-discounting-contract .document {
-  position: relative; box-sizing: border-box; width: 210mm; min-height: 297mm;
-  margin: 10mm auto; padding: 10mm 16mm 34mm; background: #fff;
-  box-shadow: 0 2px 12px rgba(0,0,0,.14);
+  position: relative;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  padding: 10mm 16mm 34mm;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
 }
+
 body.template-debt-discounting-contract .header {
-  position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   grid-template-areas: "meta bismillah logo" "stamp title logo";
-  align-items: start; min-height: 42mm; margin: 0 0 3mm; padding: 0 0 2mm;
+  align-items: start;
+  min-height: 42mm;
+  margin: 0 0 3mm;
+  padding: 0 0 2mm;
   border-bottom: 0;
 }
+
 body.template-debt-discounting-contract .bismillah {
-  grid-area: bismillah; margin: 0; text-align: center; font-size: 9pt; font-weight: 700;
+  grid-area: bismillah;
+  margin: 0;
+  text-align: center;
+  font-size: 9pt;
+  font-weight: 700;
 }
+
 body.template-debt-discounting-contract .logo-container {
-  grid-area: logo; display: flex; justify-content: center; align-items: flex-start;
+  grid-area: logo;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
+
 body.template-debt-discounting-contract .logo {
-  display: block; width: 29mm; height: 29mm; object-fit: contain;
+  display: block;
+  width: 29mm;
+  height: 29mm;
+  object-fit: contain;
 }
+
 body.template-debt-discounting-contract .meta {
-  grid-area: meta; justify-self: start; padding-top: 8mm; font-size: 9pt;
-  line-height: 2; white-space: nowrap;
+  grid-area: meta;
+  justify-self: start;
+  padding-top: 8mm;
+  font-size: 9pt;
+  line-height: 2;
+  white-space: nowrap;
 }
-body.template-debt-discounting-contract .meta p { margin: 0; }
+
+body.template-debt-discounting-contract .meta p {
+  margin: 0;
+}
+
 body.template-debt-discounting-contract .title-container {
-  grid-area: title; position: relative; min-height: 22mm; padding-top: 4mm;
-  display: flex; align-items: center; justify-content: center; text-align: center;
+  grid-area: title;
+  position: relative;
+  min-height: 22mm;
+  padding-top: 4mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
+
 body.template-debt-discounting-contract .title-container h1 {
-  margin: 0; font-size: 12pt; font-weight: 900; line-height: 1.8;
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 900;
+  line-height: 1.8;
 }
+
 body.template-debt-discounting-contract .stamp {
-  grid-area: stamp; position: absolute; top: 20mm; left: 0; width: 23mm; height: 27mm;
-  display: flex; align-items: center; justify-content: center; padding: 2mm;
-  border: 1px solid #111; font-size: 8.5pt; font-weight: 700; text-align: center;
+  grid-area: stamp;
+  position: absolute;
+  top: 20mm;
+  left: 0;
+  width: 23mm;
+  height: 27mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2mm;
+  border: 1px solid #111;
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: center;
   line-height: 2;
 }
+
 body.template-debt-discounting-contract .contract-info,
 body.template-debt-discounting-contract .contract-terms {
-  margin: 0 0 2.5mm; padding: 0; text-align: justify; font-size: 9pt; line-height: 1.72;
+  margin: 0 0 2.5mm;
+  padding: 0;
+  text-align: justify;
+  font-size: 9pt;
+  line-height: 1.72;
 }
+
 body.template-debt-discounting-contract .contract-info h2,
 body.template-debt-discounting-contract .contract-terms h2 {
-  margin: 1mm 0 1.5mm; font-size: 9.2pt; font-weight: 900; line-height: 1.6;
+  margin: 1mm 0 1.5mm;
+  font-size: 9.2pt;
+  font-weight: 900;
+  line-height: 1.6;
 }
+
 body.template-debt-discounting-contract .contract-info p,
 body.template-debt-discounting-contract .contract-terms p {
-  margin: 0 0 1.7mm; text-align: justify; line-height: inherit;
+  margin: 0 0 1.7mm;
+  text-align: justify;
+  line-height: inherit;
 }
+
 body.template-debt-discounting-contract .field {
-  display: inline; min-width: 8mm; padding: 0 .5mm; border-bottom: 1px dotted #555; font-weight: 700;
+  display: inline;
+  min-width: 8mm;
+  padding: 0 .5mm;
+  border-bottom: 1px dotted #555;
+  font-weight: 700;
 }
+
 body.template-debt-discounting-contract .documents-table {
-  width: 100%; table-layout: fixed; border-collapse: collapse; margin: 3mm 0;
-  font-size: 7.2pt; line-height: 1.45;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 3mm 0;
+  font-size: 7.2pt;
+  line-height: 1.45;
 }
+
 body.template-debt-discounting-contract .documents-table th,
 body.template-debt-discounting-contract .documents-table td {
-  border: 1px solid #222; padding: 1.4mm .8mm; text-align: center; vertical-align: middle;
+  border: 1px solid #222;
+  padding: 1.4mm .8mm;
+  text-align: center;
+  vertical-align: middle;
   overflow-wrap: anywhere;
 }
-body.template-debt-discounting-contract .documents-table th { font-weight: 800; }
-body.template-debt-discounting-contract .documents-table td { height: 9mm; }
-body.template-debt-discounting-contract .documents-table .total-row { font-weight: 800; }
+
+body.template-debt-discounting-contract .documents-table th {
+  font-weight: 800;
+}
+
+body.template-debt-discounting-contract .documents-table td {
+  height: 9mm;
+}
+
+body.template-debt-discounting-contract .documents-table .total-row {
+  font-weight: 800;
+}
+
 body.template-debt-discounting-contract .formula {
-  margin: 2mm auto; padding: 2mm; max-width: 95mm; text-align: center;
-  font-weight: 800; border-bottom: 1px solid #222; line-height: 1.9;
+  margin: 2mm auto;
+  padding: 2mm;
+  max-width: 95mm;
+  text-align: center;
+  font-weight: 800;
+  border-bottom: 1px solid #222;
+  line-height: 1.9;
 }
-body.template-debt-discounting-contract .formula span { display: block; border-top: 1px solid #222; }
+
+body.template-debt-discounting-contract .formula span {
+  display: block;
+  border-top: 1px solid #222;
+}
+
 body.template-debt-discounting-contract .collateral-box {
-  min-height: 22mm; margin: 2mm 0; padding: 3mm; border: 1px dotted #444;
+  min-height: 22mm;
+  margin: 2mm 0;
+  padding: 3mm;
+  border: 1px dotted #444;
 }
+
 body.template-debt-discounting-contract .side-text {
-  position: absolute; left: 4mm; top: 42%; font-size: 7.5pt; font-weight: 700;
+  position: absolute;
+  left: 4mm;
+  top: 42%;
+  font-size: 7.5pt;
+  font-weight: 700;
 }
-body.template-debt-discounting-contract .side-text p { margin: 0; writing-mode: vertical-rl; }
+
+body.template-debt-discounting-contract .side-text p {
+  margin: 0;
+  writing-mode: vertical-rl;
+}
+
 body.template-debt-discounting-contract .signature-footer {
-  position: relative; margin-top: 5mm; background: #fff; break-inside: avoid;
+  position: relative;
+  margin-top: 5mm;
+  background: #fff;
+  break-inside: avoid;
 }
+
 body.template-debt-discounting-contract .signature-table {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); direction: rtl; width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  direction: rtl;
+  width: 100%;
 }
+
 body.template-debt-discounting-contract .signature-cell {
-  min-width: 0; min-height: 29mm; display: flex; flex-direction: column; align-items: stretch;
-  border: 1px solid #222; text-align: center; font-size: 7.4pt;
+  min-width: 0;
+  min-height: 29mm;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid #222;
+  text-align: center;
+  font-size: 7.4pt;
 }
+
 body.template-debt-discounting-contract .signature-cell strong {
-  display: block; min-height: 9mm; padding: 1.5mm .5mm; border-bottom: 1px solid #222;
+  display: block;
+  min-height: 9mm;
+  padding: 1.5mm .5mm;
+  border-bottom: 1px solid #222;
 }
-body.template-debt-discounting-contract .signature-cell span { min-height: 5mm; padding: 1mm; border-bottom: 1px solid #aaa; }
-body.template-debt-discounting-contract .signature { min-height: 14mm; }
-body.template-debt-discounting-contract .page-number { margin-top: 1mm; text-align: center; font-size: 8pt; }
+
+body.template-debt-discounting-contract .signature-cell span {
+  min-height: 5mm;
+  padding: 1mm;
+  border-bottom: 1px solid #aaa;
+}
+
+body.template-debt-discounting-contract .signature {
+  min-height: 14mm;
+}
+
+body.template-debt-discounting-contract .page-number {
+  margin-top: 1mm;
+  text-align: center;
+  font-size: 8pt;
+}
+
 @media screen {
-  html:has(body.template-debt-discounting-contract) { background: #e5e7eb; }
-}
-@media print {
-  @page { size: A4 portrait; margin: 0; }
-  html, body.template-debt-discounting-contract {
-    width: 210mm !important; min-width: 210mm !important; margin: 0 !important;
-    padding: 0 !important; background: #fff !important;
+  html:has(body.template-debt-discounting-contract) {
+    background: #e5e7eb;
   }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body.template-debt-discounting-contract {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
   body.template-debt-discounting-contract .document {
-    width: 210mm !important; min-height: 297mm !important; margin: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
     box-shadow: none !important;
   }
+
   body.template-debt-discounting-contract .contract-info,
   body.template-debt-discounting-contract .contract-terms,
   body.template-debt-discounting-contract .documents-table,
-  body.template-debt-discounting-contract .signature-footer { break-inside: avoid; page-break-inside: avoid; }
+  body.template-debt-discounting-contract .signature-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
