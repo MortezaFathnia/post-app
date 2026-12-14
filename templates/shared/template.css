@@ -441,7 +441,7 @@ header h2 {
 
 .template-non-novation .non-novation-cheque-row {
   display: grid;
-  grid-template-columns: 9mm 1fr 1fr 1fr;
+  grid-template-columns: 3mm 1fr 1fr 1fr;
   gap: 2mm;
   align-items: baseline;
   margin: 1mm 0;
@@ -450,7 +450,7 @@ header h2 {
 
 .template-non-novation .non-novation-cheque-row .non-novation-line {
   min-width: 0;
-  width: 100%;
+  width: 90%;
 }
 
 .template-non-novation .non-novation-signatures {
@@ -1528,7 +1528,7 @@ body.template-debt-discounting-contract .page-number {
   line-height: 1.85;
 }
 
-.template-morabaha-request-form .morabaha-request-fields > div {
+.template-morabaha-request-form .morabaha-request-fields>div {
   min-height: 8mm;
 }
 
@@ -1571,4 +1571,3 @@ body.template-debt-discounting-contract .page-number {
 .template-morabaha-request-form .morabaha-request-branch-signs {
   margin-top: 6mm;
 }
-
