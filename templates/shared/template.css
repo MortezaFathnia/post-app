@@ -1498,3 +1498,77 @@ body.template-debt-discounting-contract .page-number {
     page-break-inside: avoid;
   }
 }
+
+/* Increase vertical spacing so both Morabaha request sheets use the A4 page more fully. */
+.template-morabaha-request-form .morabaha-request-frame {
+  font-size: 8.8pt;
+  line-height: 1.7;
+}
+
+.template-morabaha-request-form .morabaha-request-header {
+  min-height: 41mm;
+}
+
+.template-morabaha-request-form .morabaha-request-person {
+  row-gap: 2.5mm;
+  padding: 3mm 0;
+}
+
+.template-morabaha-request-form .morabaha-request-person div {
+  min-height: 6.5mm;
+}
+
+.template-morabaha-request-form .morabaha-request-intro {
+  margin: 3mm 0;
+  line-height: 1.8;
+}
+
+.template-morabaha-request-form .morabaha-request-fields {
+  margin-top: 2mm;
+  line-height: 1.85;
+}
+
+.template-morabaha-request-form .morabaha-request-fields > div {
+  min-height: 8mm;
+}
+
+.template-morabaha-request-form .morabaha-request-page-two-header {
+  min-height: 18mm;
+  margin-bottom: 3mm;
+}
+
+.template-morabaha-request-form .morabaha-request-financial p {
+  min-height: 8mm;
+}
+
+.template-morabaha-request-form .morabaha-request-properties {
+  margin-top: 3mm;
+}
+
+.template-morabaha-request-form .morabaha-request-properties th,
+.template-morabaha-request-form .morabaha-request-properties td {
+  height: 9mm;
+  padding: 1.5mm;
+}
+
+.template-morabaha-request-form .morabaha-request-applicant-sign {
+  margin: 3mm 0;
+  line-height: 2;
+}
+
+.template-morabaha-request-form .morabaha-request-attachments {
+  margin-top: 2mm;
+  font-size: 7.5pt;
+  line-height: 1.8;
+}
+
+.template-morabaha-request-form .morabaha-request-branch-approval {
+  margin-top: 3mm;
+  padding-top: 2mm;
+  line-height: 1.8;
+}
+
+.template-morabaha-request-form .morabaha-request-branch-signs {
+  margin-top: 6mm;
+}
+
