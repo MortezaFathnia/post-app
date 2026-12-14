@@ -128,7 +128,16 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
 
   const [archiveRecords, classificationRules, bankDetailsRecords] = await Promise.all([
     prisma.bayeganiRecord.findMany({
-      where: contract.facilityNumber ? { facilityNumber: contract.facilityNumber } : { id: -1 },
+      // Match the archive record the same way as the document-selection page:
+      // some older contracts have the archive number in contractNumber instead
+      // of facilityNumber.
+      where: {
+        OR: [
+          ...(contract.facilityNumber ? [{ facilityNumber: contract.facilityNumber }] : []),
+          ...(contract.contractNumber ? [{ facilityNumber: contract.contractNumber }] : []),
+          ...(contract.facilityNumber || contract.contractNumber ? [] : [{ id: -1 }]),
+        ],
+      },
       orderBy: [
         { serialSort: { sort: "desc", nulls: "last" } },
         { createdAt: "desc" },
