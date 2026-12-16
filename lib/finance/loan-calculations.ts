@@ -82,6 +82,49 @@ export function calculateSimpleInterest(
   return (principal * annualRate * days) / 365;
 }
 
+/**
+ * Converts a duration expressed in months and/or days into the 365-day
+ * financial-year convention. A month is exactly 365 / 12 days.
+ *
+ * Examples: 9 -> 273.75 days; "9 ماه و 15 روز" -> 288.75 days.
+ * A plain numeric value is interpreted as months.
+ */
+export function calculateDurationInDays(
+  durationValue: unknown,
+  additionalDaysValue: unknown = 0,
+): number {
+  const text = String(durationValue ?? "")
+    .replace(/[۰-۹]/g, (digit) => String(PERSIAN_DIGITS.indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit)))
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .trim()
+    .toLocaleLowerCase();
+
+  const monthMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:ماه|ماهه|months?|mos?)/i);
+  const dayMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:روز|days?)/i);
+  const plainNumberMatch = text.match(/^\s*(\d+(?:\.\d+)?)\s*$/);
+
+  const months = monthMatch
+    ? Number(monthMatch[1])
+    : plainNumberMatch
+      ? Number(plainNumberMatch[1])
+      : 0;
+  const embeddedDays = dayMatch ? Number(dayMatch[1]) : 0;
+  const additionalDays = Math.max(0, parseLoanNumber(additionalDaysValue));
+
+  return Math.max(0, (months * 365) / 12 + embeddedDays + additionalDays);
+}
+
+/** Calculates and rounds Morabaha simple interest to the nearest whole rial. */
+export function calculateMorabahaProfit(
+  principalValue: unknown,
+  annualRateValue: unknown,
+  durationInDaysValue: unknown,
+): number {
+  return Math.round(calculateSimpleInterest(principalValue, annualRateValue, durationInDaysValue));
+}
+
 
 const PERSIAN_NUMBER_UNITS = [
   "", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه",
