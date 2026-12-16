@@ -666,12 +666,12 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       body.template-morabaha-contract .a4-page {
         position: relative; box-sizing: border-box; display: flex; flex-direction: column;
         width: 210mm; height: 297mm; margin: 10mm auto; padding: 9mm 14mm 48mm 18mm;
-        overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.14);
+        overflow: visible; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.14);
         break-after: page; page-break-after: always;
       }
       body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       body.template-morabaha-contract .a4-page-content {
-        min-height: 0; flex: 1 1 auto; overflow: hidden; width: 100%;
+        min-height: 0; flex: 1 1 auto; overflow: visible; width: 100%;
         font-size: 9.2pt; line-height: 1.82; text-align: justify;
       }
       body.template-morabaha-contract .header {
