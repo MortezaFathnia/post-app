@@ -357,6 +357,11 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     archiveRawData["مدت تسهیلات(به ماه)"],
     archiveRawData["مدت"],
   ].find((value) => value !== null && value !== undefined && String(value).trim() !== "") ?? "";
+  const contractUploadDateJalali = getTodayDateJalali(contract.createdAt);
+  const calculatedFinalMaturityDate = sumDatesJalali(contractUploadDateJalali, maturityDuration);
+  const contractDurationDisplay = String(maturityDuration ?? "").trim()
+    ? `${String(maturityDuration).trim().replace(/\s*(ماه|ماه شمسی)\s*$/u, "")} ماه`
+    : "";
   const explicitDurationDays = parseLoanNumber(
     archiveRawData["مدت تسهیلات(به روز)"]
       || archiveRawData["مدت به روز"]
@@ -615,6 +620,8 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const finalTemplateData = {
     ...templateData,
     ...creditCardTemplateData,
+    contractDurationDisplay: contractDurationDisplay || templateData.contractDuration || "",
+    maturityDate: calculatedFinalMaturityDate || maturityDate,
     installmentAmount: installmentCalculation && installmentCalculation.installment > 0
       ? formatLoanAmount(installmentCalculation.installment)
       : templateData.installmentAmount ?? "",
