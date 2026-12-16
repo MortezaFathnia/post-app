@@ -507,7 +507,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     loanAmount: contract.facilityAmount || latestArchiveRecord?.approvedAmount || contract.purchasePrice || contract.payableAmount || archiveRawData["مبلغ تسهیلات"] || archiveRawData["مبلغ اصل تسهیلات"] || "",
     contractDuration: contract.contractDuration || latestArchiveRecord?.duration || archiveRawData["مدت"] || archiveRawData["مدت تسهیلات(به ماه)"] || "",
     installmentInterval: contract.installmentInterval || archiveRawData["فاصله اقساط"] || archiveRawData["فاصله اقساط مبادله ای"] || "یک ماه",
-    firstInstallmentDate: contract.firstQardInstallmentDate || baseTemplateData.firstInstallmentDate || "",
+    firstInstallmentDate: isMaturityLoan
+      ? calculatedFirstInstallmentDate || baseTemplateData.firstInstallmentDate || ""
+      : contract.firstQardInstallmentDate || calculatedFirstInstallmentDate || baseTemplateData.firstInstallmentDate || "",
     loanAmountWords: contract.salePriceWords || archiveRawData["مبلغ به حروف"] || "",
     collateralType: contract.collateralType || archiveRawData["نوع وثیقه"] || "",
     collateralDescription: contract.collateralDescription || archiveRawData["مشخصات وثیقه"] || "",
