@@ -204,14 +204,41 @@ export async function POST(request: NextRequest) {
           accountOpeningDate: data.debtorAccountOpeningDate,
           longTermDepositNumber: data.debtorLongTermDepositNumber,
           longTermDepositAmount: data.debtorLongTermDepositAmount,
-          customerNumber: data.debtorCustomerNumber,
+          // Empty Excel cells must be NULL, not an empty string, because
+          // Customer.customerNumber is unique and PostgreSQL treats "" as a value.
+          customerNumber: data.debtorCustomerNumber?.trim() || null,
         };
 
-        const savedCustomer = await tx.customer.upsert({
+        // Match an existing customer by either unique identifier. This avoids
+        // trying to INSERT a second row when customerNumber already belongs
+        // to a customer whose nationalCode differs from the uploaded value.
+        const existingByNationalCode = await tx.customer.findUnique({
           where: { nationalCode: customerData.nationalCode },
-          create: customerData,
-          update: customerData,
         });
+        const existingByCustomerNumber = customerData.customerNumber
+          ? await tx.customer.findUnique({
+              where: { customerNumber: customerData.customerNumber },
+            })
+          : null;
+
+        if (
+          existingByNationalCode &&
+          existingByCustomerNumber &&
+          existingByNationalCode.id !== existingByCustomerNumber.id
+        ) {
+          throw new Error(
+            `تعارض اطلاعات مشتری: کد ملی ${customerData.nationalCode} و شماره مشتری ${customerData.customerNumber} به دو رکورد متفاوت تعلق دارند.`,
+          );
+        }
+
+        const existingCustomer = existingByNationalCode ?? existingByCustomerNumber;
+        const savedCustomer = existingCustomer
+          ? await tx.customer.update({
+              where: { id: existingCustomer.id },
+              data: customerData,
+            })
+          : await tx.customer.create({ data: customerData });
+
         createdCustomers.push(savedCustomer);
       }
 
@@ -369,12 +396,38 @@ export async function POST(request: NextRequest) {
           name: guarantorFirstName,
           lastName: guarantorLastName,
           nationalCode,
+          // Do not store an empty string in a unique customerNumber column.
+          customerNumber: guarantorData.customerNumber?.trim() || null,
         };
-        await tx.customer.upsert({
+
+        const existingByNationalCode = await tx.customer.findUnique({
           where: { nationalCode },
-          create: customerData,
-          update: customerData,
         });
+        const existingByCustomerNumber = customerData.customerNumber
+          ? await tx.customer.findUnique({
+              where: { customerNumber: customerData.customerNumber },
+            })
+          : null;
+
+        if (
+          existingByNationalCode &&
+          existingByCustomerNumber &&
+          existingByNationalCode.id !== existingByCustomerNumber.id
+        ) {
+          throw new Error(
+            `تعارض اطلاعات ضامن: کد ملی ${nationalCode} و شماره مشتری ${customerData.customerNumber} به دو رکورد متفاوت تعلق دارند.`,
+          );
+        }
+
+        const existingCustomer = existingByNationalCode ?? existingByCustomerNumber;
+        if (existingCustomer) {
+          await tx.customer.update({
+            where: { id: existingCustomer.id },
+            data: customerData,
+          });
+        } else {
+          await tx.customer.create({ data: customerData });
+        }
 
         await tx.contractCustomer.deleteMany({
           where: { facilityNumber: internalFacilityNumber, role },
