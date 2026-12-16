@@ -325,17 +325,8 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   };
   const baseTemplateData = getTemplateData(templateSource);
   const isMaturityLoan = contract.loanType === "MATURITY";
-  // Always derive the first payment date from the actual upload date and repayment interval.
-  // Ignore stale or sentinel first-payment dates imported from Excel.
-  const firstPaymentInterval = [
-    contract.installmentInterval,
-    archiveRawData["فاصله اقساط"],
-    archiveRawData["فاصله اقساط مبادله ای"],
-    "1",
-  ].find((value) => value !== null && value !== undefined && String(value).trim() !== "") ?? "1";
-  const uploadDateJalali = getTodayDateJalali(contract.createdAt);
-  const calculatedFirstInstallmentDate = sumDatesJalali(uploadDateJalali, firstPaymentInterval);
   const isInstallmentLoan = !isMaturityLoan;
+  const uploadDateJalali = getTodayDateJalali(contract.createdAt);
   const maturityDate = [
     contract.maturityDate,
     archiveRawData["تاریخ سررسید نهایی"],
@@ -357,8 +348,19 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     archiveRawData["مدت تسهیلات(به ماه)"],
     archiveRawData["مدت"],
   ].find((value) => value !== null && value !== undefined && String(value).trim() !== "") ?? "";
-  const contractUploadDateJalali = getTodayDateJalali(contract.createdAt);
+  const contractUploadDateJalali = uploadDateJalali;
   const calculatedFinalMaturityDate = sumDatesJalali(contractUploadDateJalali, maturityDuration);
+  // A maturity loan has one payment only: its first payment date is the final maturity date.
+  // Installment loans continue to use their configured interval in months.
+  const firstPaymentInterval = [
+    contract.installmentInterval,
+    archiveRawData["فاصله اقساط"],
+    archiveRawData["فاصله اقساط مبادله ای"],
+    "1",
+  ].find((value) => value !== null && value !== undefined && String(value).trim() !== "") ?? "1";
+  const calculatedFirstInstallmentDate = isMaturityLoan
+    ? calculatedFinalMaturityDate
+    : sumDatesJalali(uploadDateJalali, firstPaymentInterval);
   const contractDurationDisplay = String(maturityDuration ?? "").trim()
     ? `${String(maturityDuration).trim().replace(/\s*(ماه|ماه شمسی)\s*$/u, "")} ماه`
     : "";
