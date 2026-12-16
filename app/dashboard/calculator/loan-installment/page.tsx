@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { calculateEqualInstallment } from "@/lib/finance/loan-calculations";
+import { calculateEqualInstallment, calculateMorabahaProfit } from "@/lib/finance/loan-calculations";
 
 type LoanMode = "standard" | "qard" | "due";
 
@@ -58,7 +58,7 @@ export default function LoanInstallmentCalculatorPage() {
     let totalInterest = 0;
     if (mode === "due") {
       const days = Math.max(0, numberValue(durationDays, 0));
-      totalInterest = (principal * rate * days) / 36500;
+      totalInterest = calculateMorabahaProfit(principal, rate, days);
       installment = totalInterest;
     } else if (mode === "qard") {
       totalInterest = principal * (rate / 100) * (count + 1) / 24;
