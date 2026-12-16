@@ -72,9 +72,21 @@ export function getTemplateData(customer: TemplateDataSource) {
     customer.contractDuration ?? rawDbData["مدت تسهیلات(به ماه)"],
     customer.installmentInterval ?? rawDbData["فاصله اقساط مبادله ای"],
   );
-  const calculatedFirstInstallmentDate = customer.loanType === "INSTALLMENT"
-    ? (rawFirstInstallmentDate || sumDatesJalali(getTodayDateJalali(), 1))
-    : rawFirstInstallmentDate;
+  // Use the record's creation timestamp as the upload date. If the uploaded
+  // Excel does not provide a first-payment date, calculate it by adding the
+  // repayment interval (in months) to that upload date.
+  const createdAtValue = customer.createdAt ? new Date(customer.createdAt) : new Date();
+  const uploadDateJalali = Number.isNaN(createdAtValue.getTime())
+    ? getTodayDateJalali()
+    : getTodayDateJalali(createdAtValue);
+  const installmentInterval = firstNonEmpty(
+    customer.installmentInterval,
+    rawDbData["فاصله اقساط مبادله ای"],
+    rawDbData["فاصله اقساط"],
+    "1",
+  );
+  const calculatedFirstInstallmentDate = rawFirstInstallmentDate
+    || sumDatesJalali(uploadDateJalali, installmentInterval);
   const todayPersianDate = getTodayDateJalali();
   // Prefer the date imported from the uploaded Excel/archive data.
   // Some legacy records store "0" for a missing date; never display that sentinel.
