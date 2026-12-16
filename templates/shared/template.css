@@ -1766,3 +1766,37 @@ body.template-interest-free-request {
     break-after: auto;
   }
 }
+
+
+/* Fix clipped Morabaha request content in screen preview and print output. */
+.template-morabaha-request-form .morabaha-request-sheet {
+  height: auto;
+  min-height: 297mm;
+}
+
+.template-morabaha-request-form .morabaha-request-frame {
+  height: auto;
+  min-height: 289mm;
+  overflow: visible;
+}
+
+@media print {
+  body.template-morabaha-request-form .morabaha-request-sheet {
+    height: auto !important;
+    min-height: 297mm !important;
+    overflow: visible !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  body.template-morabaha-request-form .morabaha-request-frame {
+    height: auto !important;
+    min-height: 289mm !important;
+    overflow: visible !important;
+  }
+
+  body.template-morabaha-request-form .morabaha-request-sheet + .morabaha-request-sheet {
+    break-before: page;
+    page-break-before: always;
+  }
+}
