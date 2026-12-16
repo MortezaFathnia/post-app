@@ -5,7 +5,7 @@ import path from "path";
 import { prisma } from "@/lib/prisma";
 import { getContractTemplate } from "@/lib/templates/contract-templates";
 import { getTemplateData } from "@/lib/templates/template-data";
-import { getDaysBetweenJalaliDates, sumDatesJalali } from "@/lib/date/jalali";
+import { getDaysBetweenJalaliDates, getTodayDateJalali, sumDatesJalali } from "@/lib/date/jalali";
 import { calculateDurationInDays, calculateEqualInstallment, calculateMorabahaProfit, formatLoanAmount, numberToPersianWords, parseLoanNumber } from "@/lib/finance/loan-calculations";
 
 import TemplateToolbar from "./TemplateToolbar";
@@ -325,6 +325,16 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   };
   const baseTemplateData = getTemplateData(templateSource);
   const isMaturityLoan = contract.loanType === "MATURITY";
+  // Always derive the first payment date from the actual upload date and repayment interval.
+  // Ignore stale or sentinel first-payment dates imported from Excel.
+  const firstPaymentInterval = [
+    contract.installmentInterval,
+    archiveRawData["فاصله اقساط"],
+    archiveRawData["فاصله اقساط مبادله ای"],
+    "1",
+  ].find((value) => value !== null && value !== undefined && String(value).trim() !== "") ?? "1";
+  const uploadDateJalali = getTodayDateJalali(contract.createdAt);
+  const calculatedFirstInstallmentDate = sumDatesJalali(uploadDateJalali, firstPaymentInterval);
   const isInstallmentLoan = !isMaturityLoan;
   const maturityDate = [
     contract.maturityDate,
@@ -465,9 +475,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     installmentCount: isMaturityLoan
       ? (contract.installmentCount || archiveRawData["تعداد اقساط"] || "1")
       : baseTemplateData.installmentCount,
-    firstInstallmentDate: isMaturityLoan
-      ? (contract.firstQardInstallmentDate || archiveRawData["تاریخ پرداخت قسط اول"] || baseTemplateData.firstInstallmentDate || maturityDate)
-      : baseTemplateData.firstInstallmentDate,
+    firstInstallmentDate: calculatedFirstInstallmentDate || baseTemplateData.firstInstallmentDate,
     installmentInterval: isMaturityLoan
       ? (contract.installmentInterval || archiveRawData["فاصله اقساط"] || "9")
       : baseTemplateData.installmentInterval,
