@@ -466,8 +466,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     maturityPayableAmount: isMaturityLoan
       ? formatLoanAmount(maturityPayableAmount)
       : contract.payableAmount || contract.salePrice || archiveRawData["مبلغ قابل پرداخت"] || "",
-    maturityArticle3Style: isMaturityLoan ? "" : "display:none;",
-    installmentArticle3Style: isMaturityLoan ? "display:none;" : "",
+    article3Title: isMaturityLoan ? "ماده 3-" : "ماده -3",
     salePrice: isMaturityLoan ? formatLoanAmount(maturitySalePrice) : baseTemplateData.salePrice || "",
     salePriceWords: isMaturityLoan ? numberToPersianWords(maturitySalePrice) : baseTemplateData.salePriceWords || "",
     purchasePrice: isMaturityLoan ? formatLoanAmount(maturityPrincipal) : baseTemplateData.purchasePrice || "",
