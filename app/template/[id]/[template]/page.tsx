@@ -753,9 +753,12 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       }
       body.template-morabaha-contract .signature-cell {
         display: flex; flex-direction: column; box-sizing: border-box;
-        width: 33.3333% !important; height: 32mm; min-width: 0;
+        height: 32mm; min-width: 0; flex: 0 0 auto;
         border: 1px solid #222; text-align: center; overflow: hidden;
       }
+      body.template-morabaha-contract .signature-cell:nth-child(1),
+      body.template-morabaha-contract .signature-cell:nth-child(2) { width: 20% !important; }
+      body.template-morabaha-contract .signature-cell:nth-child(3) { width: 60% !important; }
       body.template-morabaha-contract .signature-title {
         flex: 0 0 auto; min-height: 9mm; margin: 0; padding: 1.5mm 1mm;
         border-bottom: 1px solid #222; font-size: 8pt; font-weight: 700; line-height: 1.4;
