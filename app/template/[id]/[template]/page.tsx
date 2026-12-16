@@ -658,31 +658,127 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     <style id="a4-contract-pagination">
       @page { size: A4 portrait; margin: 0; }
       html, body { margin: 0 !important; padding: 0 !important; background: #e5e7eb; }
-      body.template-morabaha-contract { direction: rtl;display: flex; justify-content:center; }
+      body.template-morabaha-contract {
+        direction: rtl; display: flex; justify-content: center; color: #111;
+        font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+      }
       body.template-morabaha-contract .document { width: 210mm; margin: 0; padding: 0; background: transparent; }
       body.template-morabaha-contract .a4-page {
         position: relative; box-sizing: border-box; display: flex; flex-direction: column;
-        width: 210mm; height: 297mm; margin: 10mm auto; padding: 12mm 15mm 52mm;
+        width: 210mm; height: 297mm; margin: 10mm auto; padding: 9mm 14mm 48mm 18mm;
         overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.14);
         break-after: page; page-break-after: always;
       }
       body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
-      body.template-morabaha-contract .a4-page-content { min-height: 0; flex: 1 1 auto; overflow: hidden; }
-      body.template-morabaha-contract .a4-page-number {
-        position: absolute; left: 0; right: 0; bottom: 4mm; text-align: center;
-        font-size: 9pt; line-height: 1; color: #333; direction: rtl;
+      body.template-morabaha-contract .a4-page-content {
+        min-height: 0; flex: 1 1 auto; overflow: hidden; width: 100%;
+        font-size: 9.2pt; line-height: 1.82; text-align: justify;
       }
-      body.template-morabaha-contract .signature-footer { position: absolute; left: 15mm; right: 15mm; bottom: 10mm; width: auto; height: 38mm; margin: 0; padding: 0; background: #fff; }
-      body.template-morabaha-contract .signature-table { display: flex; flex-direction: row; direction: rtl; width: 100%; height: 38mm; }
-      body.template-morabaha-contract .signature-cell { display: flex; flex-direction: column; box-sizing: border-box; height: 38mm; border: 1px solid #222; text-align: center; overflow: visible; }
-      body.template-morabaha-contract .signature-cell.w-20 { width: 20%; }
-      body.template-morabaha-contract .signature-cell.w-60 { width: 60%; }
-      body.template-morabaha-contract .signature-title { flex: 0 0 auto; margin: 0; padding: 1.5mm 1mm; border-bottom: 1px solid #222; font-size: 8.5pt; font-weight: 700; line-height: 1.4; }
-      body.template-morabaha-contract .signature-note { flex: 0 0 auto; min-height: 7mm; margin: 0; padding: 1.5mm 1mm; border-bottom: 1px solid #222; font-size: 8.5pt; line-height: 1.5; overflow-wrap: anywhere; }
-      body.template-morabaha-contract .signature { display: block; flex: 1 1 auto; min-height: 25mm; height: 25mm; }
+      body.template-morabaha-contract .header {
+        position: relative; display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas: "meta basmala empty" "stamp logo title";
+        align-items: start; min-height: 67mm; margin: 0 0 2mm; padding: 0;
+      }
+      body.template-morabaha-contract .bismillah {
+        grid-area: basmala; margin: 0; padding-top: 0;
+        text-align: center; font-size: 10pt; font-weight: 800; line-height: 1.8;
+      }
+      body.template-morabaha-contract .logo-container {
+        grid-area: logo; display: flex; justify-content: center; align-items: flex-start;
+        padding-top: 2mm;
+      }
+      body.template-morabaha-contract .logo {
+        display: block; width: 29mm; height: 29mm; object-fit: contain;
+      }
+      body.template-morabaha-contract .meta {
+        grid-area: meta; justify-self: start; align-items: flex-start;
+        margin: 0; padding-top: 36mm; font-size: 9pt; font-weight: 700;
+        line-height: 1.8; white-space: nowrap;
+      }
+      body.template-morabaha-contract .meta p { margin: 0; }
+      body.template-morabaha-contract .title-container {
+        grid-area: title; position: relative; min-height: 24mm; padding-top: 17mm;
+        display: flex; align-items: center; justify-content: center; text-align: center;
+      }
+      body.template-morabaha-contract .title-container h1 {
+        margin: 0; font-size: 12pt; font-weight: 900; line-height: 1.8;
+      }
+      body.template-morabaha-contract .stamp {
+        position: absolute; top: 27mm; left: 0; width: 22mm; height: 27mm;
+        display: flex; align-items: center; justify-content: center; padding: 2mm;
+        border: 1px solid #111; font-size: 9pt; font-weight: 700; text-align: center;
+        line-height: 1.8;
+      }
+      body.template-morabaha-contract .contract-info,
+      body.template-morabaha-contract .contract-terms,
+      body.template-morabaha-contract .contract-time {
+        margin: 0 0 2.2mm; padding: 0; font-size: 9.2pt;
+        line-height: 1.82; text-align: justify; color: #111;
+      }
+      body.template-morabaha-contract .contract-info h2,
+      body.template-morabaha-contract .contract-terms h2,
+      body.template-morabaha-contract .contract-time h2 {
+        margin: 1.2mm 0 1.8mm; font-size: 9.5pt; line-height: 1.7; font-weight: 900;
+      }
+      body.template-morabaha-contract .contract-info p,
+      body.template-morabaha-contract .contract-terms p,
+      body.template-morabaha-contract .contract-time p {
+        margin: 0 0 1.8mm; line-height: inherit; text-align: justify;
+      }
+      body.template-morabaha-contract .field {
+        display: inline; min-width: 7mm; padding: 0 .4mm;
+        border-bottom: 1px dotted #555; font-weight: 700;
+      }
+      body.template-morabaha-contract .loan-box {
+        margin: 1.5mm 0; padding: 1.5mm 2mm; border: 1px solid #555;
+        line-height: 1.7; text-align: right;
+      }
+      body.template-morabaha-contract .side-text,
+      body.template-morabaha-contract .a4-page-side-text {
+        position: absolute; left: 4mm; top: 42%; z-index: 1;
+        font-size: 7.5pt; font-weight: 700; line-height: 1.4;
+      }
+      body.template-morabaha-contract .side-text p,
+      body.template-morabaha-contract .a4-page-side-text p {
+        margin: 0; writing-mode: vertical-rl; white-space: nowrap;
+      }
+      body.template-morabaha-contract .signature-footer {
+        position: absolute; left: 14mm; right: 18mm; bottom: 10mm;
+        width: auto; height: 32mm; margin: 0; padding: 0; background: #fff;
+      }
+      body.template-morabaha-contract .signature-table {
+        display: flex; flex-direction: row; direction: rtl;
+        width: 100%; height: 32mm; table-layout: fixed;
+      }
+      body.template-morabaha-contract .signature-cell {
+        display: flex; flex-direction: column; box-sizing: border-box;
+        width: 33.3333% !important; height: 32mm; min-width: 0;
+        border: 1px solid #222; text-align: center; overflow: hidden;
+      }
+      body.template-morabaha-contract .signature-title {
+        flex: 0 0 auto; min-height: 9mm; margin: 0; padding: 1.5mm 1mm;
+        border-bottom: 1px solid #222; font-size: 8pt; font-weight: 700; line-height: 1.4;
+      }
+      body.template-morabaha-contract .signature-note {
+        flex: 0 0 auto; min-height: 0; margin: 0; padding: 1mm;
+        border-bottom: 1px solid #222; font-size: 7.5pt; line-height: 1.4;
+      }
+      body.template-morabaha-contract .signature { display: block; flex: 1 1 auto; min-height: 20mm; }
+      body.template-morabaha-contract .a4-page-number {
+        position: absolute; left: 0; right: 0; bottom: 5mm; text-align: center;
+        font-size: 8pt; line-height: 1; color: #333; direction: rtl;
+      }
+      body.template-morabaha-contract .a4-page-content section { break-inside: auto; page-break-inside: auto; }
+      @media screen {
+        body.template-morabaha-contract .a4-page { margin: 10mm auto; }
+      }
       @media print {
         html, body { width: 210mm !important; background: #fff !important; }
-        body.template-morabaha-contract .a4-page { margin: 0; box-shadow: none; width: 210mm; height: 297mm; break-after: page; page-break-after: always; }
+        body.template-morabaha-contract .a4-page {
+          margin: 0; box-shadow: none; width: 210mm; height: 297mm;
+          break-after: page; page-break-after: always;
+        }
         body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       }
     </style>` : "";
