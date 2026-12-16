@@ -57,6 +57,35 @@ function normalizeClassificationText(value: unknown): string {
     .toLocaleLowerCase();
 }
 
+/**
+ * Converts a contract duration to the 365-day year convention used by the
+ * Morabaha simple-interest formula. A month is 365 / 12 days; extra days are
+ * added as calendar days. Supports values such as "9", "9 ماه", and
+ * "9 ماه و 15 روز" (including Persian/Arabic digits).
+ */
+function getDurationInDays(value: unknown): number {
+  const text = normalizeDigits(value)
+    .replace(/[٬,]/g, " ")
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .trim()
+    .toLocaleLowerCase();
+  if (!text) return 0;
+
+  const monthMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:ماه|ماهه|months?|mos?)/i);
+  const dayMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:روز|days?)/i);
+
+  if (monthMatch || dayMatch) {
+    const months = monthMatch ? Number(monthMatch[1]) : 0;
+    const days = dayMatch ? Number(dayMatch[1]) : 0;
+    return Math.max(0, (months * 365) / 12 + days);
+  }
+
+  // A plain numeric duration in this field is expressed in months.
+  const plainMonths = text.match(/^\s*(\d+(?:\.\d+)?)\s*$/);
+  return plainMonths ? Math.max(0, (Number(plainMonths[1]) * 365) / 12) : 0;
+}
+
 function resolveArchiveClassification(
   rules: ClassificationRule[],
   facilityType: string,
@@ -341,8 +370,23 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     contract.contractDate,
     archiveRawData["تاریخ قرارداد"],
   ].find((value) => value !== null && value !== undefined && String(value).trim() !== "" && String(value).trim() !== "0") ?? "";
+  const maturityDuration = [
+    contract.contractDuration,
+    latestArchiveRecord?.duration,
+    archiveRawData["مدت تسهیلات(به ماه)"],
+    archiveRawData["مدت"],
+  ].find((value) => value !== null && value !== undefined && String(value).trim() !== "") ?? "";
+  const explicitDurationDays = parseLoanNumber(
+    archiveRawData["مدت تسهیلات(به روز)"]
+      || archiveRawData["مدت به روز"]
+      || archiveRawData["تعداد روز"],
+  );
+  const durationDays = explicitDurationDays > 0
+    ? explicitDurationDays
+    : getDurationInDays(maturityDuration);
+  const dateBasedMaturityDays = getDaysBetweenJalaliDates(maturityStartDate, maturityDate);
   const maturityDays = isMaturityLoan
-    ? getDaysBetweenJalaliDates(maturityStartDate, maturityDate)
+    ? (durationDays > 0 ? durationDays : dateBasedMaturityDays)
     : 0;
   const maturityPrincipal = parseLoanNumber(
     contract.purchasePrice
@@ -359,8 +403,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       || archiveRawData["نرخ سود"]
       || 23,
   );
+  // Round the calculated interest to whole rials before calculating sale/payable totals.
   const maturityProfit = isMaturityLoan
-    ? calculateSimpleInterest(maturityPrincipal, maturityRate, maturityDays)
+    ? Math.round(calculateSimpleInterest(maturityPrincipal, maturityRate, maturityDays))
     : 0;
   const maturityPrepayment = parseLoanNumber(
     contract.prepaymentAmount || archiveRawData["مبلغ پیش‌دریافت"] || archiveRawData["پیش‌دریافت"] || 0,
