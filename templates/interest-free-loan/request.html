@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>برگ درخواست دریافت قرض‌الحسنه رفع احتیاجات ضروری</title>
 </head>
+
 <body class="template-interest-free-request">
   <main class="qard-request-page">
     <div class="qard-request-frame">
@@ -12,12 +14,11 @@
         <img class="qard-request-logo" src="/logo.svg" alt="لوگو پست بانک ایران">
         <div class="qard-request-basmala">بسمه تعالی</div>
         <div class="qard-request-bank">پست بانک ایران</div>
-        <div class="qard-request-branch">شعبه <span class="qard-line">{{branchName}}</span></div>
+        <div>شعبه <span class="qard-line">{{branchName}}</span></div>
         <div class="qard-request-meta">
           <div>تاریخ: <span>{{contractDate}}</span></div>
           <div>شماره: <span>{{contractNumber}}</span></div>
         </div>
-        <div class="qard-request-stamp">محل مهر<br>و ثبت شعبه</div>
         <h1>برگ درخواست دریافت قرض‌الحسنه رفع احتیاجات ضروری</h1>
         <h2>(اشخاص حقیقی)</h2>
       </header>
@@ -37,7 +38,11 @@
       </section>
 
       <section class="qard-request-intro">
-        شغل <span>{{occupation}}</span> و مدت اشتغال در محل کار <span class="blank short"></span> سال است و حقوق/درآمد ماهیانه‌ام معادل <span class="qard-income-line"></span> ریال می‌باشد. ضمن اعلام آگاهی کامل از ضوابط و شرایط پرداخت قرض‌الحسنه و مفاد قراردادی که با آن بانک منعقد خواهم نمود و با عنایت به مدارک و مستندات پیوست که با امضای ذیل این برگ درخواست صحت مندرجات آن را تعهد می‌نمایم، به منظور <span>{{useOfFunds}}</span> درخواست دریافت مبلغ <span>{{facilityAmount}}</span> ریال قرض‌الحسنه به مدت <span>{{contractDuration}}</span> ماه در مقابل:
+        شغل <span>{{occupation}}</span> و مدت اشتغال در محل کار <span class="blank short"></span> سال است و حقوق/درآمد
+        ماهیانه‌ام معادل <span class="qard-income-line"></span> ریال می‌باشد. ضمن اعلام آگاهی کامل از ضوابط و شرایط
+        پرداخت قرض‌الحسنه و مفاد قراردادی که با آن بانک منعقد خواهم نمود و با عنایت به مدارک و مستندات پیوست که با امضای
+        ذیل این برگ درخواست صحت مندرجات آن را تعهد می‌نمایم، به منظور <span>{{useOfFunds}}</span> درخواست دریافت مبلغ
+        <span>{{facilityAmount}}</span> ریال قرض‌الحسنه به مدت <span>{{contractDuration}}</span> ماه در مقابل:
       </section>
 
       <section class="qard-request-guarantors">
@@ -66,11 +71,17 @@
           <div class="qard-check">□ ضمانت</div>
           <div class="qard-check">□ اخذ سفته اینجانب به ظهرنویسی</div>
         </div>
-        <div class="qard-other">□ سایر تضمینات (نوع و مشخصات تضمینات دقیقاً قید شود): <span>{{collateralDescription}}</span></div>
+        <div class="qard-other">□ سایر تضمینات (نوع و مشخصات تضمینات دقیقاً قید شود):
+          <span>{{collateralDescription}}</span>
+        </div>
       </section>
 
       <section class="qard-request-declaration">
-        از آن بانک درخواست دارم تا دفعتاً واحده در سررسید <span>{{maturityDate}}</span> یا به اقساط <span>{{installmentCount}}</span> بازپرداخت نمایم. ضمناً اعلام می‌دارم اینجانب به هیچ‌یک از شعب بانک‌های کشور بابت قرض‌الحسنه بدهی نداشته و تعهد و تقبل می‌نمایم در صورتی‌که خلاف این امر ثابت گردد، علاوه بر پرداخت کلیه مانده بدهی قرض‌الحسنه موضوع این درخواست به‌طور یکجا و دفعتاً واحده، دین حال گردیده و از تاریخ دریافت قرض‌الحسنه تا تاریخ تسویه آن را نقداً به آن بانک بپردازم.
+        از آن بانک درخواست دارم تا دفعتاً واحده در سررسید <span>{{maturityDate}}</span> یا به اقساط
+        <span>{{installmentCount}}</span> بازپرداخت نمایم. ضمناً اعلام می‌دارم اینجانب به هیچ‌یک از شعب بانک‌های کشور
+        بابت قرض‌الحسنه بدهی نداشته و تعهد و تقبل می‌نمایم در صورتی‌که خلاف این امر ثابت گردد، علاوه بر پرداخت کلیه
+        مانده بدهی قرض‌الحسنه موضوع این درخواست به‌طور یکجا و دفعتاً واحده، دین حال گردیده و از تاریخ دریافت قرض‌الحسنه
+        تا تاریخ تسویه آن را نقداً به آن بانک بپردازم.
       </section>
 
       <div class="qard-request-signature">
@@ -83,7 +94,8 @@
         <strong>ضمائم:</strong>
         <p>(فتوکپی کلیه مدارک و مستندات باید توسط شعبه با اصل آنها مطابقت داده شود.)</p>
         <ol>
-          <li>فتوکپی مدارک مربوط به مورد مصرف قرض‌الحسنه درخواست‌شده در امور ازدواج، تهیه جهیزیه، تعمیر یا تکمیل یا تهیه ساختمان، درمان بیماری و ...</li>
+          <li>فتوکپی مدارک مربوط به مورد مصرف قرض‌الحسنه درخواست‌شده در امور ازدواج، تهیه جهیزیه، تعمیر یا تکمیل یا تهیه
+            ساختمان، درمان بیماری و ...</li>
           <li>در صورتی‌که قرض‌الحسنه در امر ازدواج یا تهیه جهیزیه باشد، فتوکپی شناسنامه و عقدنامه زوجین.</li>
           <li>صورت برآورد هزینه‌های تهیه یا تعمیر مسکن، در صورت مصرف در امر تهیه یا تعمیر مسکن.</li>
           <li>اصل گواهی اشتغال به کار یا معرفی‌نامه متقاضی که میزان حقوق/درآمد وی در آن تعیین شده باشد.</li>
@@ -95,14 +107,23 @@
 
       <section class="qard-request-branch">
         <strong>این قسمت توسط شعبه تکمیل شود.</strong>
-        <p>با مشخصات مذکور در این برگ درخواست و با توجه به اطلاعات ماخوذه، انجام پرداخت قرض‌الحسنه به آقای/خانم <span>{{applicantName}}</span> به مبلغ <span>{{facilityAmount}}</span> ریال (به حروف <span>{{approvedFacilityAmountWords}}</span>) و به مدت <span>{{contractDuration}}</span> ماه مورد تأیید است / با نظر موافق مرجع تصویب‌کننده، تسهیلات پیشنهاد می‌شود.</p>
-        <div class="qard-branch-signs">
-          <span>شعبه: {{branchName}}</span>
-          <span>امضاء نوع اول</span>
-          <span>امضاء نوع دوم</span>
+        <p>با مشخصات مذکور در این برگ درخواست و با توجه به اطلاعات ماخوذه، انجام پرداخت قرض‌الحسنه به آقای/خانم
+          <span>{{applicantName}}</span> به مبلغ <span>{{facilityAmount}}</span> ریال (به حروف
+          <span>{{approvedFacilityAmountWords}}</span>) و به مدت <span>{{contractDuration}}</span> ماه مورد تأیید است /
+          با نظر موافق مرجع تصویب‌کننده، تسهیلات پیشنهاد می‌شود.
+        </p>
+        <div class="qard-branch-signs display-flex flex-direction-column align-items-end">
+          <div>
+            <p>شعبه: {{branchName}}</p>
+            <div class="display-flex">
+              <p>امضاء نوع اول</p>
+              <p>امضاء نوع دوم</p>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
 </body>
+
 </html>
