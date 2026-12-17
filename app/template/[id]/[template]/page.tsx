@@ -439,6 +439,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
 
   const templateData = {
     ...baseTemplateData,
+    // Request forms display the contract upload/creation date in their date field.
+    documentDate: uploadDateJalali,
+    contractDate: uploadDateJalali,
     // Values used by the Morabaha approval form (فرم شماره ۱).
     approvalType: approvalValue(archiveRawData["نوع مصوبه"], archiveRawData["نوع تصویب"]),
     finalApprovalAuthority: approvalValue(archiveRawData["مرجع تصویب نهایی"]),
