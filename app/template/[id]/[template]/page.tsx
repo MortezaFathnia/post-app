@@ -886,6 +886,25 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       body.template-credit-card-approval .table-6 td {
         text-align: center;
       }
+      /* Keep the row-number column narrow but readable in approval tables 5 and 6. */
+      body.template-credit-card-approval .table-5 th:first-child,
+      body.template-credit-card-approval .table-5 td:first-child,
+      body.template-credit-card-approval .table-6 th:first-child,
+      body.template-credit-card-approval .table-6 td:first-child {
+        width: 14mm;
+        min-width: 14mm;
+        max-width: 14mm;
+        padding-left: 2mm;
+        padding-right: 2mm;
+        white-space: nowrap;
+        overflow-wrap: normal;
+      }
+      body.template-credit-card-approval .table-5 th:nth-child(2),
+      body.template-credit-card-approval .table-5 td:nth-child(2),
+      body.template-credit-card-approval .table-6 th:nth-child(2),
+      body.template-credit-card-approval .table-6 td:nth-child(2) {
+        width: auto;
+      }
       body.template-credit-card-approval .table-3 td:nth-child(3),
       body.template-credit-card-approval .table-3 td:nth-child(4),
       body.template-credit-card-approval .table-5 td.right,
