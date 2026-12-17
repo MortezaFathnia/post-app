@@ -100,11 +100,11 @@ img {
 }
 
 .no-margin {
-  margin: 0;
+  margin: 0 !important;
 }
 
 .no-padding {
-  padding: 0;
+  padding: 0 !important;
 }
 
 .justify-space-between {
@@ -923,7 +923,7 @@ body.template-morabaha-request-form {
 }
 
 .template-morabaha-request-form .morabaha-request-applicant-sign {
-  margin: 2mm 0;
+  margin: 5mm 0;
   text-align: center;
   font-weight: 700;
   line-height: 1.7;
@@ -1555,7 +1555,7 @@ body.template-debt-discounting-contract .page-number {
 }
 
 .template-morabaha-request-form .morabaha-request-applicant-sign {
-  margin: 3mm 0;
+  margin: 3mm 0 5mm;
   line-height: 2;
 }
 
@@ -1569,10 +1569,6 @@ body.template-debt-discounting-contract .page-number {
   margin-top: 3mm;
   padding-top: 2mm;
   line-height: 1.8;
-}
-
-.template-morabaha-request-form .morabaha-request-branch-signs {
-  margin-top: 6mm;
 }
 
 

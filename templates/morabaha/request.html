@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>برگ درخواست انجام معامله مرابحه</title>
 </head>
+
 <body class="template-morabaha-request-form">
   <main class="morabaha-request-sheet">
     <div class="morabaha-request-frame">
       <header class="morabaha-request-header">
         <div class="morabaha-request-basmala">بسمه تعالی</div>
         <div class="morabaha-request-logo"><img src="/logo.svg" alt="پست بانک ایران"></div>
-        <div class="morabaha-request-branch"><div>کد <b>{{contractCode}}</b></div><div>شعبه <b>{{branchName}}</b></div></div>
+        <div class="morabaha-request-branch">
+          <div>کد <b>{{contractCode}}</b></div>
+          <div>شعبه <b>{{branchName}}</b></div>
+        </div>
         <div class="morabaha-request-numbering">
           <div>سریال: <b>{{serial}}</b></div>
           <div>تاریخ: <b>{{documentDate}}</b></div>
@@ -56,18 +61,25 @@
       <section class="morabaha-request-fields">
         <div><b>۱-</b> نوع و مشخصات کامل خدمت / مال / اموال مورد معامله: <span>{{facilityDescription}}</span></div>
         <div><b>۲-</b> مورد مصرف مال / اموال مورد معامله: <span>{{useOfFunds}}</span></div>
-        <div><b>۳-</b> نام و نشانی کامل ارائه‌دهنده خدمت / فروشنده مال: <span>{{sellerName}}</span> تلفن: <span>{{sellerPhone}}</span></div>
-        <div><b>۴-</b> شرایط خرید و نحوه پرداخت قیمت مال / اموال مورد معامله: <span>{{transactionDescription}}</span></div>
-        <div><b>۵-</b> قیمت رسمی / روز خرید نقدی مال / اموال: <span>{{purchasePrice}}</span> ریال؛ به حروف: <span>{{purchasePriceWords}}</span></div>
+        <div><b>۳-</b> نام و نشانی کامل ارائه‌دهنده خدمت / فروشنده مال: <span>{{sellerName}}</span> تلفن:
+          <span>{{sellerPhone}}</span></div>
+        <div><b>۴-</b> شرایط خرید و نحوه پرداخت قیمت مال / اموال مورد معامله: <span>{{transactionDescription}}</span>
+        </div>
+        <div><b>۵-</b> قیمت رسمی / روز خرید نقدی مال / اموال: <span>{{purchasePrice}}</span> ریال؛ به حروف:
+          <span>{{purchasePriceWords}}</span></div>
         <div><b>۶-</b> سایر هزینه‌های عمده جهت بهره‌برداری از موضوع معامله: <span>{{otherCosts}}</span> ریال</div>
         <div><b>۷-</b> زمان تحویل مال / اموال: <span>{{deliveryDate}}</span></div>
-        <div><b>۸-</b> میزان تسهیلات درخواستی از پست بانک: <span>{{salePrice}}</span> ریال؛ به حروف: <span>{{salePriceWords}}</span></div>
+        <div><b>۸-</b> میزان تسهیلات درخواستی از پست بانک: <span>{{salePrice}}</span> ریال؛ به حروف:
+          <span>{{salePriceWords}}</span></div>
         <div><b>۹-</b> میزان سرمایه نقدی پرداخت‌شده اینجانب: <span>{{prepayment}}</span> ریال</div>
         <div><b>۱۰-</b> طول عمر مفید مال / اموال مورد معامله: <span>{{usefulLife}}</span> ماه / سال</div>
-        <div><b>۱۱-</b> نحوه بازپرداخت هزینه انجام خدمت / قیمت مال: <span>{{loanTypeTitle}}</span>؛ تعداد اقساط: <span>{{installmentCount}}</span>؛ مبلغ هر قسط: <span>{{installmentAmount}}</span> ریال</div>
+        <div><b>۱۱-</b> نحوه بازپرداخت هزینه انجام خدمت / قیمت مال: <span>{{loanTypeTitle}}</span>؛ تعداد اقساط:
+          <span>{{installmentCount}}</span>؛ مبلغ هر قسط: <span>{{installmentAmount}}</span> ریال</div>
         <div><b>۱۲-</b> وثایق و تضمینات پیشنهادی برای انجام معامله: <span>{{collateralType}}</span></div>
-        <div><b>۱۳-</b> شماره حساب‌های سپرده: <span>{{accountNumber}}</span> نزد پست بانک، استان / منطقه: <span>{{province}}</span> شعبه: <span>{{branchName}}</span></div>
-        <div><b>۱۴-</b> سابقه فعالیت و تجربه کاری در مشاغل: <span>{{workExperience}}</span> جمعاً <span>{{workExperienceYears}}</span> سال</div>
+        <div><b>۱۳-</b> شماره حساب‌های سپرده: <span>{{accountNumber}}</span> نزد پست بانک، استان / منطقه:
+          <span>{{province}}</span> شعبه: <span>{{branchName}}</span></div>
+        <div><b>۱۴-</b> سابقه فعالیت و تجربه کاری در مشاغل: <span>{{workExperience}}</span> جمعاً
+          <span>{{workExperienceYears}}</span> سال</div>
         <div><b>۱۵-</b> میزان سرمایه ثبتی و پرداخت‌شده شرکت: <span>{{paidCapital}}</span> ریال</div>
         <div><b>۱۶-</b> سهامداران عمده و میزان درصد سهم آنها: <span>{{majorShareholders}}</span></div>
       </section>
@@ -78,9 +90,11 @@
   <main class="morabaha-request-sheet morabaha-request-page-two">
     <div class="morabaha-request-frame">
       <header class="morabaha-request-page-two-header">
-        <div>شماره: <b>{{contractNumber}}</b></div><div>کد: <b>{{contractCode}}</b></div>
+        <div>شماره: <b>{{contractNumber}}</b></div>
+        <div>کد: <b>{{contractCode}}</b></div>
         <strong>بسمه تعالی</strong>
-        <div>تاریخ: <b>{{documentDate}}</b></div><div>شعبه: <b>{{branchName}}</b></div>
+        <div>تاریخ: <b>{{documentDate}}</b></div>
+        <div>شعبه: <b>{{branchName}}</b></div>
       </header>
 
       <section class="morabaha-request-financial">
@@ -99,12 +113,49 @@
       <section class="morabaha-request-properties">
         <h2>۱۸- مشخصات املاک غیرمنقول ملکی اینجانب:</h2>
         <table>
-          <thead><tr><th>ردیف</th><th>شماره سند مالکیت</th><th>مساحت (مترمربع)</th><th>کاربری</th><th>برآورد قیمت روز (ریال)</th><th>نشانی ملک</th></tr></thead>
+          <thead>
+            <tr>
+              <th>ردیف</th>
+              <th>شماره سند مالکیت</th>
+              <th>مساحت (مترمربع)</th>
+              <th>کاربری</th>
+              <th>برآورد قیمت روز (ریال)</th>
+              <th>نشانی ملک</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td>۱</td><td>{{propertyDocument1}}</td><td>{{propertyArea1}}</td><td>{{propertyUsage1}}</td><td>{{propertyValue1}}</td><td>{{propertyAddress1}}</td></tr>
-            <tr><td>۲</td><td>{{propertyDocument2}}</td><td>{{propertyArea2}}</td><td>{{propertyUsage2}}</td><td>{{propertyValue2}}</td><td>{{propertyAddress2}}</td></tr>
-            <tr><td>۳</td><td>{{propertyDocument3}}</td><td>{{propertyArea3}}</td><td>{{propertyUsage3}}</td><td>{{propertyValue3}}</td><td>{{propertyAddress3}}</td></tr>
-            <tr><td>۴</td><td>{{propertyDocument4}}</td><td>{{propertyArea4}}</td><td>{{propertyUsage4}}</td><td>{{propertyValue4}}</td><td>{{propertyAddress4}}</td></tr>
+            <tr>
+              <td>۱</td>
+              <td>{{propertyDocument1}}</td>
+              <td>{{propertyArea1}}</td>
+              <td>{{propertyUsage1}}</td>
+              <td>{{propertyValue1}}</td>
+              <td>{{propertyAddress1}}</td>
+            </tr>
+            <tr>
+              <td>۲</td>
+              <td>{{propertyDocument2}}</td>
+              <td>{{propertyArea2}}</td>
+              <td>{{propertyUsage2}}</td>
+              <td>{{propertyValue2}}</td>
+              <td>{{propertyAddress2}}</td>
+            </tr>
+            <tr>
+              <td>۳</td>
+              <td>{{propertyDocument3}}</td>
+              <td>{{propertyArea3}}</td>
+              <td>{{propertyUsage3}}</td>
+              <td>{{propertyValue3}}</td>
+              <td>{{propertyAddress3}}</td>
+            </tr>
+            <tr>
+              <td>۴</td>
+              <td>{{propertyDocument4}}</td>
+              <td>{{propertyArea4}}</td>
+              <td>{{propertyUsage4}}</td>
+              <td>{{propertyValue4}}</td>
+              <td>{{propertyAddress4}}</td>
+            </tr>
           </tbody>
         </table>
       </section>
@@ -136,11 +187,21 @@
 
       <section class="morabaha-request-branch-approval">
         <h2>این قسمت توسط شعبه تکمیل شود.</h2>
-        <p>با مشخصات مذکور در این برگ درخواست و با توجه به اطلاعات مأخوذه، انجام معامله مرابحه با آقای / خانم / شرکت <b>{{applicantName}}</b> به مبلغ <b>{{salePrice}}</b> ریال (به حروف: <b>{{salePriceWords}}</b>) و به مدت <b>{{contractDuration}}</b> ماه و برآورد سود <b>{{profitAmount}}</b> ریال، در چارچوب ضوابط اجرایی پست بانک مورد تأیید است / با نظر موافق مرجع تصویب‌کننده تسهیلات پیشنهاد می‌شود.</p>
-        <div class="morabaha-request-branch-signs"><span>شعبه {{branchName}}</span><span>امضاء نوع اول</span><span>امضاء نوع دوم</span></div>
+        <p>با مشخصات مذکور در این برگ درخواست و با توجه به اطلاعات مأخوذه، انجام معامله مرابحه با آقای / خانم / شرکت
+          <b>{{applicantName}}</b> به مبلغ <b>{{salePrice}}</b> ریال (به حروف: <b>{{salePriceWords}}</b>) و به مدت
+          <b>{{contractDuration}}</b> ماه و برآورد سود <b>{{profitAmount}}</b> ریال، در چارچوب ضوابط اجرایی پست بانک
+          مورد تأیید است / با نظر موافق مرجع تصویب‌کننده تسهیلات پیشنهاد می‌شود.</p>
+        <div class="morabaha-request-branch-signs display-flex flex-direction-column">
+          <p class="text-center">شعبه {{branchName}}</p>
+          <div class="display-flex mt-4 justify-space-around">
+            <p>امضاء نوع اول</p>
+            <p>امضاء نوع دوم</p>
+          </div>
+        </div>
       </section>
       <div class="morabaha-request-page-number">۲</div>
     </div>
   </main>
 </body>
+
 </html>
