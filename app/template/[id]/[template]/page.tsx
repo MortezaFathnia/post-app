@@ -824,7 +824,103 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       }
     </style>` : "";
-  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}`;
+  const a4ApprovalStyles = template === "approval" ? `
+    <style id="a4-approval-layout">
+      @page { size: A4 portrait; margin: 0; }
+      html, body {
+        width: 100%; min-height: 100%; margin: 0 !important; padding: 0 !important;
+        background: #e5e7eb; direction: rtl;
+      }
+      body.template-credit-card-approval {
+        display: flex; justify-content: center; align-items: flex-start;
+        color: #111; font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+      }
+      body.template-credit-card-approval .page {
+        box-sizing: border-box; position: relative;
+        width: 210mm; min-height: 297mm; height: auto;
+        margin: 10mm auto; padding: 9mm 10mm;
+        background: #fff; color: #111;
+        font-size: 8pt; line-height: 1.55;
+        box-shadow: 0 2px 12px rgba(0,0,0,.14);
+      }
+      body.template-credit-card-approval .header {
+        display: flex; flex-direction: column; justify-content: center;
+        align-items: center; gap: 1mm; margin: 0 0 3mm;
+        padding: 0 0 2mm; border-bottom: 1px solid #222;
+        text-align: center;
+      }
+      body.template-credit-card-approval .header-title {
+        font-size: 12pt; font-weight: 900; line-height: 1.5;
+      }
+      body.template-credit-card-approval .header-subtitle {
+        font-size: 10pt; font-weight: 800; line-height: 1.5;
+      }
+      body.template-credit-card-approval .section-title {
+        margin: 2.2mm 0 1mm; padding: 1mm 1.5mm;
+        background: #f0f0f0; border: 1px solid #333;
+        font-size: 8.5pt; font-weight: 900; line-height: 1.5;
+        break-after: avoid; page-break-after: avoid;
+      }
+      body.template-credit-card-approval table {
+        width: 100%; max-width: 100%; margin: 0 0 1.5mm;
+        border-collapse: collapse; table-layout: fixed;
+        font-size: 7.5pt; line-height: 1.45;
+      }
+      body.template-credit-card-approval th,
+      body.template-credit-card-approval td {
+        padding: 1.2mm 1mm; border: 1px solid #222;
+        vertical-align: middle; text-align: center;
+        overflow-wrap: anywhere;
+      }
+      body.template-credit-card-approval th {
+        font-weight: 800; background: #f7f7f7;
+      }
+      body.template-credit-card-approval .table-2 th.label {
+        width: 19%; white-space: normal;
+      }
+      body.template-credit-card-approval .table-2 td.value-cell {
+        width: 31%;
+      }
+      body.template-credit-card-approval .table-3 td,
+      body.template-credit-card-approval .table-5 td,
+      body.template-credit-card-approval .table-6 td {
+        text-align: center;
+      }
+      body.template-credit-card-approval .table-3 td:nth-child(3),
+      body.template-credit-card-approval .table-3 td:nth-child(4),
+      body.template-credit-card-approval .table-5 td.right,
+      body.template-credit-card-approval .table-6 td.right {
+        text-align: right;
+      }
+      body.template-credit-card-approval .committee-table th,
+      body.template-credit-card-approval .committee-table td {
+        width: 25%; padding: 1.5mm 1mm;
+      }
+      body.template-credit-card-approval .signature-space td {
+        height: 18mm; vertical-align: bottom;
+      }
+      body.template-credit-card-approval tr {
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      @media screen {
+        body.template-credit-card-approval .page { margin: 10mm auto; }
+      }
+      @media print {
+        html, body {
+          width: 210mm !important; min-height: 0 !important;
+          background: #fff !important;
+        }
+        body.template-credit-card-approval {
+          display: block;
+        }
+        body.template-credit-card-approval .page {
+          width: 210mm; min-height: 297mm; margin: 0;
+          box-shadow: none;
+          break-after: auto; page-break-after: auto;
+        }
+      }
+    </style>` : "";
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4ApprovalStyles}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
