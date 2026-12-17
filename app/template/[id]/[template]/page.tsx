@@ -503,6 +503,11 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     condition4: approvalValue(archiveRawData["شرط ۴"], archiveRawData["شرایط ۴"], archiveRawData["شرایط و توضیحات ۴"]),
     contractDisplayTitle: "مرابحه",
     loanTypeTitle: isMaturityLoan ? "سررسیدی" : "اقساطی",
+    // For a single-payment maturity loan, the installment is the full amount due at maturity,
+    // after deducting any prepayment. This keeps the request form consistent with the contract payable amount.
+    installmentAmount: isMaturityLoan
+      ? formatLoanAmount(maturityPayableAmount)
+      : baseTemplateData.installmentAmount || "",
     maturityDate,
     maturityPayableAmount: isMaturityLoan
       ? formatLoanAmount(maturityPayableAmount)
