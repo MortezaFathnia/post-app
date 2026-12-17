@@ -21,7 +21,7 @@ const initialFields: Record<string, string> = {
   "شماره تسهیلات": "",
   "نوع تسهیلات": "",
   "نوع شخص": "حقیقی",
-  "جنسیت": "مرد",
+  "جنسیت": "",
   "نام": "",
   "نام خانوادگی": "",
   "نام شرکت": "",
@@ -397,7 +397,7 @@ export default function BayeganiRecordForm({ recordId, newPage = false }: Props)
   const hasChanges = JSON.stringify(fields) !== JSON.stringify(originalFields);
   const optionalFields = new Set(["تعداد اقساط", "توضیحات", "تاریخ تحویل وثیقه", "جنسیت", "نام", "نام خانوادگی", "کد ملی", "نام شرکت", "شماره ثبت"]);
   const requiredFields = Object.keys(initialFields).filter((key) => !optionalFields.has(key));
-  const identityRequired = personType === "حقوقی" ? ["نام شرکت", "شماره ثبت"] : ["جنسیت", "نام", "نام خانوادگی", "کد ملی"];
+  const identityRequired = personType === "حقوقی" ? ["نام شرکت", "شماره ثبت"] : ["نام", "نام خانوادگی", "کد ملی"];
   const hasAllRequiredFields = requiredFields.every((key) => String(fields[key] ?? "").trim().length > 0)
     && identityRequired.every((key) => String(fields[key] ?? "").trim().length > 0);
   const canSave = hasChanges && (Boolean(recordId) || hasAllRequiredFields);
