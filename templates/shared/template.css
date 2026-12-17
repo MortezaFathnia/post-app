@@ -95,6 +95,10 @@ img {
   display: flex;
 }
 
+.mt-4 {
+  margin-top: 1rem;
+}
+
 .no-margin {
   margin: 0;
 }
