@@ -40,7 +40,7 @@ function scopeDocumentStyles(document: Document): string {
       .replace(/html\s*,\s*body/gi, ".print-document")
       .replace(/\bhtml\s*,\s*body\b/gi, ".print-document")
       .replace(/\bhtml\b(?=\s*\{)/gi, ".print-document")
-      .replace(/\bbody(?=[.#:[\s>])/gi, ".print-document"))
+      .replace(/\bbody(?=[.#:\s>])/gi, ".print-document"))
     .join("\n");
 }
 
