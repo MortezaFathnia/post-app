@@ -411,17 +411,31 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     archiveRawData["مبلغ تسهیلات"],
     contract.purchasePrice,
   );
+  // Approval values come from the DB sheet's first table, which is mapped
+  // into ContractDetails when the contract is uploaded.
   const approvalPurchaseAmount = approvalValue(
+    contract.payableAmount,
     contract.purchasePrice,
-    latestArchiveRecord?.approvedAmount,
+    archiveRawData["مبلغ تسهیلات/فاکتور(سهم بانک و پیش دریافت)"],
     archiveRawData["مبلغ خرید نقدی"],
     archiveRawData["مبلغ اصل تسهیلات"],
   );
+  const approvalFacilityAmount = approvalValue(
+    contract.facilityAmount,
+    latestArchiveRecord?.approvedAmount,
+    archiveRawData["مبلغ تسهیلات اعطایی(سهم بانک)"],
+    archiveRawData["مبلغ تسهیلات"],
+  );
   const approvalPrepayment = approvalValue(
     contract.prepayment,
+    archiveRawData["پیش دریافت(سهم20%مشتری)"],
     archiveRawData["پیش پرداخت مشتری"],
     archiveRawData["مبلغ پیش پرداخت"],
   );
+  const approvalAmountWords = (value: unknown): string => {
+    const amount = parseLoanNumber(value);
+    return amount > 0 ? numberToPersianWords(amount) : "";
+  };
 
   const templateData = {
     ...baseTemplateData,
@@ -442,21 +456,48 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     placeOfUse: approvalValue(contract.useOfFunds, archiveRawData["محل مصرف"]),
     sicCode: approvalValue(archiveRawData["کد فعالیت SIC"], archiveRawData["کد فعالیت"]),
     purchasePrice: approvalPurchaseAmount,
-    purchasePriceWords: approvalValue(contract.salePriceWords, archiveRawData["مبلغ خرید نقدی به حروف"], archiveRawData["مبلغ به حروف خرید نقدی"]),
-    approvedFacilityAmount: approvalRequestedAmount,
-    approvedFacilityAmountWords: approvalValue(archiveRawData["مبلغ تسهیلات مصوب به حروف"], archiveRawData["مبلغ مصوب به حروف"]),
+    purchasePriceWords: approvalValue(
+      contract.salePriceWords,
+      archiveRawData["مبلغ خرید نقدی به حروف"],
+      archiveRawData["مبلغ به حروف خرید نقدی"],
+      approvalAmountWords(approvalPurchaseAmount),
+    ),
+    approvedFacilityAmount: approvalFacilityAmount,
+    approvedFacilityAmountWords: approvalValue(
+      archiveRawData["مبلغ تسهیلات مصوب به حروف"],
+      archiveRawData["مبلغ مصوب به حروف"],
+      approvalAmountWords(approvalFacilityAmount),
+    ),
     prepayment: approvalPrepayment,
-    prepaymentWords: approvalValue(archiveRawData["پیش پرداخت مشتری به حروف"], archiveRawData["مبلغ پیش پرداخت به حروف"]),
-    facilityPurpose: approvalValue(contract.facilityDescription, contract.transactionDescription, contract.useOfFunds, archiveRawData["هدف از پرداخت"]),
-    paymentMethod: approvalValue(contract.repaymentMethod, archiveRawData["نحوه پرداخت تسهیلات"]),
-    contractDuration: approvalValue(contract.contractDuration, latestArchiveRecord?.duration, archiveRawData["مدت تا سررسید قرارداد"], archiveRawData["مدت"]),
-    gracePeriodDays: approvalValue(contract.gracePeriod, archiveRawData["دوره تنفس (برحسب روز)"], archiveRawData["دوره تنفس"]),
+    prepaymentWords: approvalValue(
+      archiveRawData["پیش پرداخت مشتری به حروف"],
+      archiveRawData["مبلغ پیش پرداخت به حروف"],
+      approvalAmountWords(approvalPrepayment),
+    ),
+    facilityPurpose: approvalValue(
+      contract.transactionDescription,
+      contract.useOfFunds,
+      contract.facilityDescription,
+      archiveRawData["شرح معامله و مشخصات فاکتور"],
+      archiveRawData["مورد مصرف(انتخاب شود)"],
+      archiveRawData["هدف از پرداخت"],
+    ),
+    paymentMethod: approvalValue(contract.repaymentMethod, archiveRawData["نحوه بازپرداخت(انتخاب شود)"], archiveRawData["نحوه بازپرداخت"], archiveRawData["نحوه پرداخت تسهیلات"]),
+    contractDuration: approvalValue(contract.contractDuration, latestArchiveRecord?.duration, archiveRawData["مدت تسهیلات(به ماه)"], archiveRawData["مدت تا سررسید قرارداد"], archiveRawData["مدت"]),
+    gracePeriodDays: approvalValue(contract.gracePeriod, archiveRawData["دوران تنفس"], archiveRawData["دوره تنفس (برحسب روز)"], archiveRawData["دوره تنفس"]),
     installmentCount: approvalValue(contract.installmentCount, latestArchiveRecord?.installmentCount, archiveRawData["تعداد اقساط"]),
-    installmentInterval: approvalValue(contract.installmentInterval, archiveRawData["فاصله اقساط"]),
-    collateralDescription: approvalValue(contract.collateralDescription, archiveRawData["نوع وثیقه"], archiveRawData["وثیقه اول"]),
+    installmentInterval: approvalValue(contract.installmentInterval, archiveRawData["فاصله اقساط مبادله ای"], archiveRawData["فاصله اقساط به ماه"], archiveRawData["فاصله اقساط"]),
+    collateralDescription: approvalValue(
+      contract.collateralDescription
+        ? [contract.collateralType, contract.collateralDescription].filter(Boolean).join(" - ")
+        : contract.collateralType,
+      archiveRawData["توضیحات کامل وثیقه"],
+      archiveRawData["نوع وثیقه"],
+      archiveRawData["وثیقه اول"],
+    ),
     collateralDescription2: approvalValue(archiveRawData["وثیقه دوم"], archiveRawData["مشخصات وثیقه ۲"]),
     collateralDescription3: approvalValue(archiveRawData["وثیقه سوم"], archiveRawData["مشخصات وثیقه ۳"]),
-    condition1: approvalValue(archiveRawData["شرط ۱"], archiveRawData["شرایط ۱"], archiveRawData["شرایط و توضیحات ۱"]),
+    condition1: approvalValue(archiveRawData["شرط ۱"], archiveRawData["شرایط ۱"], archiveRawData["شرایط و توضیحات ۱"], contract.latePaymentRate ? `نرخ وجه التزام تأخیر تأدیه: ${contract.latePaymentRate}` : ""),
     condition2: approvalValue(archiveRawData["شرط ۲"], archiveRawData["شرایط ۲"], archiveRawData["شرایط و توضیحات ۲"]),
     condition3: approvalValue(archiveRawData["شرط ۳"], archiveRawData["شرایط ۳"], archiveRawData["شرایط و توضیحات ۳"]),
     condition4: approvalValue(archiveRawData["شرط ۴"], archiveRawData["شرایط ۴"], archiveRawData["شرایط و توضیحات ۴"]),
