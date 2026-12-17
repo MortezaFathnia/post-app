@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
+import PrintAllDocumentsButton from "./PrintAllDocumentsButton";
 import { prisma } from "@/lib/prisma";
 import { getContractTemplateSet } from "@/lib/templates/contract-templates";
 import { getTodayDateJalali, sumDatesJalali } from "@/lib/date/jalali";
@@ -443,9 +444,15 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
                   فهرست اسناد قابل تهیه برای این قرارداد؛ جزئیات هر سند را مشاهده، خروجی PDF دریافت یا سند را چاپ کنید.
                 </p>
               </div>
-              <span className="inline-flex w-fit items-center rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
-                {new Intl.NumberFormat("fa-IR").format(templateSet.templates.length)} سند
-              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <PrintAllDocumentsButton
+                  contractId={contract.id}
+                  documents={templateSet.templates.map(({ id, title }) => ({ id, title }))}
+                />
+                <span className="inline-flex w-fit items-center rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
+                  {new Intl.NumberFormat("fa-IR").format(templateSet.templates.length)} سند
+                </span>
+              </div>
             </div>
 
             {templateSet.templates.length === 0 ? (
