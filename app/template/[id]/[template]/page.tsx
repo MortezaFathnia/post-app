@@ -1024,10 +1024,33 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         })();
       </script>`
     : "";
-  const finalHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
-    ? generatedHtml.replace(/<\/body\s*>/i, `${paginationScript}${pdfDownloadScript}</body>`)
-    : /<\/body\s*>/i.test(generatedHtml)
-      ? generatedHtml.replace(/<\/body\s*>/i, `${pdfDownloadScript}</body>`)
+  const persianDigitsScript = template !== "contract" ? `
+    <script id="persian-digit-converter">
+      (() => {
+        const convertVisibleDigitsToPersian = () => {
+          const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const parentTag = node.parentElement?.tagName;
+            if (parentTag === "SCRIPT" || parentTag === "STYLE" || parentTag === "NOSCRIPT") continue;
+            node.textContent = (node.textContent || "").replace(/[0-9]/g, (digit) => persianDigits[Number(digit)]);
+          }
+          document.querySelectorAll("input, textarea").forEach((element) => {
+            if ("value" in element) element.value = String(element.value || "").replace(/[0-9]/g, (digit) => persianDigits[Number(digit)]);
+          });
+        };
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", convertVisibleDigitsToPersian, { once: true });
+        } else {
+          convertVisibleDigitsToPersian();
+        }
+      })();
+    </script>` : "";
+  const finalHtml = template === "contract" && /<\\/body\\s*>/i.test(generatedHtml)
+    ? generatedHtml.replace(/<\\/body\\s*>/i, `${paginationScript}${pdfDownloadScript}</body>`)
+    : /<\\/body\\s*>/i.test(generatedHtml)
+      ? generatedHtml.replace(/<\\/body\\s*>/i, `${persianDigitsScript}${pdfDownloadScript}</body>`)
       : generatedHtml;
 
   return (
