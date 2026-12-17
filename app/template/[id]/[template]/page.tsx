@@ -1047,10 +1047,10 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         }
       })();
     </script>` : "";
-  const finalHtml = template === "contract" && /<\\/body\\s*>/i.test(generatedHtml)
-    ? generatedHtml.replace(/<\\/body\\s*>/i, `${paginationScript}${pdfDownloadScript}</body>`)
-    : /<\\/body\\s*>/i.test(generatedHtml)
-      ? generatedHtml.replace(/<\\/body\\s*>/i, `${persianDigitsScript}${pdfDownloadScript}</body>`)
+  const finalHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
+    ? generatedHtml.replace(/<\/body\s*>/i, `${paginationScript}${pdfDownloadScript}</body>`)
+    : /<\/body\s*>/i.test(generatedHtml)
+      ? generatedHtml.replace(/<\/body\s*>/i, `${persianDigitsScript}${pdfDownloadScript}</body>`)
       : generatedHtml;
 
   return (
