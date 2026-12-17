@@ -758,7 +758,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       body.template-morabaha-contract .signature-cell:nth-child(2) { width: 20% !important; }
       body.template-morabaha-contract .signature-cell:nth-child(3) { width: 60% !important; }
       body.template-morabaha-contract .signature-title {
-        flex: 0 0 auto; min-height: 9mm; margin: 0; padding: 1.5mm 1mm;
+        flex: 0 0 auto; margin: 0; padding: 1.5mm 1mm;
         border-bottom: 1px solid #222; font-size: 8pt; font-weight: 700; line-height: 1.4;
       }
       body.template-morabaha-contract .signature-note {
