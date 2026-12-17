@@ -179,8 +179,8 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const archiveRawData = latestArchiveRecord?.rawData
     && typeof latestArchiveRecord.rawData === "object"
     && !Array.isArray(latestArchiveRecord.rawData)
-      ? latestArchiveRecord.rawData as unknown as Record<string, unknown>
-      : {};
+    ? latestArchiveRecord.rawData as unknown as Record<string, unknown>
+    : {};
   const archiveFacilityType = String(
     archiveRawData["نوع تسهیلات"] ?? latestArchiveRecord?.facilityTitle ?? archiveRawData["عنوان تسهیلات"] ?? "",
   );
@@ -366,8 +366,8 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     : "";
   const explicitDurationDays = parseLoanNumber(
     archiveRawData["مدت تسهیلات(به روز)"]
-      || archiveRawData["مدت به روز"]
-      || archiveRawData["تعداد روز"],
+    || archiveRawData["مدت به روز"]
+    || archiveRawData["تعداد روز"],
   );
   const durationDays = explicitDurationDays > 0
     ? explicitDurationDays
@@ -378,18 +378,18 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     : 0;
   const maturityPrincipal = parseLoanNumber(
     contract.purchasePrice
-      || contract.facilityAmount
-      || latestArchiveRecord?.approvedAmount
-      || archiveRawData["مبلغ اصل تسهیلات"]
-      || archiveRawData["مبلغ تسهیلات"]
-      || templateSource.approvedAmount
-      || 0,
+    || contract.facilityAmount
+    || latestArchiveRecord?.approvedAmount
+    || archiveRawData["مبلغ اصل تسهیلات"]
+    || archiveRawData["مبلغ تسهیلات"]
+    || templateSource.approvedAmount
+    || 0,
   );
   const maturityRate = parseLoanNumber(
     contract.interestRate
-      || archiveRawData["نرخ سود تسهیلات"]
-      || archiveRawData["نرخ سود"]
-      || 23,
+    || archiveRawData["نرخ سود تسهیلات"]
+    || archiveRawData["نرخ سود"]
+    || 23,
   );
   // Round the calculated interest to whole rials before calculating sale/payable totals.
   const maturityProfit = isMaturityLoan
@@ -460,7 +460,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     condition2: approvalValue(archiveRawData["شرط ۲"], archiveRawData["شرایط ۲"], archiveRawData["شرایط و توضیحات ۲"]),
     condition3: approvalValue(archiveRawData["شرط ۳"], archiveRawData["شرایط ۳"], archiveRawData["شرایط و توضیحات ۳"]),
     condition4: approvalValue(archiveRawData["شرط ۴"], archiveRawData["شرایط ۴"], archiveRawData["شرایط و توضیحات ۴"]),
-    contractDisplayTitle:"مرابحه",
+    contractDisplayTitle: "مرابحه",
     loanTypeTitle: isMaturityLoan ? "سررسیدی" : "اقساطی",
     maturityDate,
     maturityPayableAmount: isMaturityLoan
@@ -674,10 +674,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         font-size: 9.2pt; line-height: 1.82; text-align: justify;
       }
       body.template-morabaha-contract .header {
-        position: relative; display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        grid-template-areas: "meta basmala empty" "stamp logo title";
-        align-items: start; min-height: 67mm; margin: 0 0 2mm; padding: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
       }
       body.template-morabaha-contract .bismillah {
         grid-area: basmala; margin: 0; padding-top: 0;
@@ -692,19 +691,19 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       }
       body.template-morabaha-contract .meta {
         grid-area: meta; justify-self: start; align-items: flex-start;
-        margin: 0; padding-top: 36mm; font-size: 9pt; font-weight: 700;
+        margin: 0; font-size: 9pt; font-weight: 700;
         line-height: 1.8; white-space: nowrap;
       }
       body.template-morabaha-contract .meta p { margin: 0; }
       body.template-morabaha-contract .title-container {
-        grid-area: title; position: relative; min-height: 24mm; padding-top: 17mm;
+        grid-area: title; position: relative; min-height: 24mm; 
         display: flex; align-items: center; justify-content: center; text-align: center;
       }
       body.template-morabaha-contract .title-container h1 {
         margin: 0; font-size: 12pt; font-weight: 900; line-height: 1.8;
       }
       body.template-morabaha-contract .stamp {
-        position: absolute; top: 27mm; left: 0; width: 22mm; height: 27mm;
+        position: absolute; top: 0; left: 0; width: 22mm; height: 27mm;
         display: flex; align-items: center; justify-content: center; padding: 2mm;
         border: 1px solid #111; font-size: 9pt; font-weight: 700; text-align: center;
         line-height: 1.8;
@@ -1000,7 +999,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           className="template-preview-frame"
           style={{
             display: "block", width: "100%", height: "calc(100vh - 90px)",
-           border: "none", background: "white",
+            border: "none", background: "white",
             overflow: "hidden", boxShadow: "0 0 10px rgba(0, 0, 0, 0.1)",
           }}
         />
