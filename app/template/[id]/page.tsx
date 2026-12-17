@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Sidebar from "@/components/Sidebar";
-import PrintAllDocumentsButton from "./PrintAllDocumentsButton";
+import DocumentPrintPanel from "./DocumentPrintPanel";
 import { prisma } from "@/lib/prisma";
 import { getContractTemplateSet } from "@/lib/templates/contract-templates";
 import { getTodayDateJalali, sumDatesJalali } from "@/lib/date/jalali";
@@ -444,15 +444,9 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
                   فهرست اسناد قابل تهیه برای این قرارداد؛ جزئیات هر سند را مشاهده، خروجی PDF دریافت یا سند را چاپ کنید.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <PrintAllDocumentsButton
-                  contractId={contract.id}
-                  documents={templateSet.templates.map(({ id, title }) => ({ id, title }))}
-                />
-                <span className="inline-flex w-fit items-center rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
-                  {new Intl.NumberFormat("fa-IR").format(templateSet.templates.length)} سند
-                </span>
-              </div>
+              <span className="inline-flex w-fit items-center rounded-full bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
+                {new Intl.NumberFormat("fa-IR").format(templateSet.templates.length)} سند
+              </span>
             </div>
 
             {templateSet.templates.length === 0 ? (
@@ -460,70 +454,10 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
                 سندی برای این نوع قرارداد تعریف نشده است.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[760px] text-right">
-                  <thead className="bg-slate-50 text-xs font-bold text-slate-500">
-                    <tr>
-                      <th className="whitespace-nowrap px-5 py-4">ردیف</th>
-                      <th className="whitespace-nowrap px-5 py-4">عنوان سند</th>
-                      <th className="px-5 py-4">جزئیات</th>
-                      <th className="whitespace-nowrap px-5 py-4">عملیات</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {templateSet.templates.map((template, index) => {
-                      const documentUrl = `/template/${contract.id}/${template.id}`;
-                      return (
-                        <tr key={template.id} className="align-middle transition hover:bg-slate-50/80">
-                          <td className="px-5 py-4 text-sm font-semibold tabular-nums text-slate-500">
-                            {new Intl.NumberFormat("fa-IR").format(index + 1)}
-                          </td>
-                          <td className="px-5 py-4">
-                            <div className="flex items-center gap-3">
-                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-lg text-blue-700" aria-hidden="true">
-                                {template.id === "request" ? "▧" : template.id === "contract" ? "▤" : template.id === "approval" ? "▣" : "✎"}
-                              </span>
-                              <div>
-                                <p className="font-bold text-slate-900">{template.title}</p>
-                                <p className="mt-1 text-xs text-slate-400">سند {new Intl.NumberFormat("fa-IR").format(index + 1)}</p>
-                              </div>
-                            </div>
-                          </td>
-                          <td className="px-5 py-4 text-sm leading-6 text-slate-600">
-                            {template.description || "سند مرتبط با قرارداد"}
-                          </td>
-                          <td className="px-5 py-4">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <Link
-                                href={documentUrl}
-                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
-                              >
-                                مشاهده
-                              </Link>
-                              <Link
-                                href={`${documentUrl}?action=pdf`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
-                              >
-                                دانلود PDF
-                              </Link>
-                              <Link
-                                href={`${documentUrl}?action=print`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700"
-                              >
-                                چاپ
-                              </Link>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <DocumentPrintPanel
+                contractId={contract.id}
+                documents={templateSet.templates.map(({ id, title, description }) => ({ id, title, description }))}
+              />
             )}
           </section>
         </div>
