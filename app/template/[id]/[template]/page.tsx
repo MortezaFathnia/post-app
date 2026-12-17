@@ -824,6 +824,47 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       }
     </style>` : "";
+  const a4CommitmentStyles = template === "commitment" ? `
+    <style id="a4-commitment-centering">
+      @page { size: A4 portrait; margin: 0; }
+      html, body {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #e5e7eb;
+      }
+      body.template-morabaha-commitment {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        color: #111;
+        font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+      }
+      body.template-morabaha-commitment .morabaha-commitment-page {
+        flex: 0 0 210mm;
+        width: 210mm;
+        min-width: 210mm;
+        margin: 10mm auto;
+        box-sizing: border-box;
+      }
+      @media print {
+        html, body {
+          width: 210mm !important;
+          min-width: 210mm !important;
+          min-height: 0 !important;
+          background: #fff !important;
+        }
+        body.template-morabaha-commitment {
+          display: block;
+        }
+        body.template-morabaha-commitment .morabaha-commitment-page {
+          margin: 0 !important;
+          box-shadow: none !important;
+        }
+      }
+    </style>` : "";
   const a4ApprovalStyles = template === "approval" ? `
     <style id="a4-approval-layout">
       @page { size: A4 portrait; margin: 0; }
@@ -939,7 +980,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         }
       }
     </style>` : "";
-  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4ApprovalStyles}`;
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
