@@ -304,6 +304,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     bankName: bankDetails.bankName,
     branchName: bankDetails.branchName,
     branchCode: bankDetails.branchCode,
+    contractCode: bankDetails.branchCode,
     branchPostalCode: bankDetails.branchPostalCode,
     branchPhone: bankDetails.branchPhone,
     branchAddress: bankDetails.branchAddress,
