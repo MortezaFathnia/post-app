@@ -78,13 +78,14 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
     if (printing || selectedDocuments.length === 0) return;
     setPrinting(true);
     setError("");
-    setProgress("در حال آماده‌سازی PDF اسناد…");
-    const frames: HTMLIFrameElement[] = [];
+    setProgress("در حال آماده‌سازی اسناد برای ارسال به چاپگر…");
+    const sourceFrames: HTMLIFrameElement[] = [];
+    let printFrame: HTMLIFrameElement | null = null;
 
     try {
-      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
-      let addedPage = false;
+      const loadedDocuments: Document[] = [];
 
+      // Load and paginate every selected document before opening the print dialog.
       for (let index = 0; index < selectedDocuments.length; index += 1) {
         const item = selectedDocuments[index];
         setProgress(`در حال آماده‌سازی سند ${index + 1} از ${selectedDocuments.length}: ${item.title}`);
@@ -92,53 +93,74 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
         const frame = window.document.createElement("iframe");
         frame.style.cssText = "position:fixed;left:-20000px;top:0;width:1200px;height:1600px;border:0;background:#fff";
         frame.src = `/template/${contractId}/${encodeURIComponent(item.id)}`;
-        frames.push(frame);
+        sourceFrames.push(frame);
         window.document.body.appendChild(frame);
 
-        const previewDoc = await waitForFrame(frame);
-        const pages = getDocumentPages(previewDoc);
+        const sourceDoc = await waitForFrame(frame);
+        await waitForAssets(sourceDoc);
+        loadedDocuments.push(sourceDoc);
+      }
 
-        // Render each physical page fully before moving to the next page/document.
-        for (let pageIndex = 0; pageIndex < pages.length; pageIndex += 1) {
-          const page = pages[pageIndex];
-          await waitForAssets(previewDoc);
-          const canvas = await html2canvas(page, {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: "#ffffff",
-            logging: false,
-            windowWidth: 1200,
-          });
-          const image = canvas.toDataURL("image/jpeg", 0.96);
-          if (addedPage) pdf.addPage("a4", "portrait");
-          pdf.addImage(image, "JPEG", 0, 0, 210, 297, undefined, "FAST");
-          addedPage = true;
-          canvas.width = 0;
-          canvas.height = 0;
-          setProgress(`سند ${index + 1} از ${selectedDocuments.length}، صفحه ${pageIndex + 1} از ${pages.length} آماده شد.`);
+      printFrame = window.document.createElement("iframe");
+      printFrame.style.cssText = "position:fixed;left:-20000px;top:0;width:0;height:0;border:0";
+      window.document.body.appendChild(printFrame);
+      const printDoc = printFrame.contentDocument;
+      if (!printDoc) throw new Error("ساخت صفحه چاپ امکان‌پذیر نبود.");
+
+      printDoc.open();
+      printDoc.write("<!doctype html><html><head><meta charset='utf-8'><base href='" + window.location.origin + "/'><title>چاپ اسناد</title></head><body></body></html>");
+      printDoc.close();
+
+      const head = printDoc.head;
+      const body = printDoc.body;
+      const styleKeys = new Set<string>();
+
+      for (const sourceDoc of loadedDocuments) {
+        sourceDoc.head.querySelectorAll<HTMLLinkElement | HTMLStyleElement>('link[rel="stylesheet"], style').forEach((styleNode) => {
+          const key = styleNode.tagName === "LINK"
+            ? (styleNode as HTMLLinkElement).href
+            : styleNode.textContent || "";
+          if (styleKeys.has(key)) return;
+          styleKeys.add(key);
+          head.appendChild(printDoc.importNode(styleNode, true));
+        });
+
+        sourceDoc.body.classList.forEach((className) => body.classList.add(className));
+        const pages = getDocumentPages(sourceDoc);
+        pages.forEach((page, pageIndex) => {
+          const clone = printDoc.importNode(page, true) as HTMLElement;
+          clone.style.breakAfter = "page";
+          clone.style.pageBreakAfter = "always";
+          clone.dataset.printPage = String(pageIndex + 1);
+          body.appendChild(clone);
+        });
+      }
+
+      const printStyle = printDoc.createElement("style");
+      printStyle.textContent = `
+        @page { size: A4 portrait; margin: 0; }
+        @media print {
+          html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+          [data-print-page] { break-after: page !important; page-break-after: always !important; }
+          [data-print-page]:last-child { break-after: auto !important; page-break-after: auto !important; }
+          * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
-        frame.remove();
-      }
+      `;
+      head.appendChild(printStyle);
 
-      if (!addedPage) throw new Error("هیچ صفحه‌ای برای تولید PDF پیدا نشد.");
-      setProgress("همه صفحات آماده شدند؛ در حال باز کردن PDF یکپارچه…");
-      const blob = pdf.output("blob");
-      const url = URL.createObjectURL(blob);
-      const opened = window.open(url, "_blank");
-      if (!opened) {
-        const link = window.document.createElement("a");
-        link.href = url;
-        link.download = `contract-${contractId}-documents.pdf`;
-        link.click();
-      } else {
-        window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-      }
-      setProgress("PDF یکپارچه آماده است. از پنجره PDF فرمان چاپ را اجرا کنید.");
+      await waitForAssets(printDoc);
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 400));
+      setProgress("همه صفحات آماده‌اند؛ پنجره چاپ در حال باز شدن است…");
+      printFrame.contentWindow?.focus();
+      printFrame.contentWindow?.print();
+      setProgress("فرمان چاپ ارسال شد. چاپگر را در پنجره بازشده انتخاب کنید.");
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "تولید PDF ناموفق بود.");
+      setError(cause instanceof Error ? cause.message : "آماده‌سازی اسناد برای چاپ ناموفق بود.");
       setProgress("");
     } finally {
-      frames.forEach((frame) => frame.remove());
+      sourceFrames.forEach((frame) => frame.remove());
+      // Keep the print frame alive briefly so the browser can finish the print job.
+      window.setTimeout(() => printFrame?.remove(), 60000);
       setPrinting(false);
     }
   };
@@ -158,7 +180,7 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
         <button type="button" onClick={printSelected}
           disabled={printing || selectedDocuments.length === 0}
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
-          {printing ? "در حال ساخت PDF…" : `ساخت PDF و چاپ اسناد انتخاب‌شده (${new Intl.NumberFormat("fa-IR").format(selectedDocuments.length)})`}
+          {printing ? "در حال آماده‌سازی چاپ…" : `چاپ اسناد انتخاب‌شده (${new Intl.NumberFormat("fa-IR").format(selectedDocuments.length)})`}
         </button>
       </div>
       {progress ? <p aria-live="polite" className="px-5 py-3 text-sm text-blue-700">{progress}</p> : null}
