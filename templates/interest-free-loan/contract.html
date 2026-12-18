@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>قرارداد قرض الحسنه</title>
 </head>
-<body class="template-morabaha-contract">
+<body class="template-morabaha-contract template-interest-free-loan-contract">
   <div class="document">
     <div class="header">
       <h2 class="bismillah display-flex align-items-center justify-content-center text-bold">بسمه تعالی</h2>
@@ -89,14 +89,36 @@
     <section class="contract-terms">
       <h2>ماده -11 تضمین حسن انجام تعهدات و وثیقه</h2>
       <p>به منظور تضمین حسن انجام تعهدات ناشی از این قرارداد، موارد مشروحه ذیل (مشخصات کامل وثیقه مأخوذه ذکر گردد) توسط قرض‌گیرنده و یا وثیقه‌گذار/گذاران ارائه و در وثیقه بانک/مؤسسه اعتباری مستقر می‌گردد:</p>
-      <div class="loan-box">
-        <p>نوع وثیقه: <span class="field">{{collateralType}}</span></p>
-        <p>مشخصات و شرح وثیقه: <span class="field">{{collateralDescription}}</span></p>
-        <p>ارزش وثایق: <span class="field">{{collateralValue}}</span></p>
-        <p>ارزش ترهین وثایق: <span class="field">{{pledgedCollateralValue}}</span></p>
-        <p>اموال غیرمنقول: <span class="field">{{realEstateCollateral}}</span> ـ اوراق بهادار: <span class="field">{{securitiesCollateral}}</span> ـ بیمه وثایق: <span class="field">{{insuredCollateral}}</span></p>
-        <p>چک: <span class="field">{{checkCollateral}}</span> ـ سایر موارد: <span class="field">{{otherCollateral}}</span> ـ سپرده بلندمدت: <span class="field">{{depositCollateral}}</span> ـ سفته: <span class="field">{{promissoryCollateral}}</span></p>
-        <p>ضمانت‌نامه: <span class="field">{{guaranteeCollateral}}</span> ـ کالا: <span class="field">{{goodsCollateral}}</span> ـ نقدی: <span class="field">{{cashCollateral}}</span></p>
+      <div class="loan-box qard-collateral-writing-area">
+        <div class="qard-collateral-row qard-description-row">
+          <strong>مشخصات و شرح وثیقه:</strong>
+          <span>سفته به شماره‌های:</span><span class="qard-write-line"></span>
+          <span>مجموعاً به مبلغ:</span><span class="qard-write-line qard-amount-line"></span><span>ریال</span>
+        </div>
+        <div class="qard-collateral-row">
+          <strong>ارزش وثایق:</strong><span class="qard-write-line qard-amount-line"></span><span>ریال</span>
+        </div>
+        <div class="qard-collateral-row">
+          <strong>ارزش ترهین وثایق:</strong><span class="qard-write-line qard-amount-line"></span><span>ریال</span>
+        </div>
+        <div class="qard-collateral-categories">
+          <div class="qard-collateral-row">
+            <strong>اموال غیرمنقول:</strong><span class="qard-write-line"></span>
+            <strong>اوراق بهادار:</strong><span class="qard-write-line"></span>
+            <strong>بیمه وثایق:</strong><span class="qard-write-line"></span>
+          </div>
+          <div class="qard-collateral-row">
+            <strong>چک:</strong><span class="qard-write-line"></span>
+            <strong>سایر موارد:</strong><span class="qard-write-line"></span>
+            <strong>سپرده بلندمدت:</strong><span class="qard-write-line"></span>
+            <strong>سفته:</strong><span class="qard-write-line"></span>
+          </div>
+          <div class="qard-collateral-row">
+            <strong>ضمانت‌نامه:</strong><span class="qard-write-line"></span>
+            <strong>کالا:</strong><span class="qard-write-line"></span>
+            <strong>نقدی:</strong><span class="qard-write-line"></span>
+          </div>
+        </div>
       </div>
       <p>توسط قرض‌گیرنده و یا وثیقه‌گذار/گذاران (در صورتی که شخص حقیقی باشد) آقای/خانم <span class="field">{{collateralOwnerName}}</span> فرزند <span class="field">{{collateralOwnerFatherName}}</span> تاریخ تولد <span class="field">{{collateralOwnerBirthDate}}</span> شماره شناسنامه <span class="field">{{collateralOwnerBirthCertificate}}</span> محل صدور <span class="field">{{collateralOwnerBirthPlace}}</span> شماره سریال شناسنامه <span class="field">{{collateralOwnerBirthCertificateSerial}}</span> کد ملی <span class="field">{{collateralOwnerNationalCode}}</span> به نشانی <span class="field">{{collateralOwnerAddress}}</span> کد پستی <span class="field">{{collateralOwnerPostalCode}}</span> شماره تماس ثابت <span class="field">{{collateralOwnerLandline}}</span> شماره تلفن همراه <span class="field">{{collateralOwnerMobile}}</span> پست الکترونیک <span class="field">{{collateralOwnerEmail}}</span>.</p>
       <p>(در صورتی که شخص حقوقی باشد) شرکت <span class="field">{{collateralCompanyName}}</span> ثبت شده به شماره <span class="field">{{collateralCompanyRegistrationNumber}}</span> اداره ثبت شرکت‌های <span class="field">{{collateralCompanyRegistrationOffice}}</span> کد اقتصادی <span class="field">{{collateralCompanyEconomicCode}}</span> شناسه ملی <span class="field">{{collateralCompanyNationalId}}</span> با امضای <span class="field">{{collateralCompanySigners}}</span> و با مهر شرکت طبق آگهی شماره <span class="field">{{collateralCompanyNoticeNumber}}</span> روزنامه رسمی شماره <span class="field">{{collateralCompanyGazetteNumber}}</span> مورخ <span class="field">{{collateralCompanyGazetteDate}}</span> به نشانی <span class="field">{{collateralCompanyAddress}}</span> کد پستی <span class="field">{{collateralCompanyPostalCode}}</span> شماره تماس ثابت <span class="field">{{collateralCompanyLandline}}</span> شماره تلفن همراه <span class="field">{{collateralCompanyMobile}}</span> پست الکترونیک <span class="field">{{collateralCompanyEmail}}</span>.</p>
