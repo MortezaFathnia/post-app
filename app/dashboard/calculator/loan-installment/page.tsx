@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { calculateEqualInstallment, calculateMorabahaProfit, calculatePromissoryNoteRequired } from "@/lib/finance/loan-calculations";
+import { calculateEqualInstallment, calculateGuaranteeFee, calculateMorabahaProfit, calculatePromissoryNoteRequired } from "@/lib/finance/loan-calculations";
 
-type LoanMode = "standard" | "qard" | "due";
+type LoanMode = "standard" | "qard" | "due" | "guarantee";
 
 type InstallmentRow = {
   month: number;
@@ -47,6 +47,9 @@ export default function LoanInstallmentCalculatorPage() {
   const [months, setMonths] = useState("36");
   const [durationDays, setDurationDays] = useState("365");
   const [dueDurationUnit, setDueDurationUnit] = useState<"day" | "month">("day");
+  const [guaranteeAmount, setGuaranteeAmount] = useState("");
+  const [cashDeposit, setCashDeposit] = useState("0");
+  const [guaranteeDurationDays, setGuaranteeDurationDays] = useState("90");
   const [calculated, setCalculated] = useState(true);
 
   const result = useMemo(() => {
@@ -110,10 +113,17 @@ export default function LoanInstallmentCalculatorPage() {
     };
   }, [amount, annualRate, months, durationDays, dueDurationUnit, mode]);
 
+  const guaranteeFee = calculateGuaranteeFee(guaranteeAmount, guaranteeDurationDays, cashDeposit);
+  const guaranteeInputsValid = numberValue(guaranteeAmount, 0) > 0
+    && numberValue(guaranteeDurationDays, 0) > 0
+    && numberValue(cashDeposit, 0) >= 0
+    && numberValue(cashDeposit, 0) <= numberValue(guaranteeAmount, 0);
   const dueDurationInDays = dueDurationUnit === "month"
     ? numberValue(durationDays, 0) * 30
     : numberValue(durationDays, 0);
-  const valid = result.principal > 0 && (mode === "due" ? dueDurationInDays > 0 : result.count > 0);
+  const valid = mode === "guarantee"
+    ? guaranteeInputsValid
+    : result.principal > 0 && (mode === "due" ? dueDurationInDays > 0 : result.count > 0);
 
   return (
     <div dir="rtl" className="space-y-6">
@@ -121,13 +131,13 @@ export default function LoanInstallmentCalculatorPage() {
         <p className="text-sm font-semibold text-blue-700">ماشین حساب</p>
         <h1 className="mt-1 text-2xl font-extrabold text-slate-900">محاسبه اقساط وام</h1>
         <p className="mt-2 text-sm leading-6 text-slate-500">
-          مبلغ اقساط وام عادی، قرض‌الحسنه و سود تسهیلات سررسیدی را محاسبه کنید.
+          اقساط وام، سود تسهیلات سررسیدی و کارمزد ضمان‌نامه را محاسبه کنید.
         </p>
       </header>
 
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.85fr)]">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          <div className="mb-6 grid grid-cols-3 gap-2 rounded-xl bg-slate-100 p-1">
+          <div className="mb-6 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1 sm:grid-cols-4">
             <button type="button" onClick={() => setMode("standard")} className={`rounded-lg px-3 py-3 text-sm font-bold transition ${mode === "standard" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>
               وام عادی بانکی
             </button>
@@ -137,9 +147,35 @@ export default function LoanInstallmentCalculatorPage() {
             <button type="button" onClick={() => setMode("due")} className={`rounded-lg px-3 py-3 text-sm font-bold transition ${mode === "due" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>
               تسهیلات سررسیدی
             </button>
+            <button type="button" onClick={() => setMode("guarantee")} className={`rounded-lg px-3 py-3 text-sm font-bold transition ${mode === "guarantee" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>
+              کارمزد ضمان
+            </button>
           </div>
 
           <div className="space-y-5">
+            {mode === "guarantee" ? (
+              <>
+                <label className="block">
+                  <span className="mb-2 block text-sm font-semibold text-slate-700">مبلغ ضمان‌نامه (ریال)</span>
+                  <input inputMode="numeric" type="text" value={guaranteeAmount} onChange={(event) => { setGuaranteeAmount(formatAmount(event.target.value)); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                </label>
+                <label className="block">
+                  <span className="mb-2 block text-sm font-semibold text-slate-700">مدت قرارداد (روز)</span>
+                  <input inputMode="numeric" type="text" value={guaranteeDurationDays} onChange={(event) => { setGuaranteeDurationDays(event.target.value); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {[30, 60, 90, 180, 270, 365].map((value) => (
+                      <button key={value} type="button" onClick={() => { setGuaranteeDurationDays(String(value)); setCalculated(false); }} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">{value.toLocaleString("fa-IR")} روز</button>
+                    ))}
+                  </div>
+                </label>
+                <label className="block">
+                  <span className="mb-2 block text-sm font-semibold text-slate-700">پیش‌دریافت نقدی (ریال)</span>
+                  <input inputMode="numeric" type="text" value={cashDeposit} onChange={(event) => { setCashDeposit(formatAmount(event.target.value)); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                </label>
+                <p className="text-xs leading-6 text-slate-400">نرخ کارمزد طبق فایل اکسل ثابت و برابر ۲٫۲۵ درصد است. مبالغ ورودی و خروجی به ریال هستند.</p>
+              </>
+            ) : (
+            <>
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-slate-700">مبلغ وام (تومان)</span>
               <input inputMode="numeric" type="text" min="1" value={amount} onChange={(event) => { setAmount(formatAmount(event.target.value)); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
@@ -180,10 +216,28 @@ export default function LoanInstallmentCalculatorPage() {
             <button type="button" onClick={() => setCalculated(true)} className="w-full rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">
               محاسبه اقساط
             </button>
+            </>
+            )}
           </div>
         </div>
 
         <div className="space-y-4">
+          {mode === "guarantee" ? (
+            <>
+              <div className="rounded-2xl bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white shadow-sm">
+                <p className="text-sm font-medium text-blue-100">کارمزد ضمانت‌نامه</p>
+                <p className="mt-3 text-3xl font-extrabold tabular-nums">{valid && calculated ? money(guaranteeFee) : "—"}</p>
+                <p className="mt-2 text-xs text-blue-100">ریال</p>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-600">
+                <h2 className="font-bold text-slate-900">روش محاسبه</h2>
+                <p className="mt-2">کارمزد بر اساس مبلغ ضمان‌نامه پس از کسر پیش‌دریافت نقدی، مدت قرارداد و نرخ ثابت ۲٫۲۵ درصد محاسبه می‌شود.</p>
+                <p dir="ltr" className="mt-3 rounded-lg bg-slate-50 p-3 text-center font-semibold text-slate-800">کارمزد = (مبلغ ضمان‌نامه − پیش‌دریافت نقدی) × مدت روز × ۲٫۲۵ ÷ ۳۶۵۰۰</p>
+                {valid && calculated && <p className="mt-3 text-xs text-slate-500">مبلغ مبنای کارمزد: {money(Math.max(0, numberValue(guaranteeAmount, 0) - numberValue(cashDeposit, 0)))} ریال</p>}
+              </div>
+            </>
+          ) : (
+          <>
           <div className="rounded-2xl bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white shadow-sm">
             <p className="text-sm font-medium text-blue-100">{mode === "due" ? "سود تسهیلات" : "مبلغ هر قسط"}</p>
             <p className="mt-3 text-3xl font-extrabold tabular-nums">{valid && calculated ? money(result.installment) : "—"}</p>
@@ -228,10 +282,12 @@ export default function LoanInstallmentCalculatorPage() {
               </div>
             )}
           </div>
+          </>
+          )}
         </div>
       </section>
 
-      {mode !== "due" && valid && calculated && (
+      {mode !== "due" && mode !== "guarantee" && valid && calculated && (
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
