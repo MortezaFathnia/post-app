@@ -171,8 +171,28 @@ export default function LoanInstallmentCalculatorPage() {
                 <label className="block">
                   <span className="mb-2 block text-sm font-semibold text-slate-700">پیش‌دریافت نقدی (ریال)</span>
                   <input inputMode="numeric" type="text" value={cashDeposit} onChange={(event) => { setCashDeposit(formatAmount(event.target.value)); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {[10, 20].map((percentage) => (
+                      <button
+                        key={percentage}
+                        type="button"
+                        disabled={numberValue(guaranteeAmount, 0) <= 0}
+                        onClick={() => {
+                          const deposit = Math.round(numberValue(guaranteeAmount, 0) * percentage / 100);
+                          setCashDeposit(formatAmount(String(deposit)));
+                          setCalculated(false);
+                        }}
+                        className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        {percentage.toLocaleString("fa-IR")}٪ مبلغ ضمان‌نامه
+                      </button>
+                    ))}
+                  </div>
                 </label>
                 <p className="text-xs leading-6 text-slate-400">نرخ کارمزد طبق فایل اکسل ثابت و برابر ۲٫۲۵ درصد است. مبالغ ورودی و خروجی به ریال هستند.</p>
+                <button type="button" onClick={() => setCalculated(true)} className="w-full rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">
+                  محاسبه کارمزد
+                </button>
               </>
             ) : (
             <>
