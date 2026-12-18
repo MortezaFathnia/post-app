@@ -13,8 +13,19 @@ function waitForFrame(frame: HTMLIFrameElement, timeoutMs = 30000): Promise<Docu
         const preview = frame.contentDocument?.querySelector<HTMLIFrameElement>(".template-preview-frame");
         const document = preview?.contentDocument;
         if (document?.readyState === "complete" && document.body?.innerHTML.trim()) {
-          resolve(document);
-          return;
+          // The contract route builds its A4 pages asynchronously after fonts and images load.
+          // Do not snapshot the iframe while its original, unpaginated contract is still in the DOM.
+          const contractDocument = document.body.classList.contains("template-morabaha-contract")
+            || Boolean(document.querySelector("body.template-morabaha-contract .document"));
+          const contractRoot = document.querySelector("body.template-morabaha-contract .document");
+          const paginationFinished = !contractDocument
+            || (contractRoot?.dataset.paginated === "true"
+              && Boolean(contractRoot.querySelector(".a4-page"))
+              && !contractRoot.querySelector(".a4-page-builder-pending"));
+          if (paginationFinished) {
+            resolve(document);
+            return;
+          }
         }
       } catch {
         reject(new Error("بارگذاری یکی از اسناد امکان‌پذیر نبود."));
