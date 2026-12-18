@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import html2canvas from "html2canvas";
-import { jsPDF } from "jspdf";
 
 type DocumentItem = { id: string; title: string; description?: string | null };
 type Props = { contractId: number; documents: DocumentItem[] };
@@ -148,6 +146,14 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
       `;
       head.appendChild(printStyle);
 
+      await Promise.all(Array.from(head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).map((link) => {
+        if (link.sheet) return Promise.resolve();
+        return new Promise<void>((resolve) => {
+          link.addEventListener("load", () => resolve(), { once: true });
+          link.addEventListener("error", () => resolve(), { once: true });
+          window.setTimeout(resolve, 15000);
+        });
+      }));
       await waitForAssets(printDoc);
       await new Promise<void>((resolve) => window.setTimeout(resolve, 400));
       setProgress("همه صفحات آماده‌اند؛ پنجره چاپ در حال باز شدن است…");
