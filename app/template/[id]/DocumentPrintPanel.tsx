@@ -81,13 +81,9 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
     let printFrame: HTMLIFrameElement | null = null;
 
     try {
-      const loadedDocuments: Document[] = [];
-
-      // Load and paginate every selected document before opening the print dialog.
-      for (let index = 0; index < selectedDocuments.length; index += 1) {
-        const item = selectedDocuments[index];
-        setProgress(`در حال آماده‌سازی سند ${index + 1} از ${selectedDocuments.length}: ${item.title}`);
-
+      // Load all selected documents concurrently instead of waiting for each one in sequence.
+      let completed = 0;
+      const loadedDocuments = await Promise.all(selectedDocuments.map(async (item) => {
         const frame = window.document.createElement("iframe");
         frame.style.cssText = "position:fixed;left:-20000px;top:0;width:1200px;height:1600px;border:0;background:#fff";
         frame.src = `/template/${contractId}/${encodeURIComponent(item.id)}`;
@@ -95,9 +91,10 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
         window.document.body.appendChild(frame);
 
         const sourceDoc = await waitForFrame(frame);
-        await waitForAssets(sourceDoc);
-        loadedDocuments.push(sourceDoc);
-      }
+        completed += 1;
+        setProgress(`آماده‌سازی ${completed} از ${selectedDocuments.length} سند انجام شد.`);
+        return sourceDoc;
+      }));
 
       printFrame = window.document.createElement("iframe");
       printFrame.style.cssText = "position:fixed;left:-20000px;top:0;width:0;height:0;border:0";
@@ -155,7 +152,7 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
         });
       }));
       await waitForAssets(printDoc);
-      await new Promise<void>((resolve) => window.setTimeout(resolve, 400));
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       setProgress("همه صفحات آماده‌اند؛ پنجره چاپ در حال باز شدن است…");
       printFrame.contentWindow?.focus();
       printFrame.contentWindow?.print();
