@@ -1358,6 +1358,10 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             if (promissoryNotesField) promissoryNotesField.textContent = requiredAmount;
             const checksField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "checks");
             if (checksField) checksField.textContent = requiredAmount;
+            const collateralValueField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "collateralValue");
+            if (collateralValueField) collateralValueField.textContent = requiredAmount;
+            const mortgageValueField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "mortgageValue");
+            if (mortgageValueField) mortgageValueField.textContent = requiredAmount;
             persist();
           }
           fields.forEach((field) => field.addEventListener("input", persist));
