@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { calculateEqualInstallment, calculateMorabahaProfit } from "@/lib/finance/loan-calculations";
+import { calculateEqualInstallment, calculateMorabahaProfit, calculatePromissoryNoteRequired } from "@/lib/finance/loan-calculations";
 
 type LoanMode = "standard" | "qard" | "due";
 
@@ -94,12 +94,7 @@ export default function LoanInstallmentCalculatorPage() {
     // Both tabs: invoice = principal * 1.25. Calculator input is toman,
     // so convert to rial before applying the workbook formulas.
     const amountForNote = mode === "due" ? totalPayment : installment * count;
-    const noteBaseRial = Math.round(amountForNote * 1.3 * 10);
-    const noteDigits = String(Math.abs(noteBaseRial)).length;
-    const noteRoundingUnit = Math.pow(10, Math.max(0, noteDigits - 2));
-    const promissoryNoteRequired = noteBaseRial > 0
-      ? Math.ceil(noteBaseRial / noteRoundingUnit) * noteRoundingUnit
-      : 0;
+    const promissoryNoteRequired = calculatePromissoryNoteRequired(amountForNote);
     const installmentInvoiceAmount = principal * 1.25 * 10;
 
     return {
