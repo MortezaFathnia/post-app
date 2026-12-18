@@ -92,31 +92,31 @@
       <div class="loan-box qard-collateral-writing-area">
         <div class="qard-collateral-row qard-description-row">
           <strong>مشخصات و شرح وثیقه:</strong>
-          <span>سفته به شماره‌های:</span><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="noteNumbers"></span>
-          <span>مجموعاً به مبلغ:</span><span class="qard-write-line qard-amount-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="noteTotalAmount"></span><span>ریال</span>
+          <span>سفته به شماره‌های:</span><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="noteNumbers">{{promissoryNoteDetails}}</span>
+          <span>مجموعاً به مبلغ:</span><span class="qard-write-line qard-amount-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="noteTotalAmount">{{collateralTotalValue}}</span><span>ریال</span>
         </div>
         <div class="qard-collateral-row">
-          <strong>ارزش وثایق:</strong><span class="qard-write-line qard-amount-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="collateralValue"></span><span>ریال</span>
+          <strong>ارزش وثایق:</strong><span class="qard-write-line qard-amount-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="collateralValue">{{collateralValue}}</span><span>ریال</span>
         </div>
         <div class="qard-collateral-row">
-          <strong>ارزش ترهین وثایق:</strong><span class="qard-write-line qard-amount-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="pledgedValue"></span><span>ریال</span>
+          <strong>ارزش ترهین وثایق:</strong><span class="qard-write-line qard-amount-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="pledgedValue">{{pledgedCollateralValue}}</span><span>ریال</span>
         </div>
         <div class="qard-collateral-categories">
           <div class="qard-collateral-row">
-            <strong>اموال غیرمنقول:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="realEstate"></span>
-            <strong>اوراق بهادار:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="securities"></span>
-            <strong>بیمه وثایق:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="collateralInsurance"></span>
+            <strong>اموال غیرمنقول:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="realEstate">{{realEstateCollateral}}</span>
+            <strong>اوراق بهادار:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="securities">{{securitiesCollateral}}</span>
+            <strong>بیمه وثایق:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="collateralInsurance">{{insuredCollateral}}</span>
           </div>
           <div class="qard-collateral-row">
-            <strong>چک:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="checks"></span>
-            <strong>سایر موارد:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="otherCollateral"></span>
-            <strong>سپرده بلندمدت:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="longTermDeposit"></span>
-            <strong>سفته:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="promissoryNotes"></span>
+            <strong>چک:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="checks">{{checkCollateral}}</span>
+            <strong>سایر موارد:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="otherCollateral">{{otherCollateral}}</span>
+            <strong>سپرده بلندمدت:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="longTermDeposit">{{depositCollateral}}</span>
+            <strong>سفته:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="promissoryNotes">{{promissoryCollateral}}</span>
           </div>
           <div class="qard-collateral-row">
-            <strong>ضمانت‌نامه:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="guarantee"></span>
-            <strong>کالا:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="goods"></span>
-            <strong>نقدی:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="cash"></span>
+            <strong>ضمانت‌نامه:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="guarantee">{{guaranteeCollateral}}</span>
+            <strong>کالا:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="goods">{{goodsCollateral}}</span>
+            <strong>نقدی:</strong><span class="qard-write-line" contenteditable="true" spellcheck="false" role="textbox" aria-label="ویرایش مشخصات وثیقه" data-qard-field="cash">{{cashCollateral}}</span>
           </div>
         </div>
       </div>
