@@ -755,6 +755,22 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   // Contract collateral amounts are stored/displayed in rial; the helper accepts toman.
   const morabahaRepaymentRial = installmentCalculation?.totalRepayment
     || parseLoanNumber(installmentPrincipal);
+  // Qard al-Hasan has no interest, so the approved principal is its total repayment.
+  // Use the same 130% promissory-note calculation as Morabaha, with rial converted to toman.
+  const qardPrincipalRial = parseLoanNumber(approvalValue(
+    contract.facilityAmount,
+    latestArchiveRecord?.approvedAmount,
+    contract.purchasePrice,
+    contract.payableAmount,
+    archiveRawData["مبلغ اصل تسهیلات"],
+    archiveRawData["مبلغ تسهیلات"],
+    archiveRawData["مبلغ مصوب"],
+    baseTemplateData.approvedAmount,
+    baseTemplateData.loanAmount,
+  ));
+  const qardRequiredPromissoryNoteAmount = effectiveContractType === "INTEREST_FREE_LOAN" && qardPrincipalRial > 0
+    ? calculatePromissoryNoteRequired(qardPrincipalRial / 10)
+    : 0;
   const cardRepaymentToman = cardCreditLimitNumber > 0
     ? contract.loanType === "MATURITY"
       ? cardCreditLimitNumber / 10
@@ -789,7 +805,31 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     totalInterest: installmentCalculation && installmentCalculation.totalInterest > 0
       ? formatLoanAmount(installmentCalculation.totalInterest)
       : templateData.totalInterest ?? "",
-    requiredPromissoryNoteAmount: requiredPromissoryNoteAmountDisplay,
+    requiredPromissoryNoteAmount: effectiveContractType === "INTEREST_FREE_LOAN" && qardRequiredPromissoryNoteAmount > 0
+      ? formatLoanAmount(qardRequiredPromissoryNoteAmount)
+      : requiredPromissoryNoteAmountDisplay,
+    ...(effectiveContractType === "INTEREST_FREE_LOAN" ? {
+      // Keep all four headline collateral amounts aligned with the Morabaha contract.
+      collateralTotalValue: formatLoanAmount(qardRequiredPromissoryNoteAmount),
+      collateralValue: formatLoanAmount(qardRequiredPromissoryNoteAmount),
+      pledgedCollateralValue: formatLoanAmount(qardRequiredPromissoryNoteAmount),
+      checkCollateral: formatLoanAmount(qardRequiredPromissoryNoteAmount),
+      promissoryCollateral: formatLoanAmount(qardRequiredPromissoryNoteAmount),
+      promissoryNoteDetails: approvalValue(
+        archiveRawData["شماره سفته"],
+        archiveRawData["شماره سفته‌ها"],
+        archiveRawData["مشخصات سفته"],
+        archiveRawData["شماره سفته/سفته‌ها"],
+      ),
+      realEstateCollateral: approvalValue(archiveRawData["اموال غیرمنقول"], "0"),
+      securitiesCollateral: approvalValue(archiveRawData["اوراق بهادار"], "0"),
+      insuredCollateral: approvalValue(archiveRawData["بیمه وثایق"], "0"),
+      otherCollateral: approvalValue(archiveRawData["سایر موارد"], "0"),
+      depositCollateral: approvalValue(archiveRawData["سپرده بلند مدت"], archiveRawData["سپرده بلندمدت"], "0"),
+      guaranteeCollateral: approvalValue(archiveRawData["ضمانت نامه"], archiveRawData["ضمانت‌نامه"], "0"),
+      goodsCollateral: approvalValue(archiveRawData["کالا"], "0"),
+      cashCollateral: approvalValue(archiveRawData["نقدی"], "0"),
+    } : {}),
   };
 
   let replacedHtml = replaceTemplate(templateHtml, finalTemplateData);
@@ -1326,12 +1366,12 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         (() => {
           const storageKey = "qard-collateral-" + ${JSON.stringify(contract.id)};
           const fields = Array.from(document.querySelectorAll("[data-qard-field]"));
+          let saved = {};
           try {
-            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
             fields.forEach((field) => {
               const key = field.getAttribute("data-qard-field");
-              // Keep populated template/database defaults when older saved entries
-              // contain empty values; restore only actual user-entered content.
+              // Restore only non-empty user values so old blank entries cannot erase defaults.
               if (Object.prototype.hasOwnProperty.call(saved, key) && String(saved[key] ?? "").trim() !== "") {
                 field.textContent = saved[key];
               }
@@ -1344,6 +1384,16 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             });
             try { localStorage.setItem(storageKey, JSON.stringify(values)); } catch {}
           };
+          // The calculated promissory-note value must populate the note, check,
+          // collateral total, and mortgage total just as it does in Morabaha.
+          const requiredAmount = fields.find((field) => field.getAttribute("data-qard-field") === "noteTotalAmount")?.textContent?.trim() || "";
+          if (requiredAmount && requiredAmount !== "0") {
+            ["noteTotalAmount", "collateralValue", "pledgedValue", "checks", "promissoryNotes"].forEach((key) => {
+              const field = fields.find((item) => item.getAttribute("data-qard-field") === key);
+              if (field) field.textContent = requiredAmount;
+            });
+            persist();
+          }
           fields.forEach((field) => field.addEventListener("input", persist));
         })();
       </script>`
