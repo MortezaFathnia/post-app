@@ -1282,6 +1282,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         (() => {
           const storageKey = "morabaha-collateral-" + ${JSON.stringify(contract.id)};
           const fields = Array.from(document.querySelectorAll("[data-morabaha-collateral-field]"));
+          const requiredAmount = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "promissoryNotes")?.textContent || "";
           try {
             const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
             fields.forEach((field) => {
@@ -1294,8 +1295,16 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             fields.forEach((field) => {
               values[field.getAttribute("data-morabaha-collateral-field")] = field.textContent || "";
             });
+            values.__requiredAmount = requiredAmount;
             try { localStorage.setItem(storageKey, JSON.stringify(values)); } catch {}
           };
+          if (requiredAmount && saved.__requiredAmount !== requiredAmount) {
+            const promissoryNotesField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "promissoryNotes");
+            if (promissoryNotesField) promissoryNotesField.textContent = requiredAmount;
+            const checksField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "checks");
+            if (checksField) checksField.textContent = requiredAmount;
+            persist();
+          }
           fields.forEach((field) => field.addEventListener("input", persist));
         })();
       </script>`
@@ -1305,6 +1314,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         (() => {
           const storageKey = "credit-card-collateral-" + ${JSON.stringify(contract.id)};
           const fields = Array.from(document.querySelectorAll("[data-credit-collateral-field]"));
+          const requiredAmount = fields.find((field) => field.getAttribute("data-credit-collateral-field") === "noteAmount")?.textContent || "";
           try {
             const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
             fields.forEach((field) => {
@@ -1317,8 +1327,16 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             fields.forEach((field) => {
               values[field.getAttribute("data-credit-collateral-field")] = field.textContent || "";
             });
+            values.__requiredAmount = requiredAmount;
             try { localStorage.setItem(storageKey, JSON.stringify(values)); } catch {}
           };
+          if (requiredAmount && saved.__requiredAmount !== requiredAmount) {
+            const noteAmountField = fields.find((field) => field.getAttribute("data-credit-collateral-field") === "noteAmount");
+            if (noteAmountField) noteAmountField.textContent = requiredAmount;
+            const checksField = fields.find((field) => field.getAttribute("data-credit-collateral-field") === "checks");
+            if (checksField) checksField.textContent = requiredAmount;
+            persist();
+          }
           fields.forEach((field) => field.addEventListener("input", persist));
         })();
       </script>`
