@@ -1252,8 +1252,31 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         })();
       </script>`
     : "";
+  const creditCardCollateralEditorScript = template === "contract" && effectiveContractType === "CREDIT_CARD"
+    ? `<script id="credit-card-collateral-editor">
+        (() => {
+          const storageKey = "credit-card-collateral-" + ${JSON.stringify(contract.id)};
+          const fields = Array.from(document.querySelectorAll("[data-credit-collateral-field]"));
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            fields.forEach((field) => {
+              const key = field.getAttribute("data-credit-collateral-field");
+              if (Object.prototype.hasOwnProperty.call(saved, key)) field.textContent = saved[key];
+            });
+          } catch {}
+          const persist = () => {
+            const values = {};
+            fields.forEach((field) => {
+              values[field.getAttribute("data-credit-collateral-field")] = field.textContent || "";
+            });
+            try { localStorage.setItem(storageKey, JSON.stringify(values)); } catch {}
+          };
+          fields.forEach((field) => field.addEventListener("input", persist));
+        })();
+      </script>`
+    : "";
   const finalHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
-    ? generatedHtml.replace(/<\/body\s*>/i, `${qardCollateralEditorScript}${paginationScript}${pdfDownloadScript}</body>`)
+    ? generatedHtml.replace(/<\/body\s*>/i, `${qardCollateralEditorScript}${creditCardCollateralEditorScript}${paginationScript}${pdfDownloadScript}</body>`)
     : /<\/body\s*>/i.test(generatedHtml)
       ? generatedHtml.replace(/<\/body\s*>/i, `${persianDigitsScript}${pdfDownloadScript}</body>`)
       : generatedHtml;
