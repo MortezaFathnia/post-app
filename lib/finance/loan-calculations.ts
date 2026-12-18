@@ -167,7 +167,10 @@ export function numberToPersianWords(value: unknown): string {
       if (units) parts.push(PERSIAN_NUMBER_UNITS[units]);
     }
     const scale = scales[groups.length] || "";
-    groups.unshift([...parts, scale].filter(Boolean).join(" و "));
+    const groupWords = parts.join(" و ");
+    // Persian scale names follow the number without an extra conjunction:
+    // "یک میلیارد", not "یک و میلیارد".
+    groups.unshift(scale ? `${groupWords} ${scale}` : groupWords);
   }
   return groups.filter(Boolean).join(" و ");
 }
