@@ -40,7 +40,7 @@ async function waitForDocument(page: Page, origin: string) {
     );
   }, undefined, { timeout: 90000 });
 
-  const html = await preview.locator("html").evaluate((element) => element.outerHTML.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, ""));
+  const html = await preview.locator("html").evaluate((element) => element.outerHTML.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ""));
   const renderPage = await page.context().newPage();
   await renderPage.setContent("<!doctype html>" + html.replace("<head>", `<head><base href="${origin}/">`), { waitUntil: "networkidle", timeout: 90000 });
   await renderPage.waitForFunction(() => {
