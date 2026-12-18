@@ -1926,3 +1926,28 @@ body.template-interest-free-loan-contract .qard-write-line[contenteditable="true
     box-shadow: none;
   }
 }
+
+
+/* Editable collateral details in credit-card contract preview. */
+body.template-credit-card-contract .credit-collateral-editable[contenteditable="true"] {
+  cursor: text;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 7mm;
+}
+body.template-credit-card-contract .credit-collateral-editable[contenteditable="true"]:focus {
+  background: #fff8d8;
+  box-shadow: 0 0 0 1px #b58b22;
+  border-radius: 1px;
+}
+body.template-credit-card-contract .write-in-area.credit-collateral-editable[contenteditable="true"] {
+  min-height: 15mm;
+  width: 100%;
+}
+@media print {
+  body.template-credit-card-contract .credit-collateral-editable[contenteditable="true"]:focus {
+    background: transparent;
+    box-shadow: none;
+  }
+}
