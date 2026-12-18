@@ -46,6 +46,7 @@ export default function LoanInstallmentCalculatorPage() {
   const [annualRate, setAnnualRate] = useState("23");
   const [months, setMonths] = useState("36");
   const [durationDays, setDurationDays] = useState("365");
+  const [dueDurationUnit, setDueDurationUnit] = useState<"day" | "month">("day");
   const [calculated, setCalculated] = useState(true);
 
   const result = useMemo(() => {
@@ -57,7 +58,9 @@ export default function LoanInstallmentCalculatorPage() {
     let installment = 0;
     let totalInterest = 0;
     if (mode === "due") {
-      const days = Math.max(0, numberValue(durationDays, 0));
+      const enteredDuration = Math.max(0, numberValue(durationDays, 0));
+      // The due-date Excel sheet calculates in days; use a 30-day banking month.
+      const days = dueDurationUnit === "month" ? enteredDuration * 30 : enteredDuration;
       totalInterest = calculateMorabahaProfit(principal, rate, days);
       installment = totalInterest;
     } else if (mode === "qard") {
@@ -110,9 +113,12 @@ export default function LoanInstallmentCalculatorPage() {
       principal,
       count,
     };
-  }, [amount, annualRate, months, durationDays, mode]);
+  }, [amount, annualRate, months, durationDays, dueDurationUnit, mode]);
 
-  const valid = result.principal > 0 && (mode === "due" ? numberValue(durationDays, 0) > 0 : result.count > 0);
+  const dueDurationInDays = dueDurationUnit === "month"
+    ? numberValue(durationDays, 0) * 30
+    : numberValue(durationDays, 0);
+  const valid = result.principal > 0 && (mode === "due" ? dueDurationInDays > 0 : result.count > 0);
 
   return (
     <div dir="rtl" className="space-y-6">
@@ -149,15 +155,22 @@ export default function LoanInstallmentCalculatorPage() {
               <span className="mt-1 block text-xs text-slate-400">{mode === "qard" ? "کارمزد پیش‌فرض را می‌توانید روی ۴ درصد قرار دهید." : "برای مثال نرخ سود ۲۳ درصد را وارد کنید."}</span>
             </label>
             {mode === "due" ? (
-              <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-slate-700">مدت تسهیلات (روز)</span>
-                <input type="text" inputMode="numeric" value={durationDays} onChange={(event) => { setDurationDays(event.target.value); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {[30, 60, 90, 180, 270, 365].map((value) => (
-                    <button key={value} type="button" onClick={() => { setDurationDays(String(value)); setCalculated(false); }} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">{value.toLocaleString("fa-IR")} روز</button>
-                  ))}
+              <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+                  <button type="button" onClick={() => { setDueDurationUnit("day"); setDurationDays("90"); setCalculated(false); }} className={`rounded-lg px-3 py-2 text-sm font-bold transition ${dueDurationUnit === "day" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>روز</button>
+                  <button type="button" onClick={() => { setDueDurationUnit("month"); setDurationDays("3"); setCalculated(false); }} className={`rounded-lg px-3 py-2 text-sm font-bold transition ${dueDurationUnit === "month" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>ماه</button>
                 </div>
-              </label>
+                <label className="block">
+                  <span className="mb-2 block text-sm font-semibold text-slate-700">مدت تسهیلات ({dueDurationUnit === "month" ? "ماه" : "روز"})</span>
+                  <input type="text" inputMode="numeric" value={durationDays} onChange={(event) => { setDurationDays(event.target.value); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
+                  <span className="mt-1 block text-xs text-slate-400">{dueDurationUnit === "month" ? "هر ماه معادل ۳۰ روز در فرمول اکسل محاسبه می‌شود." : "مدت مستقیماً بر حسب روز در فرمول اکسل استفاده می‌شود."}</span>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {(dueDurationUnit === "month" ? [1, 2, 3, 6, 9, 12] : [30, 60, 90, 180, 270, 365]).map((value) => (
+                      <button key={value} type="button" onClick={() => { setDurationDays(String(value)); setCalculated(false); }} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">{value.toLocaleString("fa-IR")} {dueDurationUnit === "month" ? "ماه" : "روز"}</button>
+                    ))}
+                  </div>
+                </label>
+              </div>
             ) : (
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-slate-700">تعداد اقساط (ماه)</span>
@@ -179,7 +192,7 @@ export default function LoanInstallmentCalculatorPage() {
           <div className="rounded-2xl bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white shadow-sm">
             <p className="text-sm font-medium text-blue-100">{mode === "due" ? "سود تسهیلات" : "مبلغ هر قسط"}</p>
             <p className="mt-3 text-3xl font-extrabold tabular-nums">{valid && calculated ? money(result.installment) : "—"}</p>
-            <p className="mt-2 text-xs text-blue-100">تومان · {mode === "due" ? `${numberValue(durationDays, 0).toLocaleString("fa-IR")} روز` : `${result.count.toLocaleString("fa-IR")} قسط`}</p>
+            <p className="mt-2 text-xs text-blue-100">تومان · {mode === "due" ? `${numberValue(durationDays, 0).toLocaleString("fa-IR")} ${dueDurationUnit === "month" ? "ماه" : "روز"}` : `${result.count.toLocaleString("fa-IR")} قسط`}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -215,7 +228,7 @@ export default function LoanInstallmentCalculatorPage() {
               <p className="mt-2">در این برآورد، کارمزد کل قرض‌الحسنه با فرمول مبلغ وام × نرخ سالانه × (تعداد اقساط + ۱) ÷ ۲۴۰۰ محاسبه و بین اقساط تقسیم می‌شود.</p>
             ) : (
               <div className="mt-2 space-y-2">
-                <p>سود تسهیلات سررسیدی بر اساس اصل مبلغ، نرخ سالانه و مدت تسهیلات به روز محاسبه می‌شود.</p>
+                <p>سود تسهیلات سررسیدی بر اساس اصل مبلغ، نرخ سالانه و مدت قرارداد محاسبه می‌شود. در حالت ماه، هر ماه ۳۰ روز در نظر گرفته می‌شود.</p>
                 <p dir="ltr" className="rounded-lg bg-slate-50 p-3 text-center font-semibold text-slate-800">سود = (اصل مبلغ × نرخ × مدت به روز) ÷ ۳۶۵۰۰</p>
               </div>
             )}
