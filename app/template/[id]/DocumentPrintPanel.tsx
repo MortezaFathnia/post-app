@@ -75,7 +75,7 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
     setError("");
     setPrintProgress("");
     printWindow.document.open();
-    printWindow.document.write("<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><title>چاپ اسناد قرارداد</title><style>@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;background:#fff}.print-document{position:relative;width:210mm;min-height:297mm;margin:0 auto;background:#fff}.print-loading{padding:32px;text-align:center;font-family:Tahoma,Arial,sans-serif}@media print{.print-document{margin:0!important}}</style></head><body><p class='print-loading'>در حال آماده‌سازی سند اول…</p></body></html>");
+    printWindow.document.write("<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><title>چاپ اسناد قرارداد</title><style>@page{size:A4 portrait;margin:0}html,body{width:210mm;height:297mm;margin:0;padding:0;background:#fff}.print-document{position:relative;box-sizing:border-box;width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;margin:0 auto;background:#fff;overflow:hidden;break-after:page;page-break-after:always}.print-document:last-child{break-after:auto;page-break-after:auto}.print-fit-content{transform-origin:top right;width:max-content;max-width:none}@media print{html,body{width:210mm;height:297mm}.print-document{margin:0!important}}</style></head><body><p class='print-loading'>در حال آماده‌سازی سند اول…</p></body></html>");
     printWindow.document.close();
 
     let frame: HTMLIFrameElement | null = null;
@@ -107,7 +107,10 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
 
         const section = output.createElement("section");
         section.className = `print-document ${preview.body.className || ""}`.trim();
-        section.innerHTML = preview.body.innerHTML;
+        const fitContent = output.createElement("div");
+        fitContent.className = "print-fit-content";
+        fitContent.innerHTML = preview.body.innerHTML;
+        section.appendChild(fitContent);
         output.body.appendChild(section);
 
         // Wait for this document's images, fonts, and layout before sending it to print.
@@ -118,6 +121,19 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
           }),
         ));
         if (output.fonts?.ready) await output.fonts.ready;
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+
+        // Scale the complete document content down, when necessary, so it stays
+        // inside exactly one A4 sheet instead of spilling onto another page.
+        const page = output.querySelector<HTMLElement>(".print-document");
+        const content = output.querySelector<HTMLElement>(".print-fit-content");
+        if (page && content) {
+          content.style.transform = "none";
+          const contentWidth = Math.max(content.scrollWidth, content.getBoundingClientRect().width, 1);
+          const contentHeight = Math.max(content.scrollHeight, content.getBoundingClientRect().height, 1);
+          const scale = Math.min(1, page.clientWidth / contentWidth, page.clientHeight / contentHeight);
+          content.style.transform = `scale(${scale})`;
+        }
         await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 
         setPrintProgress(`در حال چاپ سند ${index + 1} از ${selectedDocuments.length}: ${item.title} — پس از پایان پنجره چاپ، سند بعدی آماده می‌شود.`);
