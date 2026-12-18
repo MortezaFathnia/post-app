@@ -80,14 +80,22 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
       body{direction:rtl}
       .print-document{display:block;width:210mm;margin:0;padding:0;background:#fff}
       .print-document+.print-document{break-before:page;page-break-before:always}
-      .print-document .a4-page,.print-document .page,.print-document .morabaha-commitment-page{
+      /* Keep each generated contract A4 sheet in sequence without clipping its content. */
+      .print-document .a4-page{
         box-sizing:border-box;width:210mm!important;height:297mm!important;min-height:297mm!important;
-        max-height:297mm!important;margin:0!important;overflow:hidden!important;
+        max-height:none!important;margin:0!important;overflow:visible!important;
         break-after:page;page-break-after:always;box-shadow:none!important;
       }
-      .print-document .a4-page:last-child,.print-document .page:last-child,.print-document .morabaha-commitment-page:last-child{
-        break-after:auto;page-break-after:auto
+      .print-document .a4-page-content{min-height:0!important;height:auto!important;overflow:visible!important}
+      .print-document .a4-page:last-child{break-after:auto;page-break-after:auto}
+      /* Other templates may naturally span multiple A4 sheets; never force them into one clipped sheet. */
+      .print-document .page,.print-document .morabaha-commitment-page{
+        box-sizing:border-box;width:210mm!important;min-height:297mm!important;height:auto!important;
+        max-height:none!important;margin:0!important;overflow:visible!important;box-shadow:none!important;
       }
+      .print-document .page{break-after:auto;page-break-after:auto}
+      .print-document .morabaha-commitment-page{break-after:page;page-break-after:always}
+      .print-document .morabaha-commitment-page:last-child{break-after:auto;page-break-after:auto}
       .print-loading{padding:32px;text-align:center;font-family:Tahoma,Arial,sans-serif}
       @media print{html,body{width:210mm}.print-document{width:210mm}}
     </style></head><body><p class="print-loading">در حال بارگذاری همه اسناد…</p></body></html>`);
