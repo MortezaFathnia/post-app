@@ -694,7 +694,10 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       : calculateEqualInstallment(
           cardCreditLimitNumber / 10,
           cardInterestRateNumber,
-          creditCardTemplateData.repaymentMonths,
+          contract.contractDuration
+            || archiveRawData["مدت بازپرداخت تسهیلات"]
+            || archiveRawData["مدت بازپرداخت"]
+            || "9",
         ).totalRepayment
     : 0;
   const requiredPromissoryNoteAmount = effectiveContractType === "MORABAHA"
