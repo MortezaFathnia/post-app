@@ -362,6 +362,13 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const calculatedFirstInstallmentDate = isMaturityLoan
     ? calculatedFinalMaturityDate
     : sumDatesJalali(uploadDateJalali, firstPaymentInterval);
+  // If a Qard al-Hasan contract has no valid saved first-installment date,
+  // use one month after the contract upload date instead of displaying the stored zero.
+  const storedQardFirstInstallmentDate = String(contract.firstQardInstallmentDate ?? "").trim();
+  const qardFirstInstallmentDate = storedQardFirstInstallmentDate
+    && normalizeDigits(storedQardFirstInstallmentDate) !== "0"
+    ? storedQardFirstInstallmentDate
+    : sumDatesJalali(uploadDateJalali, "1");
   const contractDurationDisplay = String(maturityDuration ?? "").trim()
     ? `${String(maturityDuration).trim().replace(/\s*(ماه|ماه شمسی)\s*$/u, "")} ماه`
     : "";
@@ -558,7 +565,11 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     installmentInterval: contract.installmentInterval || archiveRawData["فاصله اقساط"] || archiveRawData["فاصله اقساط مبادله ای"] || "یک ماه",
     firstInstallmentDate: isMaturityLoan
       ? calculatedFirstInstallmentDate || baseTemplateData.firstInstallmentDate || ""
-      : contract.firstQardInstallmentDate || calculatedFirstInstallmentDate || baseTemplateData.firstInstallmentDate || "",
+      : effectiveContractType === "INTEREST_FREE_LOAN"
+        ? qardFirstInstallmentDate || calculatedFirstInstallmentDate || baseTemplateData.firstInstallmentDate || ""
+        : (storedQardFirstInstallmentDate && normalizeDigits(storedQardFirstInstallmentDate) !== "0"
+          ? storedQardFirstInstallmentDate
+          : calculatedFirstInstallmentDate || baseTemplateData.firstInstallmentDate || ""),
     loanAmountWords: contract.salePriceWords || archiveRawData["مبلغ به حروف"] || "",
     collateralType: contract.collateralType || archiveRawData["نوع وثیقه"] || "",
     collateralDescription: contract.collateralDescription || archiveRawData["مشخصات وثیقه"] || "",
