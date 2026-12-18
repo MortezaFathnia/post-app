@@ -524,17 +524,37 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       ? formatLoanAmount(maturityPayableAmount)
       : contract.payableAmount || contract.salePrice || archiveRawData["مبلغ قابل پرداخت"] || "",
     article3Title: isMaturityLoan ? "ماده 3-" : "ماده -3",
-    salePrice: isMaturityLoan ? formatLoanAmount(maturitySalePrice) : baseTemplateData.salePrice || "",
-    salePriceWords: isMaturityLoan ? numberToPersianWords(maturitySalePrice) : baseTemplateData.salePriceWords || "",
-    purchasePrice: isMaturityLoan ? formatLoanAmount(maturityPrincipal) : baseTemplateData.purchasePrice || "",
-    purchasePriceWords: isMaturityLoan ? numberToPersianWords(maturityPrincipal) : baseTemplateData.purchasePriceWords || "",
-    profitAmount: isMaturityLoan ? formatLoanAmount(maturityProfit) : baseTemplateData.profitAmount || "",
-    profitAmountWords: isMaturityLoan ? numberToPersianWords(maturityProfit) : baseTemplateData.profitAmountWords || "",
-    interestRate: isMaturityLoan ? maturityRate : baseTemplateData.interestRate || "",
-    prepayment: isMaturityLoan ? formatLoanAmount(maturityPrepayment) : baseTemplateData.prepayment || "",
-    prepaymentWords: isMaturityLoan ? numberToPersianWords(maturityPrepayment) : baseTemplateData.prepaymentWords || "",
-    payableAmount: isMaturityLoan ? formatLoanAmount(maturityPayableAmount) : baseTemplateData.payableAmount || "",
-    payableAmountWords: isMaturityLoan ? numberToPersianWords(maturityPayableAmount) : baseTemplateData.payableAmountWords || "",
+    salePrice: isMaturityLoan
+      ? formatLoanAmount(maturitySalePrice)
+      : installmentSalePrice > 0 ? formatLoanAmount(installmentSalePrice) : baseTemplateData.salePrice || "",
+    salePriceWords: isMaturityLoan
+      ? numberToPersianWords(maturitySalePrice)
+      : installmentSalePrice > 0 ? numberToPersianWords(installmentSalePrice) : baseTemplateData.salePriceWords || "",
+    purchasePrice: isMaturityLoan
+      ? formatLoanAmount(maturityPrincipal)
+      : parseLoanNumber(installmentPrincipal) > 0 ? formatLoanAmount(parseLoanNumber(installmentPrincipal)) : baseTemplateData.purchasePrice || "",
+    purchasePriceWords: isMaturityLoan
+      ? numberToPersianWords(maturityPrincipal)
+      : parseLoanNumber(installmentPrincipal) > 0 ? numberToPersianWords(parseLoanNumber(installmentPrincipal)) : baseTemplateData.purchasePriceWords || "",
+    profitAmount: isMaturityLoan
+      ? formatLoanAmount(maturityProfit)
+      : installmentCalculation && installmentCalculation.totalInterest > 0 ? formatLoanAmount(installmentCalculation.totalInterest) : baseTemplateData.profitAmount || "",
+    profitAmountWords: isMaturityLoan
+      ? numberToPersianWords(maturityProfit)
+      : installmentCalculation && installmentCalculation.totalInterest > 0 ? numberToPersianWords(installmentCalculation.totalInterest) : baseTemplateData.profitAmountWords || "",
+    interestRate: isMaturityLoan ? maturityRate : installmentRate,
+    prepayment: isMaturityLoan
+      ? formatLoanAmount(maturityPrepayment)
+      : formatLoanAmount(installmentPrepayment),
+    prepaymentWords: isMaturityLoan
+      ? numberToPersianWords(maturityPrepayment)
+      : numberToPersianWords(installmentPrepayment),
+    payableAmount: isMaturityLoan
+      ? formatLoanAmount(maturityPayableAmount)
+      : installmentSalePrice > 0 ? formatLoanAmount(installmentPayableAmount) : baseTemplateData.payableAmount || "",
+    payableAmountWords: isMaturityLoan
+      ? numberToPersianWords(maturityPayableAmount)
+      : installmentSalePrice > 0 ? numberToPersianWords(installmentPayableAmount) : baseTemplateData.payableAmountWords || "",
     installmentCount: isMaturityLoan
       ? (contract.installmentCount || archiveRawData["تعداد اقساط"] || "1")
       : baseTemplateData.installmentCount,
@@ -675,15 +695,48 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     copyCount: archiveRawData["تعداد نسخه"] || "3",
   } : {};
 
-  // The Morabaha contract's purchase price is the loan principal (P).
-  // Use the archive approved amount / payable amount only when purchasePrice is absent.
-  const installmentPrincipal =
-    templateData.purchasePrice || templateData.approvedAmount || templateData.payableAmount;
-  const installmentRate = templateData.interestRate;
-  const installmentCount = templateData.installmentCount || templateData.contractDuration || templateData.duration;
+  // For installment Morabaha, Article 3 is calculated from the original principal
+  // using the same equal-installment formula as the loan calculator page.
+  const installmentPrincipal = approvalValue(
+    contract.purchasePrice,
+    contract.facilityAmount,
+    latestArchiveRecord?.approvedAmount,
+    archiveRawData["مبلغ اصل تسهیلات"],
+    archiveRawData["مبلغ تسهیلات"],
+    archiveRawData["مبلغ خرید نقدی"],
+    templateData.purchasePrice,
+    templateData.approvedAmount,
+  );
+  const installmentRate = approvalValue(
+    contract.interestRate,
+    archiveRawData["نرخ سود تسهیلات"],
+    archiveRawData["نرخ سود"],
+    templateData.interestRate,
+    "23",
+  );
+  const installmentCount = approvalValue(
+    contract.installmentCount,
+    latestArchiveRecord?.installmentCount,
+    archiveRawData["تعداد اقساط"],
+    templateData.installmentCount,
+    "1",
+  );
   const installmentCalculation = effectiveContractType === "MORABAHA" && isInstallmentLoan
     ? calculateEqualInstallment(installmentPrincipal, installmentRate, installmentCount)
     : null;
+  const installmentPrepayment = parseLoanNumber(
+    contract.prepaymentAmount
+    || contract.prepayment
+    || archiveRawData["مبلغ پیش‌دریافت"]
+    || archiveRawData["پیش‌دریافت"]
+    || archiveRawData["پیش دریافت(سهم20%مشتری)"]
+    || archiveRawData["پیش پرداخت مشتری"]
+    || 0,
+  );
+  const installmentSalePrice = installmentCalculation && installmentCalculation.totalRepayment > 0
+    ? installmentCalculation.totalRepayment
+    : 0;
+  const installmentPayableAmount = Math.max(0, installmentSalePrice - installmentPrepayment);
   // Collateral promissory-note/check amounts use the shared calculator helper.
   // Contract collateral amounts are stored/displayed in rial; the helper accepts toman.
   const morabahaRepaymentRial = installmentCalculation?.totalRepayment
