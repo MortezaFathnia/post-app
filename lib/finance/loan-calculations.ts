@@ -71,6 +71,22 @@ export function formatLoanAmount(value: number): string {
  * The input is the total amount in toman; the returned amount is in rial.
  * It applies a 1.3 multiplier and rounds upward to two significant digits.
  */
+/**
+ * Calculates guarantee-letter commission using the uploaded workbook rule.
+ * All monetary inputs and the returned fee are in rial; the workbook rate is 2.25%.
+ */
+export function calculateGuaranteeFee(
+  guaranteeAmountValue: unknown,
+  durationDaysValue: unknown,
+  cashDepositValue: unknown = 0,
+): number {
+  const guaranteeAmount = Math.max(0, parseLoanNumber(guaranteeAmountValue));
+  const durationDays = Math.max(0, parseLoanNumber(durationDaysValue));
+  const cashDeposit = Math.max(0, parseLoanNumber(cashDepositValue));
+  const netGuaranteeAmount = Math.max(0, guaranteeAmount - cashDeposit);
+  return (netGuaranteeAmount * durationDays * 2.25) / 36500;
+}
+
 export function calculatePromissoryNoteRequired(totalAmountTomanValue: unknown): number {
   const totalAmountToman = Math.max(0, parseLoanNumber(totalAmountTomanValue));
   const amountRial = Math.round(totalAmountToman * 10 * 1.3);
