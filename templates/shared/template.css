@@ -1239,29 +1239,29 @@ body.template-debt-discounting-contract .document {
 
 body.template-debt-discounting-contract .header {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-areas: "meta bismillah logo" "stamp title logo";
-  align-items: start;
-  min-height: 42mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
   margin: 0 0 3mm;
   padding: 0 0 2mm;
   border-bottom: 0;
 }
 
 body.template-debt-discounting-contract .bismillah {
-  grid-area: bismillah;
   margin: 0;
+  padding-top: 0;
   text-align: center;
-  font-size: 9pt;
-  font-weight: 700;
+  font-size: 10pt;
+  font-weight: 800;
+  line-height: 1.8;
 }
 
 body.template-debt-discounting-contract .logo-container {
-  grid-area: logo;
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  padding-top: 2mm;
 }
 
 body.template-debt-discounting-contract .logo {
@@ -1272,11 +1272,12 @@ body.template-debt-discounting-contract .logo {
 }
 
 body.template-debt-discounting-contract .meta {
-  grid-area: meta;
-  justify-self: start;
-  padding-top: 8mm;
+  align-items: flex-start;
+  align-self: flex-start;
+  margin: 0;
   font-size: 9pt;
-  line-height: 2;
+  font-weight: 700;
+  line-height: 1.8;
   white-space: nowrap;
 }
 
@@ -1285,10 +1286,9 @@ body.template-debt-discounting-contract .meta p {
 }
 
 body.template-debt-discounting-contract .title-container {
-  grid-area: title;
   position: relative;
-  min-height: 22mm;
-  padding-top: 4mm;
+  min-height: 24mm;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1303,21 +1303,20 @@ body.template-debt-discounting-contract .title-container h1 {
 }
 
 body.template-debt-discounting-contract .stamp {
-  grid-area: stamp;
   position: absolute;
-  top: 20mm;
+  top: 0;
   left: 0;
-  width: 23mm;
+  width: 22mm;
   height: 27mm;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2mm;
   border: 1px solid #111;
-  font-size: 8.5pt;
+  font-size: 9pt;
   font-weight: 700;
   text-align: center;
-  line-height: 2;
+  line-height: 1.8;
 }
 
 body.template-debt-discounting-contract .contract-info,
