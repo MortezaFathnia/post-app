@@ -1904,3 +1904,25 @@ body.template-interest-free-loan-contract .qard-collateral-categories .qard-coll
   min-height: 11mm;
 }
 
+
+
+/* Editable collateral values in the interest-free-loan contract preview. */
+body.template-interest-free-loan-contract .qard-write-line[contenteditable="true"] {
+  cursor: text;
+  outline: none;
+  border-bottom: 1px dotted #333;
+  min-height: 7mm;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body.template-interest-free-loan-contract .qard-write-line[contenteditable="true"]:focus {
+  background: #fff8d8;
+  box-shadow: 0 0 0 1px #b58b22;
+  border-radius: 1px;
+}
+@media print {
+  body.template-interest-free-loan-contract .qard-write-line[contenteditable="true"]:focus {
+    background: transparent;
+    box-shadow: none;
+  }
+}
