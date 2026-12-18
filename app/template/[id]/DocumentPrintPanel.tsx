@@ -19,7 +19,7 @@ function waitForFrame(frame: HTMLIFrameElement, timeoutMs = 30000): Promise<Docu
             || Boolean(document.querySelector("body.template-morabaha-contract .document"));
           const contractRoot = document.querySelector("body.template-morabaha-contract .document");
           const paginationFinished = !contractDocument
-            || (contractRoot?.dataset.paginated === "true"
+            || (contractRoot?.dataset.paginationStatus === "complete"
               && Boolean(contractRoot.querySelector(".a4-page"))
               && !contractRoot.querySelector(".a4-page-builder-pending"));
           if (paginationFinished) {
@@ -40,6 +40,33 @@ function waitForFrame(frame: HTMLIFrameElement, timeoutMs = 30000): Promise<Docu
     frame.addEventListener("load", check, { once: true });
     check();
   });
+}
+
+
+async function waitForPageAssets(page: Element): Promise<void> {
+  const images = Array.from(page.querySelectorAll("img"));
+  await Promise.all(images.map((image) => {
+    if (image.complete) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      image.addEventListener("load", () => resolve(), { once: true });
+      image.addEventListener("error", () => resolve(), { once: true });
+    });
+  }));
+  if (page.ownerDocument.fonts?.ready) await page.ownerDocument.fonts.ready;
+  await new Promise<void>((resolve) => requestAnimationFrame(() =>
+    requestAnimationFrame(() => resolve()),
+  ));
+}
+
+async function waitForPagesSequentially(document: Document): Promise<void> {
+  const pages = Array.from(document.querySelectorAll(
+    ".a4-page, .page, .morabaha-commitment-page",
+  ));
+  // Each page gets an independent promise; do not begin the next page until
+  // the current page has completed its image/font/layout work.
+  for (const page of pages) {
+    await waitForPageAssets(page);
+  }
 }
 
 function scopedStyles(document: Document): string {
@@ -131,6 +158,7 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
         window.document.body.appendChild(frame);
 
         const preview = await waitForFrame(frame);
+        await waitForPagesSequentially(preview);
         prepared.push({ html: preview.body.innerHTML, styles: scopedStyles(preview), bodyClass: preview.body.className || "" });
         setPrintProgress(`بارگذاری سند ${index + 1} از ${selectedDocuments.length} انجام شد.`);
       }
