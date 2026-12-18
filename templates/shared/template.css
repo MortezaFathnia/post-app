@@ -1020,69 +1020,73 @@ body.template-credit-card-contract .document {
 
 body.template-credit-card-contract .header {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-areas: "meta bismillah empty" "title logo stamp";
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  min-height: 39mm;
+  min-height: 0;
   margin: 0 0 3mm;
   padding: 0 0 2mm;
-  border-bottom: 1px solid #333;
+  border-bottom: 0;
 }
 
 body.template-credit-card-contract .bismillah {
-  grid-area: bismillah;
   margin: 0;
+  padding-top: 0;
   text-align: center;
   font-size: 10pt;
+  font-weight: 800;
+  line-height: 1.8;
 }
 
 body.template-credit-card-contract .logo-container {
-  grid-area: logo;
+  display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding-top: 2mm;
 }
 
 body.template-credit-card-contract .logo {
   display: block;
-  width: 25mm;
-  height: 25mm;
+  width: 29mm;
+  height: 29mm;
   object-fit: contain;
 }
 
 body.template-credit-card-contract .meta {
-  grid-area: meta;
-  justify-self: start;
   align-items: flex-start;
+  align-self: flex-start;
   margin: 0;
-  padding-top: 4mm;
   font-size: 9pt;
-  line-height: 2;
+  font-weight: 700;
+  line-height: 1.8;
   white-space: nowrap;
 }
 
+body.template-credit-card-contract .meta p { margin: 0; }
+
 body.template-credit-card-contract .title-container {
-  grid-area: title;
-  min-height: 22mm;
+  position: relative;
+  min-height: 24mm;
+  width: 100%;
+  display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
+  text-align: center;
 }
 
 body.template-credit-card-contract .title-container h1 {
   margin: 0;
   font-size: 12pt;
-  line-height: 1.8;
   font-weight: 900;
-  text-align: center;
+  line-height: 1.8;
 }
 
 body.template-credit-card-contract .stamp {
-  grid-area: stamp;
   position: absolute;
-  top: 13mm;
-  left: 2mm;
-  width: 19mm;
-  min-height: 24mm;
+  top: 0;
+  left: 0;
+  width: 22mm;
+  height: 27mm;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1091,6 +1095,7 @@ body.template-credit-card-contract .stamp {
   font-size: 9pt;
   font-weight: 700;
   text-align: center;
+  line-height: 1.8;
 }
 
 body.template-credit-card-contract .contract-info,
