@@ -66,6 +66,21 @@ export function formatLoanAmount(value: number): string {
   return new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(Math.round(value));
 }
 
+/**
+ * Calculates the required promissory-note amount using the Excel workbook rule.
+ * The input is the total amount in toman; the returned amount is in rial.
+ * It applies a 1.3 multiplier and rounds upward to two significant digits.
+ */
+export function calculatePromissoryNoteRequired(totalAmountTomanValue: unknown): number {
+  const totalAmountToman = Math.max(0, parseLoanNumber(totalAmountTomanValue));
+  const amountRial = Math.round(totalAmountToman * 10 * 1.3);
+  if (amountRial <= 0) return 0;
+
+  const digitCount = String(Math.abs(amountRial)).length;
+  const roundingUnit = Math.pow(10, Math.max(0, digitCount - 2));
+  return Math.ceil(amountRial / roundingUnit) * roundingUnit;
+}
+
 
 /** Calculates simple interest using: principal × annual rate × days ÷ 365.
  * Rates may be supplied as 23 (percent) or 0.23 (decimal).
