@@ -1001,8 +1001,8 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       (() => {
         const buildPages = () => {
           const doc = document.querySelector("body.template-morabaha-contract .document");
-          if (!doc || doc.dataset.paginated === "true") return;
-          doc.dataset.paginated = "true";
+          if (!doc || doc.dataset.paginationStatus === "complete" || doc.dataset.paginationStatus === "building") return;
+          doc.dataset.paginationStatus = "building";
 
           const originalNodes = Array.from(doc.children);
           const signature = originalNodes.find((node) => node.classList.contains("signature-footer"));
@@ -1145,6 +1145,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           doc.querySelectorAll(".a4-page-number").forEach((element, index) => {
             element.textContent = (index + 1).toLocaleString("fa-IR");
           });
+
+          // Signal completion only after every A4 page has been created and numbered.
+          doc.dataset.paginationStatus = "complete";
         };
 
         const convertVisibleDigitsToPersian = () => {
