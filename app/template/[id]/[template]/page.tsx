@@ -1229,8 +1229,31 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         }
       })();
     </script>` : "";
+  const qardCollateralEditorScript = template === "contract" && effectiveContractType === "INTEREST_FREE_LOAN"
+    ? `<script id="qard-collateral-editor">
+        (() => {
+          const storageKey = "qard-collateral-" + ${JSON.stringify(contract.id)};
+          const fields = Array.from(document.querySelectorAll("[data-qard-field]"));
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            fields.forEach((field) => {
+              const key = field.getAttribute("data-qard-field");
+              if (Object.prototype.hasOwnProperty.call(saved, key)) field.textContent = saved[key];
+            });
+          } catch {}
+          const persist = () => {
+            const values = {};
+            fields.forEach((field) => {
+              values[field.getAttribute("data-qard-field")] = field.textContent || "";
+            });
+            try { localStorage.setItem(storageKey, JSON.stringify(values)); } catch {}
+          };
+          fields.forEach((field) => field.addEventListener("input", persist));
+        })();
+      </script>`
+    : "";
   const finalHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
-    ? generatedHtml.replace(/<\/body\s*>/i, `${paginationScript}${pdfDownloadScript}</body>`)
+    ? generatedHtml.replace(/<\/body\s*>/i, `${qardCollateralEditorScript}${paginationScript}${pdfDownloadScript}</body>`)
     : /<\/body\s*>/i.test(generatedHtml)
       ? generatedHtml.replace(/<\/body\s*>/i, `${persianDigitsScript}${pdfDownloadScript}</body>`)
       : generatedHtml;
