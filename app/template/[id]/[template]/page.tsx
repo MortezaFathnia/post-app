@@ -1252,6 +1252,29 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         })();
       </script>`
     : "";
+  const morabahaCollateralEditorScript = template === "contract" && effectiveContractType === "MORABAHA"
+    ? `<script id="morabaha-collateral-editor">
+        (() => {
+          const storageKey = "morabaha-collateral-" + ${JSON.stringify(contract.id)};
+          const fields = Array.from(document.querySelectorAll("[data-morabaha-collateral-field]"));
+          try {
+            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            fields.forEach((field) => {
+              const key = field.getAttribute("data-morabaha-collateral-field");
+              if (Object.prototype.hasOwnProperty.call(saved, key)) field.textContent = saved[key];
+            });
+          } catch {}
+          const persist = () => {
+            const values = {};
+            fields.forEach((field) => {
+              values[field.getAttribute("data-morabaha-collateral-field")] = field.textContent || "";
+            });
+            try { localStorage.setItem(storageKey, JSON.stringify(values)); } catch {}
+          };
+          fields.forEach((field) => field.addEventListener("input", persist));
+        })();
+      </script>`
+    : "";
   const creditCardCollateralEditorScript = template === "contract" && effectiveContractType === "CREDIT_CARD"
     ? `<script id="credit-card-collateral-editor">
         (() => {
@@ -1276,7 +1299,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       </script>`
     : "";
   const finalHtml = template === "contract" && /<\/body\s*>/i.test(generatedHtml)
-    ? generatedHtml.replace(/<\/body\s*>/i, `${qardCollateralEditorScript}${creditCardCollateralEditorScript}${paginationScript}${pdfDownloadScript}</body>`)
+    ? generatedHtml.replace(/<\/body\s*>/i, `${qardCollateralEditorScript}${morabahaCollateralEditorScript}${creditCardCollateralEditorScript}${paginationScript}${pdfDownloadScript}</body>`)
     : /<\/body\s*>/i.test(generatedHtml)
       ? generatedHtml.replace(/<\/body\s*>/i, `${persianDigitsScript}${pdfDownloadScript}</body>`)
       : generatedHtml;
