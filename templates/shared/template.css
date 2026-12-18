@@ -1142,9 +1142,58 @@ body.template-credit-card-contract .check {
 
 body.template-credit-card-contract .loan-box {
   margin: 1.5mm 0;
-  padding: 1.5mm 2mm;
+  padding: 2mm 2.5mm;
   border: 1px solid #555;
   line-height: 1.7;
+}
+
+body.template-credit-card-contract .collateral-writing-area {
+  padding-top: 2mm;
+  padding-bottom: 2mm;
+}
+
+body.template-credit-card-contract .collateral-row {
+  min-height: 8mm;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0 1.5mm;
+  padding: 1mm 0;
+}
+
+body.template-credit-card-contract .collateral-row strong {
+  white-space: nowrap;
+}
+
+body.template-credit-card-contract .write-in-line {
+  display: inline-block;
+  flex: 1 1 28mm;
+  min-width: 24mm;
+  height: 6mm;
+  border-bottom: 1px dotted #333;
+}
+
+body.template-credit-card-contract .write-in-amount {
+  flex: 0 1 38mm;
+  min-width: 30mm;
+}
+
+body.template-credit-card-contract .collateral-notes {
+  display: block;
+  padding-top: 1.5mm;
+}
+
+body.template-credit-card-contract .write-in-area {
+  min-height: 15mm;
+  width: 100%;
+  margin-top: 1mm;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 6mm,
+    #777 6mm,
+    #777 6.15mm
+  );
 }
 
 body.template-credit-card-contract .side-text {
