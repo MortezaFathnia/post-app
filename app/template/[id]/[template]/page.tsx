@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { getContractTemplate } from "@/lib/templates/contract-templates";
 import { getTemplateData } from "@/lib/templates/template-data";
 import { getDaysBetweenJalaliDates, getTodayDateJalali, sumDatesJalali } from "@/lib/date/jalali";
-import { calculateDurationInDays, calculateEqualInstallment, calculateMorabahaProfit, formatLoanAmount, numberToPersianWords, parseLoanNumber } from "@/lib/finance/loan-calculations";
+import { calculateDurationInDays, calculateEqualInstallment, calculateMorabahaProfit, calculatePromissoryNoteRequired, formatLoanAmount, numberToPersianWords, parseLoanNumber } from "@/lib/finance/loan-calculations";
 
 import TemplateToolbar from "./TemplateToolbar";
 
@@ -684,6 +684,27 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const installmentCalculation = effectiveContractType === "MORABAHA" && isInstallmentLoan
     ? calculateEqualInstallment(installmentPrincipal, installmentRate, installmentCount)
     : null;
+  // Collateral promissory-note/check amounts use the shared calculator helper.
+  // Contract collateral amounts are stored/displayed in rial; the helper accepts toman.
+  const morabahaRepaymentRial = installmentCalculation?.totalRepayment
+    || parseLoanNumber(installmentPrincipal);
+  const cardRepaymentToman = cardCreditLimitNumber > 0
+    ? contract.loanType === "MATURITY"
+      ? cardCreditLimitNumber / 10
+      : calculateEqualInstallment(
+          cardCreditLimitNumber / 10,
+          cardInterestRateNumber,
+          creditCardTemplateData.repaymentMonths,
+        ).totalRepayment
+    : 0;
+  const requiredPromissoryNoteAmount = effectiveContractType === "MORABAHA"
+    ? calculatePromissoryNoteRequired(morabahaRepaymentRial / 10)
+    : effectiveContractType === "CREDIT_CARD"
+      ? calculatePromissoryNoteRequired(cardRepaymentToman)
+      : 0;
+  const requiredPromissoryNoteAmountDisplay = requiredPromissoryNoteAmount > 0
+    ? formatLoanAmount(requiredPromissoryNoteAmount)
+    : "0";
   const finalTemplateData = {
     ...templateData,
     ...creditCardTemplateData,
@@ -698,6 +719,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     totalInterest: installmentCalculation && installmentCalculation.totalInterest > 0
       ? formatLoanAmount(installmentCalculation.totalInterest)
       : templateData.totalInterest ?? "",
+    requiredPromissoryNoteAmount: requiredPromissoryNoteAmountDisplay,
   };
 
   let replacedHtml = replaceTemplate(templateHtml, finalTemplateData);
