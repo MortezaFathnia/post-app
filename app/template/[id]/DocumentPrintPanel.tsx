@@ -2,6 +2,9 @@
 
 import { useMemo, useState } from "react";
 
+type DocumentItem = { id: string; title: string; description?: string | null };
+type Props = { contractId: number; documents: DocumentItem[] };
+
 export default function DocumentPrintPanel({ contractId, documents }: Props) {
   const [selected, setSelected] = useState<string[]>([]);
   const [printing, setPrinting] = useState(false);
