@@ -95,7 +95,7 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
 
     const frames: HTMLIFrameElement[] = [];
     try {
-      const prepared: { html: string; styles: string }[] = [];
+      const prepared: { html: string; styles: string; bodyClass: string }[] = [];
       for (let index = 0; index < selectedDocuments.length; index += 1) {
         const item = selectedDocuments[index];
         setPrintProgress(`در حال بارگذاری سند ${index + 1} از ${selectedDocuments.length}: ${item.title}`);
@@ -112,7 +112,7 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
         window.document.body.appendChild(frame);
 
         const preview = await waitForFrame(frame);
-        prepared.push({ html: preview.body.innerHTML, styles: scopedStyles(preview) });
+        prepared.push({ html: preview.body.innerHTML, styles: scopedStyles(preview), bodyClass: preview.body.className || "" });
         setPrintProgress(`بارگذاری سند ${index + 1} از ${selectedDocuments.length} انجام شد.`);
       }
 
@@ -125,7 +125,7 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
         output.head.appendChild(style);
 
         const section = output.createElement("section");
-        section.className = "print-document";
+        section.className = `print-document ${item.bodyClass}`.trim();
         section.innerHTML = item.html;
         output.body.appendChild(section);
       });
