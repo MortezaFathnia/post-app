@@ -194,7 +194,8 @@ export default function DocumentPrintPanel({ contractId, documents }: Props) {
           {printing ? "در حال چاپ اسناد…" : `چاپ اسناد انتخاب‌شده (${new Intl.NumberFormat("fa-IR").format(selectedDocuments.length)})`}
         </button>
       </div>
-      {printProgress ? <p aria-live="polite" className="px-5 py-3 text-sm text-blue-700">{printProgress}</p> : null}\n      {error ? <p role="alert" className="px-5 py-3 text-sm text-red-600">{error}</p> : null}
+      {printProgress ? <p aria-live="polite" className="px-5 py-3 text-sm text-blue-700">{printProgress}</p> : null}
+      {error ? <p role="alert" className="px-5 py-3 text-sm text-red-600">{error}</p> : null}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px] text-right">
           <thead className="bg-white text-xs font-bold text-slate-500">
