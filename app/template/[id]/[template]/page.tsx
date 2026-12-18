@@ -1353,15 +1353,13 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             values.__requiredAmount = requiredAmount;
             try { localStorage.setItem(storageKey, JSON.stringify(values)); } catch {}
           };
-          if (requiredAmount && saved.__requiredAmount !== requiredAmount) {
-            const promissoryNotesField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "promissoryNotes");
-            if (promissoryNotesField) promissoryNotesField.textContent = requiredAmount;
-            const checksField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "checks");
-            if (checksField) checksField.textContent = requiredAmount;
-            const collateralValueField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "collateralValue");
-            if (collateralValueField) collateralValueField.textContent = requiredAmount;
-            const mortgageValueField = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "mortgageValue");
-            if (mortgageValueField) mortgageValueField.textContent = requiredAmount;
+          if (requiredAmount) {
+            // These four amounts must always match, even when an older localStorage
+            // entry already contains the current required amount marker.
+            ["promissoryNotes", "checks", "collateralValue", "mortgageValue"].forEach((key) => {
+              const field = fields.find((item) => item.getAttribute("data-morabaha-collateral-field") === key);
+              if (field) field.textContent = requiredAmount;
+            });
             persist();
           }
           fields.forEach((field) => field.addEventListener("input", persist));
