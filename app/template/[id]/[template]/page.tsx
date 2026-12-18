@@ -445,6 +445,49 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     return amount > 0 ? numberToPersianWords(amount) : "";
   };
 
+  // For installment Morabaha, Article 3 is calculated from the original principal
+  // using the same equal-installment formula as the loan calculator page.
+  const installmentPrincipal = approvalValue(
+    contract.purchasePrice,
+    contract.facilityAmount,
+    latestArchiveRecord?.approvedAmount,
+    archiveRawData["مبلغ اصل تسهیلات"],
+    archiveRawData["مبلغ تسهیلات"],
+    archiveRawData["مبلغ خرید نقدی"],
+    baseTemplateData.purchasePrice,
+    baseTemplateData.approvedAmount,
+  );
+  const installmentRate = approvalValue(
+    contract.interestRate,
+    archiveRawData["نرخ سود تسهیلات"],
+    archiveRawData["نرخ سود"],
+    baseTemplateData.interestRate,
+    "23",
+  );
+  const installmentCount = approvalValue(
+    contract.installmentCount,
+    latestArchiveRecord?.installmentCount,
+    archiveRawData["تعداد اقساط"],
+    baseTemplateData.installmentCount,
+    "1",
+  );
+  const installmentCalculation = effectiveContractType === "MORABAHA" && isInstallmentLoan
+    ? calculateEqualInstallment(installmentPrincipal, installmentRate, installmentCount)
+    : null;
+  const installmentPrepayment = parseLoanNumber(
+    contract.prepaymentAmount
+    || contract.prepayment
+    || archiveRawData["مبلغ پیش‌دریافت"]
+    || archiveRawData["پیش‌دریافت"]
+    || archiveRawData["پیش دریافت(سهم20%مشتری)"]
+    || archiveRawData["پیش پرداخت مشتری"]
+    || 0,
+  );
+  const installmentSalePrice = installmentCalculation && installmentCalculation.totalRepayment > 0
+    ? installmentCalculation.totalRepayment
+    : 0;
+  const installmentPayableAmount = Math.max(0, installmentSalePrice - installmentPrepayment);
+
   const templateData = {
     ...baseTemplateData,
     // Request forms display the contract upload/creation date in their date field.
@@ -695,48 +738,6 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     copyCount: archiveRawData["تعداد نسخه"] || "3",
   } : {};
 
-  // For installment Morabaha, Article 3 is calculated from the original principal
-  // using the same equal-installment formula as the loan calculator page.
-  const installmentPrincipal = approvalValue(
-    contract.purchasePrice,
-    contract.facilityAmount,
-    latestArchiveRecord?.approvedAmount,
-    archiveRawData["مبلغ اصل تسهیلات"],
-    archiveRawData["مبلغ تسهیلات"],
-    archiveRawData["مبلغ خرید نقدی"],
-    templateData.purchasePrice,
-    templateData.approvedAmount,
-  );
-  const installmentRate = approvalValue(
-    contract.interestRate,
-    archiveRawData["نرخ سود تسهیلات"],
-    archiveRawData["نرخ سود"],
-    templateData.interestRate,
-    "23",
-  );
-  const installmentCount = approvalValue(
-    contract.installmentCount,
-    latestArchiveRecord?.installmentCount,
-    archiveRawData["تعداد اقساط"],
-    templateData.installmentCount,
-    "1",
-  );
-  const installmentCalculation = effectiveContractType === "MORABAHA" && isInstallmentLoan
-    ? calculateEqualInstallment(installmentPrincipal, installmentRate, installmentCount)
-    : null;
-  const installmentPrepayment = parseLoanNumber(
-    contract.prepaymentAmount
-    || contract.prepayment
-    || archiveRawData["مبلغ پیش‌دریافت"]
-    || archiveRawData["پیش‌دریافت"]
-    || archiveRawData["پیش دریافت(سهم20%مشتری)"]
-    || archiveRawData["پیش پرداخت مشتری"]
-    || 0,
-  );
-  const installmentSalePrice = installmentCalculation && installmentCalculation.totalRepayment > 0
-    ? installmentCalculation.totalRepayment
-    : 0;
-  const installmentPayableAmount = Math.max(0, installmentSalePrice - installmentPrepayment);
   // Collateral promissory-note/check amounts use the shared calculator helper.
   // Contract collateral amounts are stored/displayed in rial; the helper accepts toman.
   const morabahaRepaymentRial = installmentCalculation?.totalRepayment
