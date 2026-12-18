@@ -629,11 +629,13 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     || archiveRawData["سقف اعتبار"]
     || contract.purchasePrice
     || "";
+  const cardCreditLimitNumber = parseLoanNumber(cardCreditLimit);
   const creditCardTemplateData = isCreditCardContract ? {
-    creditLimit: cardCreditLimit ? formatLoanAmount(cardCreditLimit) : "",
+    // Parse stored amounts first because they may already contain grouping separators.
+    creditLimit: cardCreditLimitNumber > 0 ? formatLoanAmount(cardCreditLimitNumber) : "",
     // Derive the words from the exact same approved amount shown numerically.
-    creditLimitWords: cardCreditLimit
-      ? numberToPersianWords(parseLoanNumber(cardCreditLimit))
+    creditLimitWords: cardCreditLimitNumber > 0
+      ? numberToPersianWords(cardCreditLimitNumber)
       : "",
     cardContractDuration: archiveRawData["مدت قرارداد"]
       || archiveRawData["مدت اعتبار قرارداد"]
