@@ -1951,3 +1951,29 @@ body.template-credit-card-contract .write-in-area.credit-collateral-editable[con
     box-shadow: none;
   }
 }
+
+
+/* Editable collateral details in Morabaha contracts. */
+body.template-morabaha-contract .morabaha-collateral-editable[contenteditable="true"] {
+  display: inline-block;
+  min-width: 22mm;
+  min-height: 1.5em;
+  padding: 0 1mm;
+  border-bottom: 1px dashed #555;
+  outline: none;
+  cursor: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body.template-morabaha-contract .morabaha-collateral-editable[contenteditable="true"]:focus {
+  background: #fff8d8;
+  border-bottom: 1px solid #222;
+}
+body.template-morabaha-contract .morabaha-collateral-breakdown {
+  line-height: 2;
+}
+@media print {
+  body.template-morabaha-contract .morabaha-collateral-editable[contenteditable="true"]:focus {
+    background: transparent;
+  }
+}
