@@ -621,8 +621,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const cardLatePaymentRate = contract.latePaymentRate
     || archiveRawData["نرخ وجه التزام تأخیر تأدیه دین"]
     || String(cardInterestRateNumber + 6);
-  const cardCreditLimit = contract.facilityAmount
-    || latestArchiveRecord?.approvedAmount
+  // The credit-card limit must always match the approved facility amount.
+  const cardCreditLimit = latestArchiveRecord?.approvedAmount
+    || contract.facilityAmount
     || archiveRawData["سقف اعتبار تخصیص کارت اعتباری مرابحه"]
     || archiveRawData["سقف اعتبار کارت اعتباری"]
     || archiveRawData["سقف اعتبار"]
@@ -630,10 +631,10 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     || "";
   const creditCardTemplateData = isCreditCardContract ? {
     creditLimit: cardCreditLimit ? formatLoanAmount(cardCreditLimit) : "",
-    creditLimitWords: archiveRawData["سقف اعتبار به حروف"]
-      || archiveRawData["مبلغ به حروف"]
-      || contract.salePriceWords
-      || "",
+    // Derive the words from the exact same approved amount shown numerically.
+    creditLimitWords: cardCreditLimit
+      ? numberToPersianWords(parseLoanNumber(cardCreditLimit))
+      : "",
     cardContractDuration: archiveRawData["مدت قرارداد"]
       || archiveRawData["مدت اعتبار قرارداد"]
       || "12",
