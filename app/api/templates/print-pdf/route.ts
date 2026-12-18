@@ -24,7 +24,7 @@ function getBrowser() {
   return browserGlobal.__templatePdfBrowser;
 }
 
-async function waitForDocument(page: Page) {
+async function waitForDocument(page: Page, origin: string) {
   await page.waitForSelector("iframe.template-preview-frame", { timeout: 90000 });
   const preview = page.frameLocator("iframe.template-preview-frame");
   await preview.locator("body").waitFor({ state: "attached", timeout: 90000 });
@@ -42,7 +42,7 @@ async function waitForDocument(page: Page) {
 
   const html = await preview.locator("html").evaluate((element) => element.outerHTML);
   const renderPage = await page.context().newPage();
-  await renderPage.setContent("<!doctype html>" + html, { waitUntil: "networkidle", timeout: 90000 });
+  await renderPage.setContent("<!doctype html>" + html.replace("<head>", `<head><base href="${origin}/">`), { waitUntil: "networkidle", timeout: 90000 });
   await renderPage.waitForFunction(() => {
     const root = document.querySelector<HTMLElement>("body.template-morabaha-contract .document");
     return !root || (
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
       );
       if (!response?.ok()) throw new Error(`بارگذاری سند «${documentId}» ناموفق بود.`);
 
-      const renderPage = await waitForDocument(sourcePage);
+      const renderPage = await waitForDocument(sourcePage, origin);
       renderPages.push(renderPage);
       const bytes = await renderPage.pdf({
         format: "A4",
