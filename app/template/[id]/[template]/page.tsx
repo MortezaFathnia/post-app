@@ -1283,8 +1283,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           const storageKey = "morabaha-collateral-" + ${JSON.stringify(contract.id)};
           const fields = Array.from(document.querySelectorAll("[data-morabaha-collateral-field]"));
           const requiredAmount = fields.find((field) => field.getAttribute("data-morabaha-collateral-field") === "promissoryNotes")?.textContent || "";
+          let saved = {};
           try {
-            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
             fields.forEach((field) => {
               const key = field.getAttribute("data-morabaha-collateral-field");
               if (Object.prototype.hasOwnProperty.call(saved, key)) field.textContent = saved[key];
@@ -1315,8 +1316,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           const storageKey = "credit-card-collateral-" + ${JSON.stringify(contract.id)};
           const fields = Array.from(document.querySelectorAll("[data-credit-collateral-field]"));
           const requiredAmount = fields.find((field) => field.getAttribute("data-credit-collateral-field") === "noteAmount")?.textContent || "";
+          let saved = {};
           try {
-            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
             fields.forEach((field) => {
               const key = field.getAttribute("data-credit-collateral-field");
               if (Object.prototype.hasOwnProperty.call(saved, key)) field.textContent = saved[key];
