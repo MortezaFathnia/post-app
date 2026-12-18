@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
         return root?.dataset.paginationStatus === "complete"
           && Boolean(root.querySelector(".a4-page"))
           && !root.querySelector(".a4-page-builder-pending");
-      }, { timeout: 90000 });
+      }, undefined, { timeout: 90000 });
 
       await frame.evaluate(async () => {
         await Promise.all(Array.from(document.images).map((image) => {
