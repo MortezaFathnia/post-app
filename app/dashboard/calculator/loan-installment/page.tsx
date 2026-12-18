@@ -85,12 +85,13 @@ export default function LoanInstallmentCalculatorPage() {
     }
 
     const totalPayment = principal + totalInterest;
-    // Excel sheet "محاسبه تسهیلات اقساطی":
-    // promissory note = ROUNDUP(ROUND(total installments * 1.3, 0), -(LEN(value) - 2))
-    // invoice amount = principal * 1.25. The calculator inputs are toman,
-    // while both Excel outputs are explicitly in rial.
-    const totalInstallments = installment * count;
-    const noteBaseRial = Math.round(totalInstallments * 1.3 * 10);
+    // Excel workbook outputs (amounts displayed in rial):
+    // Installment tab: note = ROUNDUP(ROUND(total installments * 1.3, 0), -(LEN(value) - 2))
+    // Due-date tab: note = ROUNDUP(ROUND(total settlement * 1.3, 0), -(LEN(value) - 2))
+    // Both tabs: invoice = principal * 1.25. Calculator input is toman,
+    // so convert to rial before applying the workbook formulas.
+    const amountForNote = mode === "due" ? totalPayment : installment * count;
+    const noteBaseRial = Math.round(amountForNote * 1.3 * 10);
     const noteDigits = String(Math.abs(noteBaseRial)).length;
     const noteRoundingUnit = Math.pow(10, Math.max(0, noteDigits - 2));
     const promissoryNoteRequired = noteBaseRial > 0
@@ -192,7 +193,7 @@ export default function LoanInstallmentCalculatorPage() {
               <p className="mt-1 text-[11px] text-slate-400">تومان</p>
             </div>
           </div>
-          {mode === "standard" && (
+          {(mode === "standard" || mode === "due") && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <p className="text-xs leading-6 text-slate-500">مبلغ مورد نیاز سفته به ریال</p>
@@ -200,7 +201,7 @@ export default function LoanInstallmentCalculatorPage() {
                 <p className="mt-1 text-[11px] text-slate-400">ریال</p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                <p className="text-xs leading-6 text-slate-500">مبلغ فاکتور فروش اقساطی و مرابحه به ریال</p>
+                <p className="text-xs leading-6 text-slate-500">{mode === "due" ? "مبلغ فاکتور به ریال" : "مبلغ فاکتور فروش اقساطی و مرابحه به ریال"}</p>
                 <p className="mt-2 text-lg font-extrabold text-slate-900">{valid && calculated ? money(result.installmentInvoiceAmount) : "—"}</p>
                 <p className="mt-1 text-[11px] text-slate-400">ریال</p>
               </div>
