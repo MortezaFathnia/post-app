@@ -636,7 +636,20 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     loanAmountWords: contract.salePriceWords || archiveRawData["مبلغ به حروف"] || "",
     collateralType: contract.collateralType || archiveRawData["نوع وثیقه"] || "",
     collateralDescription: contract.collateralDescription || archiveRawData["مشخصات وثیقه"] || "",
-    collateralValue: contract.collateralValue || archiveRawData["ارزش وثایق"] || "",
+    collateralValue: contract.collateralValue || archiveRawData["ارزش وثایق"] || "0",
+    collateralTotalValue: archiveRawData["مجموع مبلغ سفته"] || archiveRawData["مبلغ سفته"] || archiveRawData["مجموع مبلغ وثایق"] || "0",
+    promissoryNoteDetails: archiveRawData["شماره سفته"] || archiveRawData["شماره سفته‌ها"] || archiveRawData["مشخصات سفته"] || "",
+    pledgedCollateralValue: archiveRawData["ارزش ترهین وثایق"] || "0",
+    realEstateCollateral: archiveRawData["اموال غیرمنقول"] || "0",
+    securitiesCollateral: archiveRawData["اوراق بهادار"] || "0",
+    insuredCollateral: archiveRawData["بیمه وثایق"] || "0",
+    checkCollateral: archiveRawData["چک"] || "0",
+    otherCollateral: archiveRawData["سایر موارد"] || "0",
+    depositCollateral: archiveRawData["سپرده بلند مدت"] || archiveRawData["سپرده بلندمدت"] || "0",
+    promissoryCollateral: archiveRawData["سفته"] || "0",
+    guaranteeCollateral: archiveRawData["ضمانت نامه"] || archiveRawData["ضمانت‌نامه"] || "0",
+    goodsCollateral: archiveRawData["کالا"] || "0",
+    cashCollateral: archiveRawData["نقدی"] || "0",
     companyAddress: borrower?.address ?? borrower?.residence ?? "",
     companyPostalCode: borrower?.postalCode ?? "",
     companyLandline: borrower?.landline ?? "",
@@ -1317,7 +1330,11 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
             fields.forEach((field) => {
               const key = field.getAttribute("data-qard-field");
-              if (Object.prototype.hasOwnProperty.call(saved, key)) field.textContent = saved[key];
+              // Keep populated template/database defaults when older saved entries
+              // contain empty values; restore only actual user-entered content.
+              if (Object.prototype.hasOwnProperty.call(saved, key) && String(saved[key] ?? "").trim() !== "") {
+                field.textContent = saved[key];
+              }
             });
           } catch {}
           const persist = () => {
