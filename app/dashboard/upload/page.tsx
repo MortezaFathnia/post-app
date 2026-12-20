@@ -9,6 +9,7 @@ type UploadResponse = {
   contractDetailsId?: number;
   lastSerial?: string | null;
   error?: string;
+  warning?: string | null;
 };
 
 export default function UploadPage() {
@@ -19,6 +20,7 @@ export default function UploadPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [lastSerial, setLastSerial] = useState<string | null>(null);
+  const [uploadWarning, setUploadWarning] = useState("");
   const [uploadedContractId, setUploadedContractId] = useState<number | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -26,6 +28,7 @@ export default function UploadPage() {
 
     setError("");
     setLastSerial(null);
+    setUploadWarning("");
     setUploadedContractId(null);
 
     if (!contractNumber.trim()) {
@@ -60,9 +63,11 @@ export default function UploadPage() {
         );
       }
 
-      // Upload is complete. Open the template-selection page; it reads the
-      // latest serial directly from BayeganiRecord for this facility.
-      router.push(`/template/${result.contractDetailsId}`);
+      // Show the import result first so the user can see any missing-field warning.
+      // The button below opens the generated contract document/template list.
+      setLastSerial(result.lastSerial ?? null);
+      setUploadWarning(result.warning ?? "");
+      setUploadedContractId(result.contractDetailsId);
     } catch (err) {
       setError(
         err instanceof Error
@@ -88,8 +93,7 @@ export default function UploadPage() {
         </h1>
 
         <p className="mt-2 text-sm text-gray-500">
-          اطلاعات قرارداد را وارد کرده و فایل Excel را
-          آپلود کنید.
+          فایل Excel را انتخاب کنید؛ اطلاعات از جدول اول صفحه DB استخراج و در قرارداد و بایگانی ثبت می‌شود.
         </p>
       </div>
 
@@ -144,7 +148,7 @@ export default function UploadPage() {
               />
 
               <p className="mt-2 text-xs text-gray-500">
-                فایل Excel باید فقط شامل یک قرارداد باشد.
+                فایل باید شامل برگه DB و جدول اول اطلاعات قرارداد باشد. شماره قرارداد را در کادر بالا وارد کنید.
               </p>
 
               {file && (
@@ -157,7 +161,12 @@ export default function UploadPage() {
 
             {uploadedContractId !== null && (
               <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-4 text-sm text-green-800">
-                <p className="mb-3 font-semibold">فایل با موفقیت ثبت شد و رکوردهای جدید به انتهای بایگانی اضافه شدند.</p>
+                <p className="mb-3 font-semibold">اطلاعات جدول اول صفحه DB با موفقیت ثبت شد و قالب‌های قرارداد آماده مشاهده هستند.</p>
+                {uploadWarning && (
+                  <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-800">
+                    {uploadWarning}
+                  </p>
+                )}
                 <label htmlFor="lastSerial" className="mb-2 block font-medium text-gray-700">
                   سریال
                 </label>
