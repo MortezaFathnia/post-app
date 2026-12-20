@@ -16,6 +16,19 @@ function firstValue(row: DbExcelRow, headers: string[]): string | null {
   return null;
 }
 
+function dateValue(row: DbExcelRow, header: string): string | null {
+  const result = value(row, header);
+  if (!result || result === "0") return null;
+
+  const normalized = result
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+
+  // Ignore formula/error text and other placeholders instead of displaying
+  // malformed dates inside the generated contract documents.
+  return /^\d{4}[/-]\d{1,2}[/-]\d{1,2}$/.test(normalized) ? result : null;
+}
+
 function mapLoanType(row: DbExcelRow): LoanType | null {
   const normalize = (input: string | null) => (input ?? "")
     .replace(/[يى]/g, "ی")
@@ -111,16 +124,16 @@ export function mapDbExcelRow(row: DbExcelRow) {
     mobile: value(row, "موبایل مدیون"),
     occupation: value(row, "شغل مدیون"),
     debtorAccountNumber: value(row, "شماره حساب مدیون"),
-    debtorAccountOpeningDate: value(row, "تاریخ افتتاح حساب مدیون"),
+    debtorAccountOpeningDate: dateValue(row, "تاریخ افتتاح حساب مدیون"),
     debtorLongTermDepositNumber: firstValue(row, ["شماره سپرده بلند مدت مدیون", "شماره سپرده بلندمدت مدیون"]),
     debtorLongTermDepositAmount: value(row, "مبلغ سپرده بلند مدت مدیون"),
     debtorCustomerNumber: value(row, "شماره مشتری مدیون"),
-    requestDate: value(row, "تاریخ درخواست"),
+    requestDate: dateValue(row, "تاریخ درخواست"),
     requestNumber: value(row, "شماره درخواست"),
-    approvalDate: value(row, "تاریخ مصوبه"),
+    approvalDate: dateValue(row, "تاریخ مصوبه"),
     approvalNumber: value(row, "شماره مصوبه"),
-    contractDate: value(row, "تاریخ قرارداد/اعطاء"),
-    maturityDate: value(row, "تاریخ سررسید"),
+    contractDate: dateValue(row, "تاریخ قرارداد/اعطاء"),
+    maturityDate: dateValue(row, "تاریخ سررسید"),
     contractNumber: value(row, "قرارداد(شماره پیگیری بانک مرکزی)"),
     contractCode: value(row, "شماره اندیکاتور(برای فرم قرارداد)"),
     facilityAmount: value(row, "مبلغ تسهیلات اعطایی(سهم بانک)"),
@@ -136,9 +149,9 @@ export function mapDbExcelRow(row: DbExcelRow) {
     repaymentMethod: firstValue(row, ["نحوه بازپرداخت(انتخاب شود)", "نحوه بازپرداخت", "سررسیدی یا اقساط"]),
     gracePeriod: value(row, "دوران تنفس"),
     installmentInterval: value(row, "فاصله اقساط مبادله ای"),
-    firstInstallmentDate: value(row, "تاریخ سررسید اولین قسط"),
+    firstInstallmentDate: dateValue(row, "تاریخ سررسید اولین قسط"),
     installmentAmount: value(row, "قسط تسهیلات مرابحه/جعاله"),
-    firstQardInstallmentDate: value(row, "سررسید اولین قسط قرض الحسنه"),
+    firstQardInstallmentDate: dateValue(row, "سررسید اولین قسط قرض الحسنه"),
     bankParticipationPercent: value(row, "درصد شراکت بانک در تسهیلات مشارکتی"),
     proposedPartnershipProfit: value(row, "سود پیشنهادی تسهیلات مشارکتی"),
     proposedMudarabahProfit: value(row, "سود پیشنهادی تسهیلات مضاربه"),
