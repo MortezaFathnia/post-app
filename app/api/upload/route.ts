@@ -164,25 +164,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const invalidRows = customers
-      .filter(({ data }) => !data.name || !data.nationalCode || data.nationalCode === "0")
-      .map(({ rowNumber }) => rowNumber);
-
-    if (invalidRows.length > 0) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "نام یا کد ملی معتبر مدیون در بعضی از ردیف‌های جدول اول خالی است.",
-          rows: invalidRows,
-        },
-        { status: 400 },
-      );
-    }
-
+    // The DB worksheet can contain a valid financing request even when
+    // applicant identity fields have not yet been completed. Import the
+    // contract/archive data anyway; create/link a Customer only when both
+    // the applicant name and a real national code are present.
     const result = await prisma.$transaction(async (tx) => {
       const createdCustomers = [];
 
       for (const { data } of customers) {
+        const validBorrowerIdentity = Boolean(
+          data.name?.trim() &&
+          data.nationalCode?.trim() &&
+          data.nationalCode.trim() !== "0"
+        );
+        if (!validBorrowerIdentity) {
+          createdCustomers.push(null);
+          continue;
+        }
+
         const customerData = {
           name: data.name,
           lastName: data.lastName,
@@ -296,17 +295,20 @@ export async function POST(request: NextRequest) {
         update: contractPayload,
       });
 
-      // Link the debtor to the contract using the association model.
+      // Link the debtor only when the workbook contains a real customer
+      // number. Never create a synthetic or empty customer relation.
       await tx.contractCustomer.deleteMany({
         where: { facilityNumber: internalFacilityNumber, role: "BORROWER" },
       });
-      await tx.contractCustomer.create({
-        data: {
-          facilityNumber: internalFacilityNumber,
-          customerNumber: firstCustomer.customerNumber || internalFacilityNumber.split(".")[2] || "",
-          role: "BORROWER",
-        },
-      });
+      if (firstCustomer?.customerNumber?.trim()) {
+        await tx.contractCustomer.create({
+          data: {
+            facilityNumber: internalFacilityNumber,
+            customerNumber: firstCustomer.customerNumber.trim(),
+            role: "BORROWER",
+          },
+        });
+      }
 
       const guarantors = [
         {
@@ -380,7 +382,7 @@ export async function POST(request: NextRequest) {
         },
       ];
 
-      const linkedNationalCodes = new Set([firstCustomer.nationalCode]);
+      const linkedNationalCodes = new Set(firstCustomer?.nationalCode ? [firstCustomer.nationalCode] : []);
       for (const guarantor of guarantors) {
         const nationalCode = guarantor.nationalCode?.trim();
         if (!guarantor.name?.trim() || !nationalCode || nationalCode === "0" || linkedNationalCodes.has(nationalCode)) {
@@ -560,17 +562,20 @@ export async function POST(request: NextRequest) {
     });
 
     const { createdCustomers, firstCustomer, contract, bayeganiRecords, createdBayeganiRecords, lastSerial } = result;
+    const savedCustomers = createdCustomers.filter((customer) => customer !== null);
 
     return NextResponse.json(
       {
         success: true,
-        message: `${createdCustomers.length} رکورد مشتری ذخیره شد؛ ${createdBayeganiRecords} رکورد جدید بایگانی اضافه شد.`,
-        count: createdCustomers.length,
+        message: `${savedCustomers.length} رکورد مشتری ذخیره شد؛ ${createdBayeganiRecords} رکورد جدید بایگانی اضافه شد.`,
+        count: savedCustomers.length,
+        borrowerDataAvailable: Boolean(firstCustomer),
+        warning: firstCustomer ? null : "اطلاعات هویتی مدیون در فایل کامل نیست؛ قرارداد ثبت شد اما مشخصات مدیون تا زمان تکمیل اطلاعات خالی می‌ماند.",
         contractDetailsId: contract.id,
         bankDetailsSaved: true,
         bayeganiRecordCount: bayeganiRecords.length,
-        id: firstCustomer.id,
-        ids: createdCustomers.map((customer) => customer.id),
+        id: firstCustomer?.id ?? null,
+        ids: savedCustomers.map((customer) => customer.id),
         contractNumber: contract.contractNumber,
         lastSerial,
       },
