@@ -21,6 +21,13 @@ function read(row: DbExcelRow, ...headers: string[]): string | null {
   return null;
 }
 
+function readDate(row: DbExcelRow, ...headers: string[]): string | null {
+  const result = read(row, ...headers);
+  if (!result || result === "0") return null;
+  const normalized = normalizeDigits(result);
+  return /^\d{4}[/-]\d{1,2}[/-]\d{1,2}$/.test(normalized) ? result : null;
+}
+
 function readByHeaderPart(row: DbExcelRow, ...parts: string[]): string | null {
   const normalizedParts = parts.map(normalize);
   for (const [header, value] of Object.entries(row)) {
@@ -120,8 +127,8 @@ export function mapBayeganiExcelRow(
     counterCode,
     counterLabel,
     status: read(row, "وضعیت", "وضعیت تسهیلات", "وضعیت کنونی") ?? "فعال",
-    startDate: read(row, "تاریخ شروع", "تاریخ شروع تسهیلات", "تاریخ شروع قرارداد", "تاریخ قرارداد/اعطاء", "تاریخ اعطاء"),
-    endDate: read(row, "تاریخ پایان", "تاریخ پایان تسهیلات", "تاریخ پایان قرارداد", "تاریخ سررسید", "پایان قرارداد"),
+    startDate: readDate(row, "تاریخ شروع", "تاریخ شروع تسهیلات", "تاریخ شروع قرارداد", "تاریخ قرارداد/اعطاء", "تاریخ اعطاء"),
+    endDate: readDate(row, "تاریخ پایان", "تاریخ پایان تسهیلات", "تاریخ پایان قرارداد", "تاریخ سررسید", "پایان قرارداد"),
     duration: read(row, "مدت", "مدت تسهیلات", "مدت تسهیلات(به ماه)", "مدت تسهیلات (به ماه)", "مدت قرارداد"),
     installmentCount: read(row, "تعداد اقساط", "تعداد قسط", "تعداد اقساط تسهیلات"),
     repaymentMethod: read(row, "نحوه بازپرداخت", "نحوه بازپرداخت(انتخاب شود)", "سررسیدی یا اقساط"),
