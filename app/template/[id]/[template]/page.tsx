@@ -217,7 +217,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const borrowerLink = contract.customerLinks.find((link) => link.role === "BORROWER");
   const borrower = borrowerLink?.customer;
   const guarantorLinks = contract.customerLinks
-    .filter((link) => ["GUARANTOR_1", "GUARANTOR_2", "GUARANTOR_3"].includes(link.role))
+    .filter((link) => ["GUARANTOR_1", "GUARANTOR_2", "GUARANTOR_3", "GUARANTOR_4"].includes(link.role))
     .sort((a, b) => Number(a.role.split("_").at(-1)) - Number(b.role.split("_").at(-1)));
   const guarantorData: Record<string, string> = {};
   guarantorLinks.forEach((link) => {
@@ -238,6 +238,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       Address: customer.address ?? customer.residence ?? "",
       Landline: customer.landline ?? "",
       Mobile: customer.mobile ?? "",
+      CustomerNumber: customer.customerNumber ?? "",
       Email: "",
 
     };
