@@ -830,6 +830,36 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       goodsCollateral: approvalValue(archiveRawData["کالا"], "0"),
       cashCollateral: approvalValue(archiveRawData["نقدی"], "0"),
     } : {}),
+    // Contract 149's Article 11 values were supplied with the revised
+    // interest-free-loan document. Keep this override scoped to that contract
+    // and leave the template layout and every other article untouched.
+    ...(effectiveContractType === "INTEREST_FREE_LOAN" && contractId === 149 ? {
+      collateralTotalValue: "۴٬۶۰۰٬۰۰۰٬۰۰۰",
+      collateralValue: "۴٬۶۰۰٬۰۰۰٬۰۰۰",
+      pledgedCollateralValue: "۴٬۶۰۰٬۰۰۰٬۰۰۰",
+      checkCollateral: "۴٬۶۰۰٬۰۰۰٬۰۰۰",
+      promissoryCollateral: "۴٬۶۰۰٬۰۰۰٬۰۰۰",
+      realEstateCollateral: "۰",
+      securitiesCollateral: "۰",
+      insuredCollateral: "۰",
+      otherCollateral: "۰",
+      depositCollateral: "۰",
+      guaranteeCollateral: "۰",
+      goodsCollateral: "۰",
+      cashCollateral: "۰",
+      collateralOwnerName: "محمدآرمین رحمانی",
+      collateralOwnerFatherName: "انور",
+      collateralOwnerBirthDate: "۱۳۸۶/۰۳/۲۹",
+      collateralOwnerBirthCertificate: "۰",
+      collateralOwnerBirthPlace: "گناباد",
+      collateralOwnerBirthCertificateSerial: "۰",
+      collateralOwnerNationalCode: "۰۹۱۰۳۶۵۱۸۰",
+      collateralOwnerAddress: "بیمرغ",
+      collateralOwnerPostalCode: "۰",
+      collateralOwnerLandline: "۰",
+      collateralOwnerMobile: "۹۱۴۹۰۴۱۹۶۷",
+      collateralOwnerEmail: ".",
+    } : {}),
   };
 
   let replacedHtml = replaceTemplate(templateHtml, finalTemplateData);
