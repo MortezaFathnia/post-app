@@ -52,6 +52,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         description: "مصوبه تسهیلات مرابحه",
         file: "approval.html",
       },
+      {
+        id: "summary",
+        title: "خلاصه پرونده",
+        description: "گزارش خلاصه پرونده تسهیلات",
+        file: "summary.html",
+      },
+
     ],
   },
 
@@ -84,6 +91,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         description: "مصوبه تسهیلات قرض الحسنه",
         file: "approval.html",
       },
+      {
+        id: "summary",
+        title: "خلاصه پرونده",
+        description: "گزارش خلاصه پرونده تسهیلات",
+        file: "summary.html",
+      },
+
     ],
   },
 
@@ -110,6 +124,25 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         title: "مصوبه",
         description: "مصوبه تسهیلات مرابحه کارت اعتباری",
         file: "approval.html",
+      },
+      {
+        id: "summary",
+        title: "خلاصه پرونده",
+        description: "گزارش خلاصه پرونده تسهیلات",
+        file: "summary.html",
+      },
+
+    ],
+  },
+  {
+    id: "DEBT_DISCOUNTING",
+    title: "خرید دین",
+    templates: [
+      {
+        id: "summary",
+        title: "خلاصه پرونده",
+        description: "گزارش خلاصه پرونده تسهیلات",
+        file: "summary.html",
       },
     ],
   },
