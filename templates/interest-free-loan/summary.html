@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>گزارش خلاصه پرونده تسهیلات</title>
+<style>
+@page{size:A4;margin:8mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Vazirmatn,Tahoma,sans-serif;font-size:10pt}
+.sheet{width:194mm;min-height:280mm;margin:0 auto;border:1.2px solid #222;padding:0;display:flex;flex-direction:column}
+.top{display:grid;grid-template-columns:1fr 1fr 1fr;min-height:39mm;border-bottom:1px solid #222}
+.top>div{padding:3mm;border-left:1px solid #222;display:flex;flex-direction:column;justify-content:space-between;gap:3mm}
+.top>div:last-child{border-left:0}
+.center{text-align:center;align-items:center}
+h1{font-size:13pt;margin:0 0 2mm;font-weight:800}
+.bank-title{font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #333;min-height:12mm}
+.row.three{grid-template-columns:1fr 1fr 1fr}
+.row.four{grid-template-columns:1.2fr 1fr 1fr 1fr}
+.cell{padding:2mm 2.5mm;border-left:1px solid #777;display:flex;align-items:center;gap:1.5mm;line-height:1.5;min-width:0}
+.cell:last-child{border-left:0}
+.cell strong{white-space:nowrap;font-weight:800}
+.value{font-weight:700;overflow-wrap:anywhere;min-width:0}
+.wide{grid-column:1/-1}
+.total{font-size:10.5pt;font-weight:800}
+.guarantor{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid #333;min-height:23mm}
+.guarantor>div{padding:2mm;border-left:1px solid #777;line-height:1.65}
+.guarantor>div:last-child{border-left:0}
+.guarantor-name{font-weight:800}
+.footer{margin-top:auto;padding:2mm 3mm;font-size:8pt;text-align:left}
+@media screen{body{padding:12px;background:#eee}.sheet{box-shadow:0 1px 8px #bbb}}
+@media print{html,body{width:210mm;height:297mm;background:#fff}.sheet{margin:0;width:194mm;min-height:280mm;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <div><div>شماره پرونده: <span class="value">{{facilityNumber}}</span></div><div>نام بانک: <span class="value">{{bankName}}</span></div><div>صفحه ۱ از ۱</div></div>
+    <div class="center"><h1>گزارش خلاصه پرونده تسهیلات</h1><strong>شماره شبا (IBAN)</strong><span class="value">{{iban}}</span><strong>شماره اختصاصی بانک مرکزی</strong><span class="value">{{centralBankNumber}}</span></div>
+    <div><div>تاریخ: <span class="value">{{contractDate}}</span></div><div>شعبه: <span class="value">{{branchName}}</span></div><div>کاربر: <span class="value">{{userName}}</span></div></div>
+  </div>
+  <div class="row"><div class="cell"><strong>خانم/آقای/شرکت:</strong><span class="value">{{applicantName}}</span></div><div class="cell"><strong>کدملی:</strong><span class="value">{{nationalCode}}</span><strong>شناسنامه/ثبت:</strong><span class="value">{{birthCertificateNumber}}</span></div></div>
+  <div class="row"><div class="cell"><strong>نشانی:</strong><span class="value">{{address}}</span></div><div class="cell"><strong>تلفن:</strong><span class="value">{{landline}}</span></div></div>
+  <div class="row"><div class="cell"><strong>تلفن همراه:</strong><span class="value">{{mobile}}</span></div><div class="cell"><strong>علت درخواست تسهیلات:</strong><span class="value">{{requestReason}}</span></div></div>
+  <div class="row three"><div class="cell"><strong>نوع تسهیلات:</strong><span class="value">{{facilityType}}</span></div><div class="cell"><strong>مدت قرارداد:</strong><span class="value">{{contractDuration}}</span></div><div class="cell"><strong>تعداد اقساط:</strong><span class="value">{{installmentCount}}</span></div></div>
+  <div class="row"><div class="cell"><strong>تاریخ شروع قرارداد:</strong><span class="value">{{startDate}}</span></div><div class="cell"><strong>تاریخ انقضاء قرارداد:</strong><span class="value">{{endDate}}</span></div></div>
+  <div class="row"><div class="cell"><strong>مبلغ تسهیلات اعطایی:</strong><span class="value">{{facilityAmount}}</span></div><div class="cell"><strong>مبلغ پیش پرداخت:</strong><span class="value">{{prepaymentAmount}}</span></div></div>
+  <div class="row three"><div class="cell"><strong>سود تسهیلات:</strong><span class="value">{{interestProfit}}</span></div><div class="cell"><strong>نرخ سود:</strong><span class="value">{{interestRate}}</span></div><div class="cell"><strong>مبلغ پیش دریافت:</strong><span class="value">{{preReceivedAmount}}</span></div></div>
+  <div class="row"><div class="cell wide total"><strong>کل تسهیلات اعطایی (اصل، سود، کارمزد، بیمه و نظارت و سایر هزینه‌ها):</strong><span class="value">{{totalFacilityAmount}}</span></div></div>
+  <div class="guarantor"><div><strong>نام و نام خانوادگی ضامن اول:</strong><div class="guarantor-name">{{guarantor1Name}}</div><strong>شماره مشتری:</strong> {{guarantor1CustomerNumber}}</div><div><strong>تلفن همراه:</strong> {{guarantor1Mobile}}</div><div><strong>نشانی:</strong> {{guarantor1Address}}</div></div>
+  <div class="guarantor"><div><strong>نام و نام خانوادگی ضامن دوم:</strong><div class="guarantor-name">{{guarantor2Name}}</div><strong>شماره مشتری:</strong> {{guarantor2CustomerNumber}}</div><div><strong>تلفن همراه:</strong> {{guarantor2Mobile}}</div><div><strong>نشانی:</strong> {{guarantor2Address}}</div></div>
+  <div class="guarantor"><div><strong>نام و نام خانوادگی ضامن سوم:</strong><div class="guarantor-name">{{guarantor3Name}}</div><strong>شماره مشتری:</strong> {{guarantor3CustomerNumber}}</div><div><strong>تلفن همراه:</strong> {{guarantor3Mobile}}</div><div><strong>نشانی:</strong> {{guarantor3Address}}</div></div>
+  <div class="guarantor"><div><strong>نام و نام خانوادگی ضامن چهارم:</strong><div class="guarantor-name">{{guarantor4Name}}</div><strong>شماره مشتری:</strong> {{guarantor4CustomerNumber}}</div><div><strong>تلفن همراه:</strong> {{guarantor4Mobile}}</div><div><strong>نشانی:</strong> {{guarantor4Address}}</div></div>
+</div>
+</body>
+</html>
