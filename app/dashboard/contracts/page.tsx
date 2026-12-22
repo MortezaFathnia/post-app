@@ -7,15 +7,28 @@ function getContractTypeTitle(contractType: string) {
   switch (contractType) {
     case "MORABAHA":
       return "مرابحه";
-
     case "CREDIT_CARD":
       return "مرابحه کارت اعتباری";
-
     case "INTEREST_FREE_LOAN":
       return "قرض الحسنه";
-
+    case "DEBT_DISCOUNTING":
+      return "خرید دین";
     default:
-      return "-";
+      return contractType || "نامشخص";
+  }
+}
+
+function getFacilityGroupTitle(contractType: string | null, facilityTitles: (string | null)[]) {
+  // The Persian facility title is the source of truth for credit-card contracts.
+  if (facilityTitles.some((title) => title?.includes("مرابحه کارت اعتباری"))) {
+    return "مرابحه کارت اعتباری";
+  }
+  switch (contractType) {
+    case "MORABAHA": return "مرابحه";
+    case "CREDIT_CARD": return "مرابحه کارت اعتباری";
+    case "INTEREST_FREE_LOAN": return "قرض الحسنه";
+    case "DEBT_DISCOUNTING": return "خرید دین";
+    default: return facilityTitles.find((title) => Boolean(title?.trim()))?.trim() || "سایر / نامشخص";
   }
 }
 
@@ -189,6 +202,19 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
       prisma.contractDetails.count({ where: { creationSource: { in: ["EXCEL", "MANUAL"] }, loanType: "INSTALLMENT" } }),
     ]);
 
+  const contractRows = contracts.map((contract, index) => ({
+    contract,
+    index,
+    groupTitle: getFacilityGroupTitle(
+      contract.contractType,
+      contract.bayeganiRecords.map((record) => record.facilityTitle),
+    ),
+  }));
+  const groupCounts = new Map<string, number>();
+  for (const row of contractRows) {
+    groupCounts.set(row.groupTitle, (groupCounts.get(row.groupTitle) ?? 0) + 1);
+  }
+
   return (
     <div
       dir="rtl"
@@ -348,8 +374,20 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
                   </td>
                 </tr>
               ) : (
-                contracts.map((contract, index) => (
+                contractRows.map(({ contract, index, groupTitle }, rowIndex) => (
                   <Fragment key={contract.id}>
+                  {(rowIndex === 0 || contractRows[rowIndex - 1].groupTitle !== groupTitle) && (
+                    <tr className="bg-slate-100">
+                      <td colSpan={7} className="border-y border-slate-200 px-5 py-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-bold text-slate-800">{groupTitle}</span>
+                          <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+                            {groupCounts.get(groupTitle)} قرارداد
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
                   <tr
                     key={contract.id}
                     className="transition hover:bg-slate-50"
