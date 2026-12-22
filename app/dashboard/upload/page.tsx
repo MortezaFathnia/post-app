@@ -80,11 +80,11 @@ export default function UploadPage() {
       <div dir="rtl" className="min-h-screen">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">
-          ثبت قرارداد جدید
+          بارگذاری درخواست قرارداد
         </h1>
 
         <p className="mt-2 text-sm text-gray-500">
-          فایل Excel را انتخاب کنید؛ اطلاعات از جدول اول صفحه DB استخراج و در قرارداد و بایگانی ثبت می‌شود.
+          فایل درخواست قرارداد را انتخاب کنید؛ اطلاعات از جدول اول صفحه DB استخراج و در قرارداد و بایگانی ثبت می‌شود.
         </p>
       </div>
 
