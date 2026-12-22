@@ -11,18 +11,10 @@ const menuItems = [
     title: "قراردادها",
     href: "/dashboard/contracts",
     icon: "▤",
-    description: "مدیریت قراردادها",
+    description: "مدیریت و ثبت قراردادها",
     children: [
-      { title: "فهرست قراردادها", href: "/dashboard/contracts", icon: "▤", description: "مشاهده قراردادهای ثبت‌شده" },
-    ],
-  },
-  {
-    title: "ثبت قرارداد جدید",
-    href: "/dashboard/upload",
-    icon: "+",
-    description: "ایجاد پرونده قرارداد",
-    children: [
-      { title: "بارگذاری قرارداد جدید", href: "/dashboard/upload", icon: "⇧", description: "ثبت قرارداد از طریق فایل Excel" },
+      { title: "ثبت قرارداد جدید", href: "/dashboard/contracts", icon: "+", description: "مشاهده و مدیریت قراردادهای ثبت‌شده" },
+      { title: "بارگذاری درخواست قرارداد", href: "/dashboard/upload", icon: "⇧", description: "بارگذاری درخواست و اطلاعات قرارداد از طریق فایل Excel" },
     ],
   },
   {
