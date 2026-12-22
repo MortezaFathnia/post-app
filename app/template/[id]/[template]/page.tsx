@@ -1062,6 +1062,77 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         }
       }
     </style>` : "";
+  const a4AnnexStyles = template === "annex" ? `
+    <style id="a4-annex-layout">
+      @page { size: A4 portrait; margin: 0; }
+      html, body { margin: 0 !important; padding: 0 !important; background: #e5e7eb !important; }
+      body.template-morabaha-annex {
+        display: flex; flex-direction: column; align-items: center;
+        color: #111; font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+      }
+      body.template-morabaha-annex .page {
+        position: relative; box-sizing: border-box; flex: 0 0 297mm;
+        width: 210mm; height: 297mm; min-height: 297mm;
+        margin: 10mm auto; padding: 9mm 14mm 18mm 18mm;
+        overflow: hidden; background: #fff;
+        box-shadow: 0 2px 12px rgba(0,0,0,.14);
+        page-break-after: always; break-after: page;
+        font-size: 9.2pt; line-height: 1.82;
+      }
+      body.template-morabaha-annex .page:last-child { page-break-after: auto; break-after: auto; }
+      body.template-morabaha-annex .header {
+        position: relative; height: 39mm; text-align: center;
+      }
+      body.template-morabaha-annex .logo {
+        position: absolute; right: 0; top: 0; width: 29mm; height: 29mm;
+        object-fit: contain;
+      }
+      body.template-morabaha-annex .bismillah {
+        padding-top: 0; font-size: 10pt; font-weight: 800; line-height: 1.8;
+      }
+      body.template-morabaha-annex .meta {
+        position: absolute; top: 12mm; left: 0; right: 0;
+        display: flex; justify-content: space-between;
+        font-size: 9pt; font-weight: 700; line-height: 1.8;
+      }
+      body.template-morabaha-annex .letter-no { margin-top: 3mm; }
+      body.template-morabaha-annex .stamp {
+        position: absolute; left: 0; top: 23mm; width: 22mm; height: 27mm;
+        border: 1px solid #111; font-size: 9pt; font-weight: 700;
+        line-height: 1.8; text-align: center;
+      }
+      body.template-morabaha-annex h1 {
+        margin: 2mm 0 5mm; font-size: 12pt; font-weight: 900; line-height: 1.8;
+      }
+      body.template-morabaha-annex p {
+        margin: 0 0 2.5mm; line-height: 1.82; text-align: justify;
+      }
+      body.template-morabaha-annex .subject,
+      body.template-morabaha-annex .article-title { font-weight: 900; }
+      body.template-morabaha-annex .article { margin-top: 1.5mm; }
+      body.template-morabaha-annex .signatures {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 5mm; margin-top: 18mm; text-align: center;
+      }
+      body.template-morabaha-annex .signatures > div {
+        min-height: 25mm; border: 1px solid #222; padding: 3mm 2mm;
+      }
+      body.template-morabaha-annex .sign-label {
+        min-height: 9mm; margin-bottom: 5mm; font-weight: 800;
+      }
+      body.template-morabaha-annex .sign-name { margin-top: 3mm; }
+      body.template-morabaha-annex .attachment { margin-top: 17mm; font-size: 8.5pt; }
+      @media print {
+        html, body { width: 210mm !important; background: #fff !important; }
+        body.template-morabaha-annex { display: block; }
+        body.template-morabaha-annex .page {
+          width: 210mm; height: 297mm; min-height: 297mm;
+          margin: 0; box-shadow: none; overflow: hidden;
+          page-break-after: always; break-after: page;
+        }
+        body.template-morabaha-annex .page:last-child { page-break-after: auto; break-after: auto; }
+      }
+    </style>` : "";
   const a4ApprovalStyles = template === "approval" ? `
     <style id="a4-approval-layout">
       @page { size: A4 portrait; margin: 0; }
@@ -1177,7 +1248,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         }
       }
     </style>` : "";
-  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
