@@ -15,6 +15,7 @@ const menuItems = [
     children: [
       { title: "ثبت قرارداد جدید", href: "/dashboard/contracts/new", icon: "+", description: "ثبت دستی قرارداد به‌صورت مرحله‌ای" },
       { title: "بارگذاری درخواست قرارداد", href: "/dashboard/upload", icon: "⇧", description: "بارگذاری درخواست و اطلاعات قرارداد از طریق فایل Excel" },
+      { title: "آرشیو قراردادها", href: "/dashboard/contracts/archive", icon: "▤", description: "مشاهده و جستجوی قراردادهای ثبت‌شده" },
     ],
   },
   {
