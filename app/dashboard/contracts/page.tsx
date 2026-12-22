@@ -202,14 +202,20 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
       prisma.contractDetails.count({ where: { creationSource: { in: ["EXCEL", "MANUAL"] }, loanType: "INSTALLMENT" } }),
     ]);
 
-  const contractRows = contracts.map((contract, index) => ({
-    contract,
-    index,
-    groupTitle: getFacilityGroupTitle(
-      contract.contractType,
-      contract.bayeganiRecords.map((record) => record.facilityTitle),
-    ),
-  }));
+  const contractRows = [...contracts]
+    .sort((a, b) => {
+      const groupA = getFacilityGroupTitle(a.contractType, a.bayeganiRecords.map((record) => record.facilityTitle));
+      const groupB = getFacilityGroupTitle(b.contractType, b.bayeganiRecords.map((record) => record.facilityTitle));
+      return groupA.localeCompare(groupB, "fa") || b.createdAt.getTime() - a.createdAt.getTime();
+    })
+    .map((contract, index) => ({
+      contract,
+      index,
+      groupTitle: getFacilityGroupTitle(
+        contract.contractType,
+        contract.bayeganiRecords.map((record) => record.facilityTitle),
+      ),
+    }));
   const groupCounts = new Map<string, number>();
   for (const row of contractRows) {
     groupCounts.set(row.groupTitle, (groupCounts.get(row.groupTitle) ?? 0) + 1);
