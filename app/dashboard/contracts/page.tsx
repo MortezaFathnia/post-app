@@ -434,12 +434,17 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
                           قرارداد
                         </Link>
                       </div>
-                      <details className="mt-2 max-w-[360px] text-right">
+
+                    </td>
+                  </tr>
+                  <tr className="bg-slate-50/70">
+                    <td colSpan={8} className="px-5 pb-4">
+                      <details className="w-full text-right">
                         <summary className="cursor-pointer whitespace-nowrap rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                           نمایش تمام فیلدها و اطلاعات
                         </summary>
-                        <div className="fixed inset-0 z-40 overflow-y-auto bg-slate-900/40 p-4" onClick={undefined}>
-                          <div className="mx-auto my-6 max-w-7xl rounded-2xl bg-slate-50 p-5 shadow-2xl">
+                        <div className="mt-3 max-h-[70vh] overflow-y-auto rounded-xl border border-slate-200 bg-white p-4">
+                          <div className="mx-auto max-w-7xl">
                             <div className="mb-4 flex items-center justify-between gap-3">
                               <h3 className="text-lg font-bold text-slate-900">تمام اطلاعات قرارداد {contract.contractNumber || contract.facilityNumber || contract.id}</h3>
                               <span className="text-xs text-slate-500">برای بستن، جزئیات را جمع کنید.</span>
