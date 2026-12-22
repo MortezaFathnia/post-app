@@ -137,7 +137,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
         </div>
 
         <Link
-          href="/dashboard/upload"
+          href="/dashboard/contracts/new"
           className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
         >
           + ثبت قرارداد جدید
@@ -269,7 +269,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
                       </p>
 
                       <Link
-                        href="/dashboard/upload"
+                        href="/dashboard/contracts/new"
                         className="mt-5 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
                       >
                         ثبت قرارداد
