@@ -87,7 +87,7 @@ const personFields = (suffix: "مدیون" | "ضامن 1" | "ضامن 2" | "ضا
 const applicantFields = personFields("مدیون");
 const guarantorFields = [personFields("ضامن 1"), personFields("ضامن 2"), personFields("ضامن 3")];
 
-export default function ManualContractWizard() {
+function normalizeDigits(value: string) {\n  return value.replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))).replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/\\D/g, "");\n}\n\nexport default function ManualContractWizard() {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>({});
   const [activeStep, setActiveStep] = useState("facility");
