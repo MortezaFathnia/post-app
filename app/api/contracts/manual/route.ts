@@ -123,14 +123,14 @@ export async function POST(request: NextRequest) {
       const contractPayload: Prisma.ContractDetailsUncheckedCreateInput = {
         facilityNumber: contractNumber, customerNumber: borrower.customerNumber,
         contractReference: contractCode, contractNumber, creationSource: "MANUAL",
-        contractType: data.contractType ?? ContractType.MORABAHA, loanType: data.loanType ?? LoanType.INSTALLMENT,
+        contractType: clean(row["نوع تسهیلات(انتخاب شود)"]).includes("خرید دین") ? ContractType.DEBT_DISCOUNTING : data.contractType ?? ContractType.MORABAHA, loanType: data.loanType ?? LoanType.INSTALLMENT,
         contractDate: data.contractDate ?? "", requestNumber: data.requestNumber, requestDate: data.requestDate,
         approvalNumber: data.approvalNumber, approvalDate: data.approvalDate, maturityDate: data.maturityDate,
         facilityDescription: data.facilityDescription, economicSector: data.economicSector, useOfFunds: data.useOfFunds,
         transactionDescription: data.transactionDescription, interestRate: data.interestRate,
         latePaymentRate: data.latePaymentRate, prepayment: data.prepayment, payableAmount: data.payableAmount,
         facilityAmount: data.facilityAmount, contractDuration: data.contractDuration, repaymentMethod: data.repaymentMethod,
-        gracePeriod: data.gracePeriod, installmentCount: clean(row["مدت تسهیلات(به ماه)"]) || null,
+        gracePeriod: data.gracePeriod, installmentCount: clean(row["تعداد اقساط"]) || null,
         installmentInterval: data.installmentInterval, firstInstallmentDate: data.firstInstallmentDate,
         firstQardInstallmentDate: data.firstQardInstallmentDate, bankParticipationPercent: data.bankParticipationPercent,
         proposedPartnershipProfit: data.proposedPartnershipProfit, proposedMudarabahProfit: data.proposedMudarabahProfit,
@@ -181,12 +181,14 @@ export async function POST(request: NextRequest) {
       const duration = Number(digits(clean(row["مدت تسهیلات(به ماه)"]))) || 0;
       const classification = facilityType.includes("ضمان") ? "10"
         : facilityType.includes("خرید دین") ? "20"
+        : facilityType.includes("رحمت غیر حضوری") ? "60"
+        : facilityType.includes("رحمت حضوری") ? "61"
         : duration > 36 ? "50" : duration >= 24 ? "40" : duration > 0 ? "30" : "";
       const counterCode = clean(row["کد باجه"]);
       const counterName = clean(row["نام باجه"]);
       const archiveCode = counterCode && classification ? `${counterCode}-${classification}-${serial}` : null;
-      const facilityNumberForArchive = clean(row["شماره تسهیلات"]) || contractNumber;
-      const facilityTypeCode = facilityType.match(/^(\\d+)\\s*-/)?.[1] ?? null;
+      const facilityNumberForArchive = contractNumber;
+      const facilityTypeCode = contractNumber.trim().split(".")[1] ?? null;
       const facilityCode = facilityTypeCode
         ? await tx.facilityCode.findUnique({ where: { code: facilityTypeCode }, select: { code: true } })
         : null;
@@ -208,7 +210,7 @@ export async function POST(request: NextRequest) {
           serial, serialSort, classification: classification || null, counterName: counterName || null,
           counterCode: counterCode || null, counterLabel: counterCode && counterName ? `${counterCode}-${counterName}` : null,
           status: "فعال", startDate: data.contractDate, endDate: data.maturityDate,
-          duration: data.contractDuration, installmentCount: data.installmentCount,
+          duration: data.contractDuration, installmentCount: clean(row["تعداد اقساط"]) || null,
           repaymentMethod: data.repaymentMethod, approvedAmount: data.facilityAmount,
           remainingAmount: data.facilityAmount, nationalId: borrowerNationalCode,
           facilityCode: facilityCode?.code ?? null, rawData: rawData as Prisma.InputJsonValue,
