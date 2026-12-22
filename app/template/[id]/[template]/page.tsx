@@ -1110,34 +1110,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       body.template-morabaha-annex .subject,
       body.template-morabaha-annex .article-title { font-weight: 900; }
       body.template-morabaha-annex .article { margin-top: 1.5mm; }
-      body.template-morabaha-annex .signature-footer {
-        position: absolute; left: 18mm; right: 14mm; bottom: 10mm;
-        height: 32mm; margin: 0; padding: 0; background: #fff;
-      }
-      body.template-morabaha-annex .signature-table {
-        display: flex; flex-direction: row; direction: rtl;
-        width: 100%; height: 32mm;
-      }
-      body.template-morabaha-annex .signature-cell {
-        display: flex; flex-direction: column; box-sizing: border-box;
-        height: 32mm; min-width: 0; flex: 0 0 auto;
-        border: 1px solid #222; text-align: center; overflow: hidden;
-      }
-      body.template-morabaha-annex .signature-cell:nth-child(1),
-      body.template-morabaha-annex .signature-cell:nth-child(2) { width: 20%; }
-      body.template-morabaha-annex .signature-cell:nth-child(3) { width: 60%; }
-      body.template-morabaha-annex .signature-title {
-        flex: 0 0 auto; margin: 0; padding: 1.5mm 1mm;
-        border-bottom: 1px solid #222; font-size: 8pt; font-weight: 700; line-height: 1.4;
-      }
-      body.template-morabaha-annex .signature-note {
-        flex: 0 0 auto; min-height: 0; margin: 0; padding: 1mm;
-        border-bottom: 1px solid #222; font-size: 7.5pt; line-height: 1.4;
-        text-align: center; overflow-wrap: anywhere;
-      }
-      body.template-morabaha-annex .signature {
-        display: block; flex: 1 1 auto; min-height: 20mm;
-      }
+
       body.template-morabaha-annex .signatures > div {
         min-height: 25mm; border: 1px solid #222; padding: 3mm 2mm;
       }
