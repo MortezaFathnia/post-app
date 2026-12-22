@@ -4,45 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الحاقیه قرارداد</title>
-<style>
-@page{size:A4;margin:16mm 17mm}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Vazirmatn,Tahoma,sans-serif;font-size:9pt;line-height:1.55}
-.page{position:relative;width:176mm;min-height:265mm;margin:0 auto;padding:0 0 4mm;page-break-after:auto;break-after:auto}
-
-.header{height:45mm;position:relative;text-align:center}
-.logo{position:absolute;right:0;top:0;width:36mm;text-align:center;font-weight:800;color:#16865a}
-.logo-mark{font-size:27pt;line-height:1.2}
-.logo-name{font-size:13pt;color:#c52e62}
-.bismillah{padding-top:7mm;font-weight:700}
-.meta{position:absolute;top:13mm;left:0;right:0;display:flex;justify-content:space-between;font-size:10pt}
-.letter-no{margin-top:5mm;text-align:center}
-.stamp{position:absolute;left:0;top:28mm;width:19mm;height:22mm;border:1px solid #222;display:flex;align-items:center;justify-content:center;font-size:9pt}
-h1{text-align:center;font-size:15pt;margin:5mm 0 7mm;font-weight:800}
-.subject{font-weight:800;margin:0 0 4mm}
-p{margin:0 0 3mm;text-align:justify}
-.article{margin-top:2mm}
-.article-title{font-weight:800;display:inline}
-.attachment{margin-top:5mm;font-size:10pt}
-@media screen{body{background:#eee;padding:10mm 0}.page{background:#fff;margin:0 auto 10mm;padding:0 0 8mm;box-shadow:0 1px 8px #bbb}}
-@media print{html,body{background:#fff}.page{margin:0;box-shadow:none;width:auto;min-height:265mm}}
-</style>
 </head>
-<body class="template-morabaha-annex">
-<section class="page">
-  <header class="header">
-    <img src="/logo.svg" alt="لوگو پست بانک ایران" class="logo">
-    <div class="bismillah">بسمه تعالی</div>
-    <div class="meta"><span>تاریخ: {{documentDate}}</span><span>شماره: {{annexNumber}}</span></div>
-    <div class="stamp">جای تمبر</div>
-  </header>
-  <h1>« الحاقیه قرارداد »</h1>
-  <div class="subject">موضوع: درج شرط ضمن عقد وجه التزام تأخیر تأدیه دین</div>
+<body class="template-credit-card-contract template-morabaha-annex">
+<div class="document">
+  <div class="header">
+    <h2 class="bismillah display-flex align-items-center justify-content-center text-bold">بسمه تعالی</h2>
+    <div class="logo-container display-flex align-items-center justify-content-center">
+      <img src="/logo.svg" alt="لوگو پست بانک ایران" class="logo" />
+    </div>
+    <div class="meta display-flex flex-direction-column ml-2 align-items-end">
+      <p>تاریخ: {{documentDate}}</p>
+      <p>شماره: {{annexNumber}}</p>
+    </div>
+    <div class="title-container position-relative display-flex flex-direction-column align-items-center justify-content-center">
+      <h1 class="text-center">« الحاقیه قرارداد »</h1>
+      <div class="stamp">جای تمبر</div>
+    </div>
+  </div>
+  <section class="contract-info">
+  <h2>موضوع: درج شرط ضمن عقد وجه التزام تأخیر تأدیه دین</h2>
   <p>این الحاقیه در تاریخ <b>{{documentDate}}</b> در ارتباط با قرارداد <b>{{contractTypeTitle}}</b> (نوع عقد) شماره <b>{{contractNumber}}</b> مورخ <b>{{contractDate}}</b> فی‌مابین پست بانک ایران به شماره ثبت ۱۲۶۸۷۵ در اداره ثبت شرکت‌های استان تهران، شناسه ملی ۱۰۱۰۱۷۰۷۲۴۷ و شماره اقتصادی ۴۱۱۱۱۱۴۵۵۲۸۴ از یک طرف و آقای/خانم/شرکت <b>{{applicantName}}</b> به شماره ملی/شناسه ملی <b>{{nationalCode}}</b> (مشتری/تسهیلات‌گیرنده) و آقای/خانم/شرکت <b>{{guarantorNames}}</b> به شماره ملی/شناسه ملی <b>{{guarantorNationalCodes}}</b> (ضامن/ضامنین)، به‌عنوان متعهدین قرارداد مذکور، با شرایط زیر تنظیم و به امضای طرفین رسید.</p>
-  <p class="article"><span class="article-title">ماده ۱- اقرار و تعهد:</span> مشتری و ضامن/ضامنین قرارداد اقرار و اعلام می‌نمایند مفاد ماده (۹) دستورالعمل وصول مطالبات غیرجاری مؤسسات اعتباری و جدول مربوط به آن را که تصویر آن به پیوست این الحاقیه ارائه گردیده، مطالعه نموده و از ضوابط، نرخ‌ها و نحوه محاسبه وجه التزام تأخیر تأدیه دین موضوع آن آگاهی کامل دارند و با اطلاع از آثار و تبعات حقوقی آن، توافق و تعهد می‌نمایند در صورت عدم پرداخت تمام یا بخشی از بدهی و تعهدات مالی مشتری در سررسیدهای مقرر، وجه التزام تأخیر تأدیه دین، متناسب با نوع عقد یا خدمت بانکی و طبقه مطالبات غیرجاری، مطابق ضوابط ماده (۹) دستورالعمل مذکور، بر مبنای نرخ <b>{{penaltyRate}}</b> درصد (نرخ مبنا) به‌علاوه <b>{{additionalPenaltyRate}}</b> درصد سالانه (درصد افزوده‌شده متناسب با طبقه مطالبات غیرجاری)، محاسبه و پرداخت می‌گردد.</p>
+  <p class="contract-terms"><span >ماده ۱- اقرار و تعهد:</span> مشتری و ضامن/ضامنین قرارداد اقرار و اعلام می‌نمایند مفاد ماده (۹) دستورالعمل وصول مطالبات غیرجاری مؤسسات اعتباری و جدول مربوط به آن را که تصویر آن به پیوست این الحاقیه ارائه گردیده، مطالعه نموده و از ضوابط، نرخ‌ها و نحوه محاسبه وجه التزام تأخیر تأدیه دین موضوع آن آگاهی کامل دارند و با اطلاع از آثار و تبعات حقوقی آن، توافق و تعهد می‌نمایند در صورت عدم پرداخت تمام یا بخشی از بدهی و تعهدات مالی مشتری در سررسیدهای مقرر، وجه التزام تأخیر تأدیه دین، متناسب با نوع عقد یا خدمت بانکی و طبقه مطالبات غیرجاری، مطابق ضوابط ماده (۹) دستورالعمل مذکور، بر مبنای نرخ <b>{{penaltyRate}}</b> درصد (نرخ مبنا) به‌علاوه <b>{{additionalPenaltyRate}}</b> درصد سالانه (درصد افزوده‌شده متناسب با طبقه مطالبات غیرجاری)، محاسبه و پرداخت می‌گردد.</p>
   <p>تبصره: نرخ مبنا، درصد افزوده‌شده و نرخ نهایی وجه التزام، متناسب با نوع عقد یا خدمت بانکی و طبقه مطالبات غیرجاری، توسط بانک و با رعایت جدول پیوست ماده (۹) دستورالعمل مذکور محاسبه می‌گردد.</p>
-  <p class="article"><span class="article-title">ماده ۲- نحوه محاسبه و دریافت:</span> محاسبه و دریافت وجه التزام موضوع این الحاقیه با رعایت مقررات و ضوابط لازم‌الاجرای بانک مرکزی، از جمله اصلاحات و تغییرات ابلاغی بعدی هیأت عامل بانک مرکزی و متناسب با نوع عقد یا خدمت بانکی و وضعیت مطالبات، انجام و مورد پذیرش متعهدین این الحاقیه می‌باشد.</p>
-<p class="article"><span class="article-title">ماده ۳-</span> سایر شرایط این الحاقیه جزء لاینفک قرارداد اصلی بوده و از تاریخ امضای آن توسط طرفین، معتبر و لازم‌الاجرا است. سایر شرایط و تعهدات مندرج در قرارداد اصلی که مغایرتی با مفاد این الحاقیه نداشته باشد، به قوت و اعتبار خود باقی خواهد بود.</p>
+  <p class="contract-terms"><span >ماده ۲- نحوه محاسبه و دریافت:</span> محاسبه و دریافت وجه التزام موضوع این الحاقیه با رعایت مقررات و ضوابط لازم‌الاجرای بانک مرکزی، از جمله اصلاحات و تغییرات ابلاغی بعدی هیأت عامل بانک مرکزی و متناسب با نوع عقد یا خدمت بانکی و وضعیت مطالبات، انجام و مورد پذیرش متعهدین این الحاقیه می‌باشد.</p>
+<p class="contract-terms"><span >ماده ۳-</span> سایر شرایط این الحاقیه جزء لاینفک قرارداد اصلی بوده و از تاریخ امضای آن توسط طرفین، معتبر و لازم‌الاجرا است. سایر شرایط و تعهدات مندرج در قرارداد اصلی که مغایرتی با مفاد این الحاقیه نداشته باشد، به قوت و اعتبار خود باقی خواهد بود.</p>
   <p style="text-align:center;margin-top:8mm">این الحاقیه در <b>{{annexCopies}}</b> نسخه متحدالمتن تنظیم و پس از قرائت و تأیید مفاد آن به امضای طرفین رسید.</p>
   <div class="signature-footer">
     <div class="signature-table display-flex w-100">
@@ -64,6 +49,7 @@ p{margin:0 0 3mm;text-align:justify}
     </div>
   </div>
   <p class="attachment">* پیوست: تصویر ماده (۹) و جدول مربوط به دستورالعمل وصول مطالبات غیرجاری مؤسسات اعتباری.</p>
-</section>
+  </section>
+</div>
 </body>
 </html>
