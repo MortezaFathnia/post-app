@@ -19,17 +19,11 @@ export default function UploadPage() {
   const [contractNumber, setContractNumber] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [lastSerial, setLastSerial] = useState<string | null>(null);
-  const [uploadWarning, setUploadWarning] = useState("");
-  const [uploadedContractId, setUploadedContractId] = useState<number | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     setError("");
-    setLastSerial(null);
-    setUploadWarning("");
-    setUploadedContractId(null);
 
     if (!contractNumber.trim()) {
       setError("شماره قرارداد الزامی است.");
@@ -63,11 +57,8 @@ export default function UploadPage() {
         );
       }
 
-      // Show the import result first so the user can see any missing-field warning.
-      // The button below opens the generated contract document/template list.
-      setLastSerial(result.lastSerial ?? null);
-      setUploadWarning(result.warning ?? "");
-      setUploadedContractId(result.contractDetailsId);
+      // Open the newly created contract's template list immediately after a successful upload.
+      router.push(`/template/${result.contractDetailsId}`);
     } catch (err) {
       setError(
         err instanceof Error
@@ -158,36 +149,6 @@ export default function UploadPage() {
               )}
             </div>
 
-
-            {uploadedContractId !== null && (
-              <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-4 text-sm text-green-800">
-                <p className="mb-3 font-semibold">اطلاعات جدول اول صفحه DB با موفقیت ثبت شد و قالب‌های قرارداد آماده مشاهده هستند.</p>
-                {uploadWarning && (
-                  <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-800">
-                    {uploadWarning}
-                  </p>
-                )}
-                <label htmlFor="lastSerial" className="mb-2 block font-medium text-gray-700">
-                  سریال
-                </label>
-                <input
-                  id="lastSerial"
-                  type="text"
-                  value={lastSerial ?? ""}
-                  readOnly
-                  dir="ltr"
-                  className="w-full rounded-lg border border-green-300 bg-white px-4 py-3 text-left font-bold text-gray-900"
-                  placeholder="سریالی ثبت نشد"
-                />
-                <button
-                  type="button"
-                  onClick={() => router.push(`/template/${uploadedContractId}`)}
-                  className="mt-3 rounded-lg bg-green-700 px-4 py-2 font-medium text-white transition hover:bg-green-800"
-                >
-                  مشاهده قرارداد
-                </button>
-              </div>
-            )}
 
             {/* Error */}
             {error && (
