@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { prisma } from "@/lib/prisma";
 import ContractsPagination from "./ContractsPagination";
 
@@ -348,6 +349,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
                 </tr>
               ) : (
                 contracts.map((contract, index) => (
+                  <Fragment key={contract.id}>
                   <tr
                     key={contract.id}
                     className="transition hover:bg-slate-50"
@@ -438,7 +440,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
                     </td>
                   </tr>
                   <tr className="bg-slate-50/70">
-                    <td colSpan={8} className="px-5 pb-4">
+                    <td colSpan={7} className="px-5 pb-4">
                       <details className="w-full text-right">
                         <summary className="cursor-pointer whitespace-nowrap rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                           نمایش تمام فیلدها و اطلاعات
@@ -467,6 +469,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
                       </details>
                     </td>
                   </tr>
+                  </Fragment>
                 ))
               )}
             </tbody>
