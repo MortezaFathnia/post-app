@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import ContractsPagination from "./ContractsPagination";
+import ContractsPagination from "../ContractsPagination";
 
 function getContractTypeTitle(contractType: string) {
   switch (contractType) {
