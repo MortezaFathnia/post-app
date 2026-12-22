@@ -62,14 +62,14 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
     ? Number(query.pageSize)
     : 20;
   const totalContracts = await prisma.contractDetails.count({
-    where: { creationSource: "EXCEL" },
+    where: { creationSource: { in: ["EXCEL", "MANUAL"] } },
   });
   const totalPages = Math.max(1, Math.ceil(totalContracts / pageSize));
   const page = Math.min(requestedPage, totalPages);
   const firstRecord = totalContracts === 0 ? 0 : (page - 1) * pageSize + 1;
   const lastRecord = Math.min(page * pageSize, totalContracts);
   const contracts = await prisma.contractDetails.findMany({
-    where: { creationSource: "EXCEL" },
+    where: { creationSource: { in: ["EXCEL", "MANUAL"] } },
     orderBy: { createdAt: "desc" },
     skip: (page - 1) * pageSize,
     take: pageSize,
@@ -99,7 +99,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
     await Promise.all([
       prisma.contractDetails.count({
         where: {
-          creationSource: "EXCEL",
+          creationSource: { in: ["EXCEL", "MANUAL"] },
           contractType: "MORABAHA",
           bayeganiRecords: {
             none: { facilityTitle: { contains: "مرابحه کارت اعتباری" } },
@@ -108,15 +108,15 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
       }),
       prisma.contractDetails.count({
         where: {
-          creationSource: "EXCEL",
+          creationSource: { in: ["EXCEL", "MANUAL"] },
           OR: [
             { contractType: "CREDIT_CARD" },
             { bayeganiRecords: { some: { facilityTitle: { contains: "مرابحه کارت اعتباری" } } } },
           ],
         },
       }),
-      prisma.contractDetails.count({ where: { creationSource: "EXCEL", loanType: "MATURITY" } }),
-      prisma.contractDetails.count({ where: { creationSource: "EXCEL", loanType: "INSTALLMENT" } }),
+      prisma.contractDetails.count({ where: { creationSource: { in: ["EXCEL", "MANUAL"] }, loanType: "MATURITY" } }),
+      prisma.contractDetails.count({ where: { creationSource: { in: ["EXCEL", "MANUAL"] }, loanType: "INSTALLMENT" } }),
     ]);
 
   return (
