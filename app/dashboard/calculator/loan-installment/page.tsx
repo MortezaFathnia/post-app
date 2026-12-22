@@ -262,7 +262,7 @@ export default function LoanInstallmentCalculatorPage() {
           <div className="rounded-2xl bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white shadow-sm">
             <p className="text-sm font-medium text-blue-100">{mode === "due" ? "سود تسهیلات" : "مبلغ هر قسط"}</p>
             <p className="mt-3 text-3xl font-extrabold tabular-nums">{valid && calculated ? money(result.installment) : "—"}</p>
-            <p className="mt-2 text-xs text-blue-100">تومان · {mode === "due" ? `${numberValue(durationDays, 0).toLocaleString("fa-IR")} ${dueDurationUnit === "month" ? "ماه" : "روز"}` : `${result.count.toLocaleString("fa-IR")} قسط`}</p>
+            <p className="mt-2 text-xs text-blue-100">ریال · {mode === "due" ? `${numberValue(durationDays, 0).toLocaleString("fa-IR")} ${dueDurationUnit === "month" ? "ماه" : "روز"}` : `${result.count.toLocaleString("fa-IR")} قسط`}</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -273,7 +273,7 @@ export default function LoanInstallmentCalculatorPage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <p className="text-xs text-slate-500">{mode === "qard" ? "مجموع کارمزد" : "مجموع سود"}</p>
               <p className="mt-2 text-lg font-extrabold text-slate-900">{valid && calculated ? money(result.totalInterest) : "—"}</p>
-              <p className="mt-1 text-[11px] text-slate-400">تومان</p>
+              <p className="mt-1 text-[11px] text-slate-400">ریال</p>
             </div>
           </div>
           {(mode === "standard" || mode === "due") && (
