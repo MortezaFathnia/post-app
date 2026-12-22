@@ -17,20 +17,6 @@ function getContractTypeTitle(contractType: string) {
   }
 }
 
-function getFacilityGroupTitle(contractType: string | null, facilityTitles: (string | null)[]) {
-  // The Persian facility title is the source of truth for credit-card contracts.
-  if (facilityTitles.some((title) => title?.includes("مرابحه کارت اعتباری"))) {
-    return "مرابحه کارت اعتباری";
-  }
-  switch (contractType) {
-    case "MORABAHA": return "مرابحه";
-    case "CREDIT_CARD": return "مرابحه کارت اعتباری";
-    case "INTEREST_FREE_LOAN": return "قرض الحسنه";
-    case "DEBT_DISCOUNTING": return "خرید دین";
-    default: return facilityTitles.find((title) => Boolean(title?.trim()))?.trim() || "سایر / نامشخص";
-  }
-}
-
 function getLoanTypeTitle(
   loanType: string | null,
   installmentCount: string | null,
