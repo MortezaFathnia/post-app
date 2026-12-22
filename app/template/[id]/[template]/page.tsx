@@ -1065,69 +1065,84 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const a4AnnexStyles = template === "annex" ? `
     <style id="a4-annex-layout">
       @page { size: A4 portrait; margin: 0; }
-      html, body { margin: 0 !important; padding: 0 !important; background: #e5e7eb !important; }
-      body.template-morabaha-annex {
-        display: flex; flex-direction: column; align-items: center;
-        color: #111; font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+      html, body {
+        width: 100%; min-height: 100%; margin: 0 !important; padding: 0 !important;
+        background: #e5e7eb !important;
       }
-      body.template-morabaha-annex .page {
-        position: relative; box-sizing: border-box; flex: 0 0 297mm;
-        width: 210mm; height: 297mm; min-height: 297mm;
-        margin: 10mm auto; padding: 9mm 14mm 18mm 18mm;
-        overflow: hidden; background: #fff;
+      body.template-morabaha-annex {
+        display: flex; justify-content: center; align-items: flex-start;
+        direction: rtl; color: #111;
+        font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+      }
+      body.template-morabaha-annex .document {
+        position: relative; box-sizing: border-box;
+        flex: 0 0 210mm; width: 210mm; min-width: 210mm;
+        min-height: 297mm; margin: 10mm auto;
+        padding: 9mm 14mm 48mm 18mm;
+        background: #fff; color: #111;
         box-shadow: 0 2px 12px rgba(0,0,0,.14);
-        page-break-after: always; break-after: page;
         font-size: 9.2pt; line-height: 1.82;
       }
-      body.template-morabaha-annex .page:last-child { page-break-after: auto; break-after: auto; }
       body.template-morabaha-annex .header {
-        position: relative; height: 39mm; text-align: center;
-      }
-      body.template-morabaha-annex .logo {
-        position: absolute; right: 0; top: 0; width: 29mm; height: 29mm;
-        object-fit: contain;
+        position: relative; display: flex; flex-direction: column;
+        align-items: center; min-height: 0; margin: 0 0 3mm;
+        padding: 0 0 2mm; border-bottom: 0; text-align: center;
       }
       body.template-morabaha-annex .bismillah {
-        padding-top: 0; font-size: 10pt; font-weight: 800; line-height: 1.8;
+        margin: 0; padding-top: 0; font-size: 10pt;
+        font-weight: 800; line-height: 1.8;
+      }
+      body.template-morabaha-annex .logo-container {
+        display: flex; justify-content: center; align-items: flex-start;
+        padding-top: 2mm;
+      }
+      body.template-morabaha-annex .logo {
+        display: block; width: 29mm; height: 29mm; object-fit: contain;
       }
       body.template-morabaha-annex .meta {
-        position: absolute; top: 12mm; left: 0; right: 0;
-        display: flex; justify-content: space-between;
-        font-size: 9pt; font-weight: 700; line-height: 1.8;
+        align-items: flex-start; align-self: flex-start; margin: 0;
+        font-size: 9pt; font-weight: 700; line-height: 1.8; white-space: nowrap;
       }
-      body.template-morabaha-annex .letter-no { margin-top: 3mm; }
+      body.template-morabaha-annex .meta p { margin: 0; }
+      body.template-morabaha-annex .title-container {
+        position: relative; min-height: 24mm; width: 100%;
+        display: flex; align-items: center; justify-content: center;
+        text-align: center;
+      }
+      body.template-morabaha-annex .title-container h1 {
+        margin: 0; font-size: 12pt; font-weight: 900; line-height: 1.8;
+      }
       body.template-morabaha-annex .stamp {
-        position: absolute; left: 0; top: 23mm; width: 22mm; height: 27mm;
-        border: 1px solid #111; font-size: 9pt; font-weight: 700;
-        line-height: 1.8; text-align: center;
+        position: absolute; top: 0; left: 0; width: 22mm; height: 27mm;
+        display: flex; align-items: center; justify-content: center;
+        padding: 2mm; border: 1px solid #111;
+        font-size: 9pt; font-weight: 700; text-align: center; line-height: 1.8;
       }
-      body.template-morabaha-annex h1 {
-        margin: 2mm 0 5mm; font-size: 12pt; font-weight: 900; line-height: 1.8;
+      body.template-morabaha-annex .contract-info {
+        margin: 0 0 2.2mm; padding: 0; font-size: 9.2pt;
+        line-height: 1.82; text-align: justify; color: #111;
       }
-      body.template-morabaha-annex p {
-        margin: 0 0 2.5mm; line-height: 1.82; text-align: justify;
+      body.template-morabaha-annex .contract-info h2 {
+        margin: 1.2mm 0 1.8mm; font-size: 9.5pt;
+        line-height: 1.7; font-weight: 900;
       }
-      body.template-morabaha-annex .subject,
-      body.template-morabaha-annex .article-title { font-weight: 900; }
-      body.template-morabaha-annex .article { margin-top: 1.5mm; }
-
-      body.template-morabaha-annex .signatures > div {
-        min-height: 25mm; border: 1px solid #222; padding: 3mm 2mm;
+      body.template-morabaha-annex .contract-info p {
+        margin: 0 0 1.8mm; line-height: inherit; text-align: justify;
       }
-      body.template-morabaha-annex .sign-label {
-        min-height: 9mm; margin-bottom: 5mm; font-weight: 800;
+      body.template-morabaha-annex .signature-footer {
+        position: absolute; left: 18mm; right: 14mm; bottom: 10mm;
+        height: 32mm; margin: 0; padding: 0; background: #fff;
       }
-      body.template-morabaha-annex .sign-name { margin-top: 3mm; }
-      body.template-morabaha-annex .attachment { margin-top: 17mm; font-size: 8.5pt; }
       @media print {
-        html, body { width: 210mm !important; background: #fff !important; }
-        body.template-morabaha-annex { display: block; }
-        body.template-morabaha-annex .page {
-          width: 210mm; height: 297mm; min-height: 297mm;
-          margin: 0; box-shadow: none; overflow: hidden;
-          page-break-after: always; break-after: page;
+        html, body {
+          width: 210mm !important; min-width: 210mm !important;
+          min-height: 0 !important; background: #fff !important;
         }
-        body.template-morabaha-annex .page:last-child { page-break-after: auto; break-after: auto; }
+        body.template-morabaha-annex { display: block; }
+        body.template-morabaha-annex .document {
+          width: 210mm; min-width: 210mm; min-height: 297mm;
+          margin: 0; box-shadow: none;
+        }
       }
     </style>` : "";
   const a4ApprovalStyles = template === "approval" ? `
