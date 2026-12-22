@@ -265,6 +265,17 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     ...contract,
     ...archiveRawData,
     ...guarantorData,
+    guarantorNames: guarantorLinks
+      .map((link) => link.customer
+        ? ([link.customer.name, link.customer.lastName].filter(Boolean).join(" ").trim() || link.customer.companyName || "")
+        : "")
+      .filter(Boolean)
+      .join("، "),
+    guarantorNationalCodes: guarantorLinks
+      .map((link) => link.customer?.nationalCode ?? "")
+      .filter(Boolean)
+      .join("، "),
+    annexCopies: "۳",
     ...(borrower ?? {}),
     // Explicitly prioritize the linked BORROWER Customer over contract and Excel fields.
     name: borrower?.personType === "حقوقی" ? borrower.companyName ?? "" : borrowerFullName,
