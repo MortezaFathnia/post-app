@@ -10,7 +10,7 @@ function clean(value: unknown): string {
 }
 
 function splitName(value: string) {
-  const parts = value.trim().split(/\\s+/).filter(Boolean);
+  const parts = value.trim().split(/\s+/).filter(Boolean);
   return { name: parts.shift() ?? "", lastName: parts.join(" ") };
 }
 
