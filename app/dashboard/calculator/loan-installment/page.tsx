@@ -42,7 +42,7 @@ const formatAmount = (value: string) => {
 
 export default function LoanInstallmentCalculatorPage() {
   const [mode, setMode] = useState<LoanMode>("standard");
-  const [amount, setAmount] = useState("100,000,000");
+  const [amount, setAmount] = useState("1,000,000,000");
   const [annualRate, setAnnualRate] = useState("23");
   const [months, setMonths] = useState("36");
   const [durationDays, setDurationDays] = useState("365");
@@ -94,11 +94,12 @@ export default function LoanInstallmentCalculatorPage() {
     // Excel workbook outputs (amounts displayed in rial):
     // Installment tab: note = ROUNDUP(ROUND(total installments * 1.3, 0), -(LEN(value) - 2))
     // Due-date tab: note = ROUNDUP(ROUND(total settlement * 1.3, 0), -(LEN(value) - 2))
-    // Both tabs: invoice = principal * 1.25. Calculator input is toman,
-    // so convert to rial before applying the workbook formulas.
-    const amountForNote = mode === "due" ? totalPayment : installment * count;
-    const promissoryNoteRequired = calculatePromissoryNoteRequired(amountForNote);
-    const installmentInvoiceAmount = principal * 1.25 * 10;
+    // All calculator amounts are entered and calculated in rial.
+    // The shared promissory-note helper accepts toman, so convert only
+    // its input while preserving its rial output.
+    const amountForNoteRial = mode === "due" ? totalPayment : installment * count;
+    const promissoryNoteRequired = calculatePromissoryNoteRequired(amountForNoteRial / 10);
+    const installmentInvoiceAmount = principal * 1.25;
 
     return {
       installment,
@@ -197,7 +198,7 @@ export default function LoanInstallmentCalculatorPage() {
             ) : (
             <>
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-slate-700">مبلغ وام (تومان)</span>
+              <span className="mb-2 block text-sm font-semibold text-slate-700">مبلغ وام (ریال)</span>
               <input inputMode="numeric" type="text" min="1" value={amount} onChange={(event) => { setAmount(formatAmount(event.target.value)); setCalculated(false); }} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-left text-lg font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100" />
             </label>
             <label className="block">
@@ -267,7 +268,7 @@ export default function LoanInstallmentCalculatorPage() {
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <p className="text-xs text-slate-500">مجموع بازپرداخت</p>
               <p className="mt-2 text-lg font-extrabold text-slate-900">{valid && calculated ? money(result.totalPayment) : "—"}</p>
-              <p className="mt-1 text-[11px] text-slate-400">تومان</p>
+              <p className="mt-1 text-[11px] text-slate-400">ریال</p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
               <p className="text-xs text-slate-500">{mode === "qard" ? "مجموع کارمزد" : "مجموع سود"}</p>
@@ -312,7 +313,7 @@ export default function LoanInstallmentCalculatorPage() {
           <div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-bold text-slate-900">جدول بازپرداخت اقساط</h2>
-              <p className="mt-1 text-xs text-slate-500">مبالغ به تومان نمایش داده شده‌اند.</p>
+              <p className="mt-1 text-xs text-slate-500">تمام مبالغ به ریال نمایش داده شده‌اند.</p>
             </div>
             <button type="button" onClick={() => window.print()} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 print:hidden">چاپ / ذخیره PDF</button>
           </div>
