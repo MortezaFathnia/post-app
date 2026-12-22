@@ -41,6 +41,85 @@ function getApplicantName(customer: {
   return [customer.name, customer.lastName].filter(Boolean).join(" ") || "-";
 }
 
+const fieldLabels: Record<string, string> = {
+  id: "شناسه", facilityNumber: "شماره تسهیلات", customerNumber: "شماره مشتری",
+  contractReference: "شماره اندیکاتور", contractNumber: "شماره قرارداد",
+  creationSource: "منبع ثبت", contractType: "نوع قرارداد", loanType: "نوع تسهیلات",
+  contractDate: "تاریخ قرارداد", requestNumber: "شماره درخواست", requestDate: "تاریخ درخواست",
+  approvalNumber: "شماره مصوبه", approvalDate: "تاریخ مصوبه", maturityDate: "تاریخ سررسید",
+  facilityDescription: "شرح تسهیلات", economicSector: "بخش اقتصادی", useOfFunds: "مورد مصرف",
+  transactionDescription: "شرح معامله", salePrice: "کل بهای فروش", salePriceWords: "بهای فروش به حروف",
+  purchasePrice: "قیمت تمام‌شده خرید", profitAmount: "سود بانک", interestRate: "نرخ تسهیلات",
+  latePaymentBaseRate: "نرخ پایه وجه التزام", latePaymentRate: "نرخ وجه التزام",
+  prepayment: "پیش‌دریافت", payableAmount: "مبلغ قابل پرداخت", facilityAmount: "مبلغ تسهیلات",
+  contractDuration: "مدت تسهیلات", repaymentMethod: "نحوه بازپرداخت", gracePeriod: "دوران تنفس",
+  installmentCount: "تعداد اقساط", installmentInterval: "فاصله اقساط",
+  firstInstallmentDate: "تاریخ اولین قسط", firstQardInstallmentDate: "تاریخ اولین قسط قرض‌الحسنه",
+  bankParticipationPercent: "درصد مشارکت بانک", proposedPartnershipProfit: "سود پیشنهادی مشارکت",
+  proposedMudarabahProfit: "سود پیشنهادی مضاربه", collateralType: "نوع وثیقه",
+  collateralDescription: "شرح وثیقه", collateralValue: "ارزش وثیقه",
+  name: "نام", lastName: "نام خانوادگی", fatherName: "نام پدر", birthDate: "تاریخ تولد",
+  birthCertificateNumber: "شماره شناسنامه", birthPlace: "محل صدور", birthCertificateSerial: "سریال شناسنامه",
+  personType: "نوع شخص", nationalCode: "کد ملی", postalCode: "کد پستی", passportNumber: "شماره گذرنامه",
+  occupation: "شغل", installmentAmount: "مبلغ قسط", residence: "مقیم", address: "آدرس منزل",
+  workAddress: "آدرس محل کار", landline: "تلفن منزل", workPhone: "تلفن محل کار", mobile: "موبایل",
+  accountNumber: "شماره حساب", accountOpeningDate: "تاریخ افتتاح حساب",
+  longTermDepositNumber: "شماره سپرده بلندمدت", longTermDepositAmount: "مبلغ سپرده بلندمدت",
+  companyName: "نام شرکت", registrationNumber: "شماره ثبت", registrationDate: "تاریخ ثبت شرکت",
+  registrationOffice: "محل ثبت", companyEconomicCode: "کد اقتصادی", companyNationalId: "شناسه ملی شرکت",
+  sourceFile: "نام فایل منبع", sheetName: "نام شیت", sourceRow: "ردیف منبع",
+  archiveCode: "کد بایگانی", facilityTitle: "عنوان تسهیلات", serial: "سریال",
+  serialSort: "ترتیب سریال", classification: "طبقه‌بندی", counterName: "نام باجه",
+  counterCode: "کد باجه", counterLabel: "باجه", status: "وضعیت", startDate: "تاریخ شروع",
+  endDate: "تاریخ پایان", bailDeliveryDate: "تاریخ تحویل وثیقه", duration: "مدت",
+  approvedAmount: "مبلغ مصوب", remainingAmount: "مانده تسهیلات", nationalId: "کد ملی",
+  facilityCode: "کد نوع تسهیلات", createdAt: "تاریخ ایجاد", updatedAt: "آخرین ویرایش",
+};
+
+function fieldLabel(key: string) {
+  return fieldLabels[key] ?? key.replace(/([A-Z])/g, " $1");
+}
+
+function fieldText(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "-";
+  if (value instanceof Date) return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    dateStyle: "short", timeZone: "Asia/Tehran",
+  }).format(value);
+  if (typeof value === "boolean") return value ? "بله" : "خیر";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+
+function DetailFields({ title, data, omit = [] }: {
+  title: string;
+  data: Record<string, unknown> | null | undefined;
+  omit?: string[];
+}) {
+  if (!data) return null;
+  const entries = Object.entries(data).filter(([key, value]) =>
+    !omit.includes(key) && value !== null && value !== undefined && value !== "",
+  );
+  if (!entries.length) return null;
+  return (
+    <section className="rounded-xl border border-slate-200 bg-white p-4">
+      <h4 className="mb-3 font-bold text-slate-800">{title}</h4>
+      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {entries.map(([key, value]) => (
+          <div key={key} className="min-w-0 rounded-lg bg-slate-50 p-3">
+            <dt className="text-xs text-slate-500">{fieldLabel(key)}</dt>
+            <dd className="mt-1 break-words text-sm font-medium text-slate-800">{fieldText(value)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function RawDataFields({ data }: { data: unknown }) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  return <DetailFields title="اطلاعات اصلی فایل بارگذاری‌شده" data={data as Record<string, unknown>} />;
+}
+
 function formatUploadDate(date: Date) {
   return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
     year: "numeric",
@@ -74,23 +153,13 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
     skip: (page - 1) * pageSize,
     take: pageSize,
     include: {
+      customer: true,
       customerLinks: {
-        where: { role: "BORROWER" },
-        include: {
-          customer: {
-            select: {
-              nationalCode: true,
-              name: true,
-              lastName: true,
-              companyName: true,
-            },
-          },
-        },
-        take: 1,
+        include: { customer: true },
+        orderBy: { createdAt: "asc" },
       },
       bayeganiRecords: {
-        select: { facilityTitle: true },
-        take: 1,
+        orderBy: { createdAt: "desc" },
       },
     },
   });
@@ -365,6 +434,32 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
                           قرارداد
                         </Link>
                       </div>
+                      <details className="mt-2 max-w-[360px] text-right">
+                        <summary className="cursor-pointer whitespace-nowrap rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                          نمایش تمام فیلدها و اطلاعات
+                        </summary>
+                        <div className="fixed inset-0 z-40 overflow-y-auto bg-slate-900/40 p-4" onClick={undefined}>
+                          <div className="mx-auto my-6 max-w-7xl rounded-2xl bg-slate-50 p-5 shadow-2xl">
+                            <div className="mb-4 flex items-center justify-between gap-3">
+                              <h3 className="text-lg font-bold text-slate-900">تمام اطلاعات قرارداد {contract.contractNumber || contract.facilityNumber || contract.id}</h3>
+                              <span className="text-xs text-slate-500">برای بستن، جزئیات را جمع کنید.</span>
+                            </div>
+                            <div className="space-y-4">
+                              <DetailFields title="اطلاعات قرارداد" data={contract as unknown as Record<string, unknown>} omit={["customer", "customerLinks", "bayeganiRecords"]} />
+                              {contract.customer && <DetailFields title="اطلاعات مشتری اصلی" data={contract.customer as unknown as Record<string, unknown>} />}
+                              {contract.customerLinks.map((link) => (
+                                <DetailFields key={link.customerNumber + link.role} title={link.role === "BORROWER" ? "اطلاعات متقاضی" : link.role === "GUARANTOR_1" ? "اطلاعات ضامن اول" : link.role === "GUARANTOR_2" ? "اطلاعات ضامن دوم" : link.role === "GUARANTOR_3" ? "اطلاعات ضامن سوم" : "اطلاعات مشتری مرتبط"} data={link.customer as unknown as Record<string, unknown>} />
+                              ))}
+                              {contract.bayeganiRecords.map((record) => (
+                                <div key={record.id} className="space-y-3">
+                                  <DetailFields title={`اطلاعات بایگانی — رکورد ${record.id}`} data={record as unknown as Record<string, unknown>} omit={["rawData"]} />
+                                  <RawDataFields data={record.rawData} />
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </details>
                     </td>
                   </tr>
                 ))
