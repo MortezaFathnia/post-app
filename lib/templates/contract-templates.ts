@@ -58,6 +58,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         description: "گزارش خلاصه پرونده تسهیلات",
         file: "summary.html",
       },
+      {
+        id: "annex",
+        title: "الحاقیه قرارداد",
+        description: "الحاقیه درج شرط وجه التزام تأخیر تأدیه دین",
+        file: "annex.html",
+      },
+
 
     ],
   },
@@ -97,6 +104,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         description: "گزارش خلاصه پرونده تسهیلات",
         file: "summary.html",
       },
+      {
+        id: "annex",
+        title: "الحاقیه قرارداد",
+        description: "الحاقیه درج شرط وجه التزام تأخیر تأدیه دین",
+        file: "annex.html",
+      },
+
 
     ],
   },
@@ -131,6 +145,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         description: "گزارش خلاصه پرونده تسهیلات",
         file: "summary.html",
       },
+      {
+        id: "annex",
+        title: "الحاقیه قرارداد",
+        description: "الحاقیه درج شرط وجه التزام تأخیر تأدیه دین",
+        file: "annex.html",
+      },
+
 
     ],
   },
@@ -144,6 +165,13 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         description: "گزارش خلاصه پرونده تسهیلات",
         file: "summary.html",
       },
+      {
+        id: "annex",
+        title: "الحاقیه قرارداد",
+        description: "الحاقیه درج شرط وجه التزام تأخیر تأدیه دین",
+        file: "annex.html",
+      },
+
     ],
   },
 ];
