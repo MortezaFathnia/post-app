@@ -145,7 +145,6 @@ export async function POST(request: NextRequest) {
 
       for (const guarantor of guarantors) {
         const n = guarantor.n;
-        const prefix = `ضامن ${n}`;
         const saved = await saveCustomer({
           fullName: guarantor.fullName, nationalCode: guarantor.nationalCode, customerNumber: guarantor.customerNumber,
           postalCode: clean(row[`کد پستی ضامن ${n}`]) || null,
