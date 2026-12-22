@@ -87,7 +87,14 @@ const personFields = (suffix: "مدیون" | "ضامن 1" | "ضامن 2" | "ضا
 const applicantFields = personFields("مدیون");
 const guarantorFields = [personFields("ضامن 1"), personFields("ضامن 2"), personFields("ضامن 3")];
 
-function normalizeDigits(value: string) {\n  return value.replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))).replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/\\D/g, "");\n}\n\nexport default function ManualContractWizard() {
+function normalizeDigits(value: string) {
+  return value
+    .replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/\D/g, "");
+}
+
+export default function ManualContractWizard() {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>({});
   const [activeStep, setActiveStep] = useState("facility");
@@ -117,7 +124,7 @@ function normalizeDigits(value: string) {\n  return value.replace(/[۰-۹]/g, di
       return false;
     }
     if (step.id === "applicant") {
-      const nationalCode = (values["کدملی/شناسه ملی مدیون"] ?? "").replace(/\D/g, "");
+      const nationalCode = normalizeDigits(values["کدملی/شناسه ملی مدیون"] ?? "");
       if (nationalCode.length !== 10) {
         setError("کد ملی متقاضی باید ۱۰ رقم باشد.");
         return false;
@@ -125,7 +132,7 @@ function normalizeDigits(value: string) {\n  return value.replace(/[۰-۹]/g, di
     }
     if (step.id.startsWith("guarantor-")) {
       const n = step.id.slice(-1);
-      const nationalCode = (values[`کدملی/شناسه ملی ضامن ${n}`] ?? "").replace(/\D/g, "");
+      const nationalCode = normalizeDigits(values[`کدملی/شناسه ملی ضامن ${n}`] ?? "");
       if (nationalCode.length !== 10) {
         setError(`کد ملی ضامن ${n} باید ۱۰ رقم باشد.`);
         return false;
