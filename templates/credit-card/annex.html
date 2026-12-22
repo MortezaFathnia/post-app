@@ -48,10 +48,24 @@ p{margin:0 0 3mm;text-align:justify}
   <p class="article"><span class="article-title">ماده ۲- نحوه محاسبه و دریافت:</span> محاسبه و دریافت وجه التزام موضوع این الحاقیه با رعایت مقررات و ضوابط لازم‌الاجرای بانک مرکزی، از جمله اصلاحات و تغییرات ابلاغی بعدی هیأت عامل بانک مرکزی و متناسب با نوع عقد یا خدمت بانکی و وضعیت مطالبات، انجام و مورد پذیرش متعهدین این الحاقیه می‌باشد.</p>
 <p class="article"><span class="article-title">ماده ۳-</span> سایر شرایط این الحاقیه جزء لاینفک قرارداد اصلی بوده و از تاریخ امضای آن توسط طرفین، معتبر و لازم‌الاجرا است. سایر شرایط و تعهدات مندرج در قرارداد اصلی که مغایرتی با مفاد این الحاقیه نداشته باشد، به قوت و اعتبار خود باقی خواهد بود.</p>
   <p style="text-align:center;margin-top:8mm">این الحاقیه در <b>{{annexCopies}}</b> نسخه متحدالمتن تنظیم و پس از قرائت و تأیید مفاد آن به امضای طرفین رسید.</p>
-  <div class="signatures">
-    <div><div class="sign-label">امضاء نماینده بانک</div><div>نام و نام خانوادگی: {{branchManager}}</div></div>
-    <div><div class="sign-label">امضاء مشتری/تسهیلات‌گیرنده</div><div class="sign-name">{{applicantName}}</div></div>
-    <div><div class="sign-label">امضاء ضامن / ضامنین</div><div class="sign-name">{{guarantorNames}}</div></div>
+  <div class="signature-footer">
+    <div class="signature-table display-flex w-100">
+      <div class="signature-cell border w-20 display-flex flex-direction-column text-center">
+        <p class="signature-title border-bottom p-2">محل امضا / مهر بانک</p>
+        <p class="signature-note border-bottom">{{branchManager}}</p>
+        <div class="signature"></div>
+      </div>
+      <div class="signature-cell border w-20 display-flex flex-direction-column text-center">
+        <p class="signature-title border-bottom p-2">محل امضا / مهر متقاضی</p>
+        <p class="signature-note border-bottom">{{applicantName}}</p>
+        <div class="signature"></div>
+      </div>
+      <div class="signature-cell border w-60 display-flex flex-direction-column text-center">
+        <p class="signature-title border-bottom p-2">محل امضا / مهر ضامنین / وثیقه‌گذاران</p>
+        <p class="signature-note b-bottom">{{guarantorNames}}</p>
+        <div class="signature"></div>
+      </div>
+    </div>
   </div>
   <p class="attachment">* پیوست: تصویر ماده (۹) و جدول مربوط به دستورالعمل وصول مطالبات غیرجاری مؤسسات اعتباری.</p>
 </section>
