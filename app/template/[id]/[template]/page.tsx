@@ -810,6 +810,14 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const debtDiscountingRequiredPromissoryNoteAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingRepaymentRial > 0
     ? calculatePromissoryNoteRequired(debtDiscountingRepaymentRial / 10)
     : 0;
+  // The debt-discounting check collateral must match a 12-month installment
+  // Morabaha calculation, regardless of the debt-discounting repayment mode.
+  const debtDiscountingCheckRepaymentRial = parseLoanNumber(installmentPrincipal) > 0
+    ? calculateEqualInstallment(installmentPrincipal, installmentRate, 12).totalRepayment
+    : 0;
+  const debtDiscountingCheckCollateralAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingCheckRepaymentRial > 0
+    ? calculatePromissoryNoteRequired(debtDiscountingCheckRepaymentRial / 10)
+    : debtDiscountingRequiredPromissoryNoteAmount;
   const requiredPromissoryNoteAmount = effectiveContractType === "MORABAHA"
     ? calculatePromissoryNoteRequired(morabahaRepaymentRial / 10)
     : effectiveContractType === "CREDIT_CARD"
@@ -841,7 +849,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       collateralTotalValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
       collateralValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
       pledgedCollateralValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
-      checkCollateral: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
+      checkCollateral: formatLoanAmount(debtDiscountingCheckCollateralAmount),
       promissoryCollateral: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
       promissoryNoteDetails: approvalValue(
         archiveRawData["شماره سفته"], archiveRawData["شماره سفته‌ها"],
