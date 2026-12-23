@@ -43,8 +43,8 @@ export async function POST(request: NextRequest) {
     const borrowerNationalCode = digits(clean(row["کدملی/شناسه ملی مدیون"]));
     const borrowerCustomerNumber = clean(row["شماره مشتری مدیون"]);
 
-    if (!contractNumber || !contractCode) {
-      return NextResponse.json({ success: false, error: "شماره قرارداد و شماره اندیکاتور الزامی است." }, { status: 400 });
+    if (!contractNumber) {
+      return NextResponse.json({ success: false, error: "شماره قرارداد الزامی است." }, { status: 400 });
     }
     if (!data.name || !borrowerNationalCode || borrowerNationalCode.length !== 10 || !borrowerCustomerNumber) {
       return NextResponse.json({ success: false, error: "نام متقاضی، کد ملی ۱۰ رقمی و شماره مشتری متقاضی الزامی است." }, { status: 400 });
@@ -122,7 +122,7 @@ export async function POST(request: NextRequest) {
 
       const contractPayload: Prisma.ContractDetailsUncheckedCreateInput = {
         facilityNumber: contractNumber, customerNumber: borrower.customerNumber,
-        contractReference: contractCode, contractNumber, creationSource: "MANUAL",
+        contractReference: contractCode || null, contractNumber, creationSource: "MANUAL",
         contractType: clean(row["نوع تسهیلات(انتخاب شود)"]).includes("خرید دین") ? ContractType.DEBT_DISCOUNTING : data.contractType ?? ContractType.MORABAHA, loanType: data.loanType ?? LoanType.INSTALLMENT,
         contractDate: data.contractDate ?? "", requestNumber: data.requestNumber, requestDate: data.requestDate,
         approvalNumber: data.approvalNumber, approvalDate: data.approvalDate, maturityDate: data.maturityDate,
