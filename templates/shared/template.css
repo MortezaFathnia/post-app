@@ -1285,9 +1285,11 @@ body.template-debt-discounting-contract .document {
   position: relative;
   box-sizing: border-box;
   width: 210mm;
-  margin: 0 auto;
-  padding: 0;
+  min-height: 297mm;
+  margin: 10mm auto;
+  padding: 10mm 16mm 40mm;
   background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
 }
 
 body.template-debt-discounting-contract .header {
@@ -1544,8 +1546,20 @@ body.template-debt-discounting-contract .page-number {
 }
 
 @media screen {
-  html:has(body.template-debt-discounting-contract) {
+  html:has(body.template-debt-discounting-contract),
+  body.template-debt-discounting-contract {
     background: #e5e7eb;
+  }
+
+  body.template-debt-discounting-contract {
+    min-width: 210mm;
+  }
+
+  body.template-debt-discounting-contract .document {
+    width: 210mm;
+    min-width: 210mm;
+    margin: 10mm auto;
+    padding: 10mm 16mm 40mm;
   }
 }
 
@@ -1568,8 +1582,10 @@ body.template-debt-discounting-contract .page-number {
 
   body.template-debt-discounting-contract .document {
     width: 210mm !important;
+    min-width: 210mm !important;
+    min-height: 0 !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 0 16mm 0 !important;
     box-shadow: none !important;
   }
 
