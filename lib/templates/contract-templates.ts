@@ -160,6 +160,30 @@ export const contractTemplateSets: ContractTemplateSet[] = [
     title: "خرید دین",
     templates: [
       {
+        id: "contract",
+        title: "قرارداد خرید دین",
+        description: "قرارداد تسهیلات خرید دین",
+        file: "contract.html",
+      },
+      {
+        id: "commitment",
+        title: "تعهدنامه",
+        description: "تعهدنامه مرتبط با قرارداد خرید دین",
+        file: "commitment.html",
+      },
+      {
+        id: "non-novation",
+        title: "تعهدنامه عدم تبدیل تعهد",
+        description: "فرم تعهدنامه عدم تبدیل تعهد و تحویل چک یا سفته",
+        file: "non-novation.html",
+      },
+      {
+        id: "approval",
+        title: "مصوبه",
+        description: "مصوبه تسهیلات خرید دین",
+        file: "approval.html",
+      },
+      {
         id: "summary",
         title: "خلاصه پرونده",
         description: "گزارش خلاصه پرونده تسهیلات",
@@ -171,7 +195,6 @@ export const contractTemplateSets: ContractTemplateSet[] = [
         description: "الحاقیه درج شرط وجه التزام تأخیر تأدیه دین",
         file: "annex.html",
       },
-
     ],
   },
 ];
