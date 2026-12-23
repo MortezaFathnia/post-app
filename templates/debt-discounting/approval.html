@@ -4,40 +4,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>فرم شماره (۱) - اطلاعات تسهیلات</title>
-
+  <title>مصوبه خرید دین</title>
 </head>
 
 <body class="template-credit-card-approval table-bordered">
   <div class="page">
-
-    <!-- =====================================================
-       HEADER
-       ===================================================== -->
-
     <header class="header display-flex justify-space-around align-center">
-
-      <div class="header-title">
-        فرم شماره (۱)
-      </div>
-
-      <div class="header-subtitle">
-        اطلاعات تسهیلات
-      </div>
-
+      <div class="header-title">مصوبه خرید دین</div>
+      <div class="header-subtitle">فرم تصویب تسهیلات خرید دین</div>
     </header>
 
-
-    <!-- =====================================================
-       جدول (1)
-       اطلاعات متقاضی
-       ===================================================== -->
-    <div class="section-title">
-      جدول (1)-اطلاعات متقاضی
-    </div>
+    <!-- جدول (1): اطلاعات متقاضی -->
+    <div class="section-title">جدول (۱) - اطلاعات متقاضی</div>
     <table class="table-bordered table">
-
       <thead>
         <tr>
           <th>نام متقاضی</th>
@@ -47,377 +26,109 @@
           <th>مرجع تصویب نهایی</th>
         </tr>
       </thead>
-
       <tbody>
         <tr>
-
-          <td>
-            {{applicantName}}
-          </td>
-
-          <td>
-            {{customerTypeTitle}}
-          </td>
-
-          <td>
-            عادی
-            {{approvalType}}
-          </td>
-
-          <td>
-            {{branchName}}
-          </td>
-
-          <td>
-            کمیته اعتبارات شعبه
-            {{finalApprovalAuthority}}
-          </td>
-
+          <td>{{applicantName}}</td>
+          <td>{{customerTypeTitle}}</td>
+          <td>{{approvalType}}</td>
+          <td>{{branchName}}</td>
+          <td>{{finalApprovalAuthority}}</td>
         </tr>
       </tbody>
-
     </table>
-    <!-- =====================================================
-       جدول (2)
-       اطلاعات درخواست
-       ===================================================== -->
-    <div class="section-title">
-      جدول (۲)-اطلاعات درخواست
-    </div>
+
+    <!-- جدول (2): اطلاعات درخواست و بررسی -->
+    <div class="section-title">جدول (۲) - اطلاعات درخواست و بررسی</div>
     <table class="table-2">
       <tbody>
         <tr>
-          <th class="label">
-            شماره درخواست
-          </th>
-          <td class="value-cell">
-            {{requestNumber}}
-          </td>
-          <th class="label">
-            تاریخ درخواست
-          </th>
-          <td class="value-cell">
-            {{requestDate}}
-          </td>
+          <th class="label">شماره درخواست</th>
+          <td class="value-cell">{{requestNumber}}</td>
+          <th class="label">تاریخ درخواست</th>
+          <td class="value-cell">{{requestDate}}</td>
         </tr>
         <tr>
-          <th class="label">
-            مبلغ درخواست
-          </th>
-          <td class="value-cell">
-            {{requestedAmount}}
-          </td>
-          <th class="label">
-            شناسه / کد ملی
-          </th>
-          <td class="value-cell">
-            {{nationalCode}}
-          </td>
+          <th class="label">مبلغ درخواست</th>
+          <td class="value-cell">{{requestedAmount}} ریال</td>
+          <th class="label">شناسه ملی / کد ملی</th>
+          <td class="value-cell">{{nationalCode}}</td>
         </tr>
-
         <tr>
-
-          <th class="label">
-            شماره / کد اقتصادی
-          </th>
-
-          <td class="value-cell">
-            {{economicCode}}
-          </td>
-
-          <td colspan="2">
-          </td>
-
+          <th class="label">شماره / کد اقتصادی</th>
+          <td colspan="3">{{economicCode}}</td>
         </tr>
-
         <tr>
-
-          <th class="label">
-            نام کارشناس اعتباری /
-            مسئول تهیه گزارش
-          </th>
-
-          <td colspan="3">
-            {{creditExpertName}}
-          </td>
-
+          <th class="label">نام کارشناس اعتباری</th>
+          <td colspan="3">{{creditExpertName}}</td>
         </tr>
-
         <tr>
-
-          <th class="label">
-            شماره گزارش
-          </th>
-
-          <td>
-            {{reportNumber}}
-          </td>
-
-          <th class="label">
-            تاریخ گزارش کارشناسی
-          </th>
-
-          <td>
-            {{reportDate}}
-          </td>
-
+          <th class="label">شماره و تاریخ گزارش کارشناسی</th>
+          <td>{{reportNumber}}</td>
+          <th class="label">تاریخ گزارش</th>
+          <td>{{reportDate}}</td>
         </tr>
-
         <tr>
-
-          <th class="label">
-            شماره پاسخ حوزه
-          </th>
-
-          <td>
-            {{areaResponseNumber}}
-          </td>
-
-          <th class="label">
-            تاریخ پاسخ حوزه مالیاتی
-          </th>
-
-          <td>
-            {{taxResponseDate}}
-          </td>
-
+          <th class="label">شماره پاسخ حوزه مالیاتی</th>
+          <td>{{areaResponseNumber}}</td>
+          <th class="label">تاریخ پاسخ حوزه مالیاتی</th>
+          <td>{{taxResponseDate}}</td>
         </tr>
-
         <tr>
-
-          <th class="label">
-            منبع تأمین تسهیلات
-          </th>
-
-          <td colspan="3">
-            منابع داخلی
-            {{financingSource}}
-          </td>
-
+          <th class="label">منبع تأمین تسهیلات</th>
+          <td colspan="3">{{financingSource}}</td>
         </tr>
-
         <tr>
-
-          <th class="label">
-            محل مصرف
-          </th>
-
-          <td colspan="3">
-            گناباد
-            {{placeOfUse}}
-          </td>
-
+          <th class="label">محل مصرف</th>
+          <td colspan="3">{{placeOfUse}}</td>
         </tr>
-
-        <tr>
-
-          <th class="label">
-            کد فعالیت SIC
-          </th>
-
-          <td colspan="3">
-            01
-            {{sicCode}}
-          </td>
-
-        </tr>
-
       </tbody>
-
     </table>
 
-
-    <!-- =====================================================
-       جدول (3)
-       مبلغ و شرایط تسهیلات
-       ===================================================== -->
-
-    <div class="section-title">
-      مبلغ و شرایط تسهیلات
-    </div>
-
+    <!-- جدول (3): مبلغ تسهیلات و نرخ سود -->
+    <div class="section-title">جدول (۳) - مبلغ تسهیلات و نرخ سود</div>
     <table class="table-3">
-
       <thead>
         <tr>
           <th>ردیف</th>
           <th>شرح</th>
-          <th>حروف</th>
-          <th>مبلغ / توضیحات</th>
+          <th>مبلغ به حروف</th>
+          <th>مبلغ به عدد</th>
           <th>واحد</th>
         </tr>
       </thead>
-
       <tbody>
-
         <tr>
-
           <td>۱</td>
-
-          <td>
-            مبلغ خرید نقدی
-          </td>
-
-          <td>
-            {{purchasePriceWords}}
-          </td>
-
-          <td>
-            {{purchasePrice}}
-          </td>
-
-          <td>
-            ریال
-          </td>
+          <td>مبلغ تسهیلات مصوب</td>
+          <td>{{approvedFacilityAmountWords}}</td>
+          <td>{{approvedFacilityAmount}}</td>
+          <td>ریال</td>
         </tr>
-
         <tr>
-
           <td>۲</td>
-
-          <td>
-            مبلغ تسهیلات مصوب
-          </td>
-
-          <td>
-            {{approvedFacilityAmountWords}}
-          </td>
-
-          <td>
-            {{approvedFacilityAmount}}
-          </td>
-
-          <td>
-            ریال
-          </td>
-
+          <td>نرخ سود</td>
+          <td colspan="2">{{interestRate}}</td>
+          <td>درصد</td>
         </tr>
-
-        <tr>
-
-          <td>۳</td>
-
-          <td>
-            پیش پرداخت مشتری
-          </td>
-
-          <td>
-            {{prepaymentWords}}
-          </td>
-
-          <td>
-            {{prepayment}}
-          </td>
-          <td>
-            ریال
-          </td>
-        </tr>
-
-        <tr>
-
-          <td>۴</td>
-
-          <td colspan="2">
-            هدف از پرداخت
-          </td>
-
-          <td colspan="2">
-            {{facilityPurpose}}
-          </td>
-
-        </tr>
-
-        <tr>
-
-          <td>۵</td>
-
-          <td colspan="2">
-            نحوه پرداخت تسهیلات
-          </td>
-
-          <td colspan="2">
-            {{paymentMethod}}
-          </td>
-
-        </tr>
-
-        <tr>
-
-          <td>۶</td>
-
-          <td colspan="2">
-            نرخ سود
-          </td>
-
-          <td colspan="2">
-            {{interestRate}}
-            درصد
-          </td>
-
-        </tr>
-
       </tbody>
-
     </table>
 
-
-    <!-- =====================================================
-       جدول (4)
-       دوره بازپرداخت
-       ===================================================== -->
-
-    <div class="section-title">
-      جدول (۴)
-    </div>
-
+    <!-- جدول (4): نوع عقد و مدت -->
+    <div class="section-title">جدول (۴) - نوع عقد و مدت قرارداد</div>
     <table class="table-4">
-
       <thead>
         <tr>
-          <th>
-            مدت تا سررسید قرارداد
-          </th>
-
-          <th>
-            دوره تنفس (برحسب روز)
-          </th>
-
-          <th>
-            تعداد اقساط
-          </th>
-
-          <th>
-            فاصله اقساط
-          </th>
+          <th>نوع عقد</th>
+          <th>مدت یا سررسید قرارداد (ماه)</th>
         </tr>
       </thead>
-
       <tbody>
-
         <tr>
-
-          <td>
-            {{contractDuration}}
-          </td>
-
-          <td>
-            {{gracePeriodDays}}
-          </td>
-
-          <td>
-            {{installmentCount}}
-          </td>
-
-          <td>
-            {{installmentInterval}}
-          </td>
-
+          <td>خرید دین</td>
+          <td>{{contractDuration}}</td>
         </tr>
-
       </tbody>
-
     </table>
-
 
     <!-- =====================================================
        جدول (5)
