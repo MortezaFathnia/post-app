@@ -1030,6 +1030,11 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       }
     </style>` : "";
+  const a4DebtDiscountingStyles = template === "contract"
+    ? a4ContractStyles
+        .replaceAll("a4-contract-pagination", "a4-debt-discounting-pagination")
+        .replaceAll("template-morabaha-contract", "template-debt-discounting-contract")
+    : "";
   const a4CommitmentStyles = template === "commitment" ? `
     <style id="a4-commitment-centering">
       @page { size: A4 portrait; margin: 0; }
@@ -1269,7 +1274,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         }
       }
     </style>` : "";
-  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4DebtDiscountingStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
@@ -1280,7 +1285,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     <script id="a4-page-builder">
       (() => {
         const buildPages = () => {
-          const doc = document.querySelector("body.template-morabaha-contract .document");
+          const doc = document.querySelector("body.template-morabaha-contract .document, body.template-debt-discounting-contract .document");
           if (!doc || doc.dataset.paginationStatus === "complete" || doc.dataset.paginationStatus === "building") return;
           doc.dataset.paginationStatus = "building";
 
