@@ -214,7 +214,12 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
     const rawData = record.rawData && typeof record.rawData === "object" && !Array.isArray(record.rawData)
       ? record.rawData as Record<string, unknown>
       : {};
-    return String(rawData["نوع تسهیلات"] ?? record.facilityTitle ?? rawData["عنوان تسهیلات"] ?? "");
+    const normalizedEntries = Object.entries(rawData).map(([key, value]) => [normalizeClassificationText(key), value] as const);
+    const facilityTypeValue = normalizedEntries.find(([key, value]) =>
+      ["نوع تسهیلات", "نوع وام", "عنوان تسهیلات"].includes(key) &&
+      value !== null && value !== undefined && String(value).trim()
+    )?.[1];
+    return String(facilityTypeValue ?? record.facilityTitle ?? "");
   }).join(" ");
   const normalizedArchiveFacilityType = normalizeClassificationText(archiveFacilityTypeForRouting);
   const effectiveContractType = normalizedArchiveFacilityType.includes(normalizeClassificationText("مرابحه کارت اعتباری"))
