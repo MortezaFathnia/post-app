@@ -32,7 +32,7 @@ async function waitForDocument(page: Page, origin: string) {
     const iframe = document.querySelector<HTMLIFrameElement>("iframe.template-preview-frame");
     const doc = iframe?.contentDocument;
     if (!doc?.body || doc.readyState !== "complete") return false;
-    const root = doc.querySelector<HTMLElement>("body.template-morabaha-contract .document");
+    const root = doc.querySelector<HTMLElement>("body.template-morabaha-contract .document, body.template-debt-discounting-contract .document");
     return !root || (
       root.dataset.paginationStatus === "complete" &&
       Boolean(root.querySelector(".a4-page")) &&
@@ -44,7 +44,7 @@ async function waitForDocument(page: Page, origin: string) {
   const renderPage = await page.context().newPage();
   await renderPage.setContent("<!doctype html>" + html.replace("<head>", `<head><base href="${origin}/">`), { waitUntil: "networkidle", timeout: 90000 });
   await renderPage.waitForFunction(() => {
-    const root = document.querySelector<HTMLElement>("body.template-morabaha-contract .document");
+    const root = document.querySelector<HTMLElement>("body.template-morabaha-contract .document, body.template-debt-discounting-contract .document");
     return !root || (
       root.dataset.paginationStatus === "complete" &&
       Boolean(root.querySelector(".a4-page")) &&
