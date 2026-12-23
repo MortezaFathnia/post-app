@@ -829,9 +829,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     ? maturitySalePrice
     : debtDiscountingPrincipal > 0
       ? calculateEqualInstallment(
-          debtDiscountingPrincipal,
+          installmentPrincipal,
           installmentRate,
-          debtDiscountingInstallmentCount,
+          installmentCount,
         ).totalRepayment
       : 0;
   const debtDiscountingCheckCollateralAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingRepaymentRial > 0
