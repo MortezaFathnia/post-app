@@ -68,14 +68,14 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
     ? Number(query.pageSize)
     : 20;
   const totalContracts = await prisma.contractDetails.count({
-    where: { creationSource: { in: ["EXCEL", "MANUAL"] } },
+    where: { creationSource: "EXCEL" },
   });
   const totalPages = Math.max(1, Math.ceil(totalContracts / pageSize));
   const page = Math.min(requestedPage, totalPages);
   const firstRecord = totalContracts === 0 ? 0 : (page - 1) * pageSize + 1;
   const lastRecord = Math.min(page * pageSize, totalContracts);
   const contracts = await prisma.contractDetails.findMany({
-    where: { creationSource: { in: ["EXCEL", "MANUAL"] } },
+    where: { creationSource: "EXCEL" },
     orderBy: { createdAt: "desc" },
     skip: (page - 1) * pageSize,
     take: pageSize,
@@ -95,7 +95,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
     await Promise.all([
       prisma.contractDetails.count({
         where: {
-          creationSource: { in: ["EXCEL", "MANUAL"] },
+          creationSource: "EXCEL",
           contractType: "MORABAHA",
           bayeganiRecords: {
             none: { facilityTitle: { contains: "مرابحه کارت اعتباری" } },
@@ -104,15 +104,15 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
       }),
       prisma.contractDetails.count({
         where: {
-          creationSource: { in: ["EXCEL", "MANUAL"] },
+          creationSource: "EXCEL",
           OR: [
             { contractType: "CREDIT_CARD" },
             { bayeganiRecords: { some: { facilityTitle: { contains: "مرابحه کارت اعتباری" } } } },
           ],
         },
       }),
-      prisma.contractDetails.count({ where: { creationSource: { in: ["EXCEL", "MANUAL"] }, loanType: "MATURITY" } }),
-      prisma.contractDetails.count({ where: { creationSource: { in: ["EXCEL", "MANUAL"] }, loanType: "INSTALLMENT" } }),
+      prisma.contractDetails.count({ where: { creationSource: "EXCEL", loanType: "MATURITY" } }),
+      prisma.contractDetails.count({ where: { creationSource: "EXCEL", loanType: "INSTALLMENT" } }),
     ]);
 
   const contractRows = contracts;
@@ -130,16 +130,10 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
           </h1>
 
           <p className="mt-1 text-sm text-gray-500">
-            مشاهده و مدیریت قراردادهای ثبت‌شده
+            مشاهده درخواست‌های قراردادی که از طریق فایل بارگذاری شده‌اند
           </p>
         </div>
 
-        <Link
-          href="/dashboard/contracts/new"
-          className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
-        >
-          + ثبت قرارداد جدید
-        </Link>
       </div>
 
       {/* Statistics */}
@@ -253,10 +247,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
                     <div className="flex flex-col items-center">
                       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 text-2xl">📄</div>
                       <h3 className="font-semibold text-gray-900">قراردادی وجود ندارد</h3>
-                      <p className="mt-1 text-sm text-gray-500">برای شروع، یک درخواست قرارداد ثبت یا بارگذاری کنید.</p>
-                      <Link href="/dashboard/contracts/new" className="mt-5 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
-                        ثبت قرارداد
-                      </Link>
+                      <p className="mt-1 text-sm text-gray-500">هنوز هیچ درخواست قراردادی از طریق فایل بارگذاری نشده است.</p>
                     </div>
                   </td>
                 </tr>
