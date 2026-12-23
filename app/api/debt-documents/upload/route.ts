@@ -805,3 +805,25 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const body = (await request.json()) as { id?: number };
+    const id = Number(body.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return NextResponse.json({ success: false, error: "شناسه چک معتبر نیست." }, { status: 400 });
+    }
+    const existing = await prisma.debtDiscountingRecord.findUnique({ where: { id }, select: { id: true } });
+    if (!existing) {
+      return NextResponse.json({ success: false, error: "چک موردنظر پیدا نشد." }, { status: 404 });
+    }
+    await prisma.debtDiscountingRecord.delete({ where: { id } });
+    return NextResponse.json({ success: true, deletedId: id });
+  } catch (error) {
+    console.error("Debt check delete error:", error);
+    return NextResponse.json(
+      { success: false, error: error instanceof Error ? error.message : "حذف چک ناموفق بود." },
+      { status: 500 },
+    );
+  }
+}
