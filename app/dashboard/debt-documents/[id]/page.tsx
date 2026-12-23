@@ -182,9 +182,9 @@ export default function DebtDocumentCheckEditPage() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 p-5">
             <p className="text-xs text-slate-500">تاریخ و فایل مبدأ به‌صورت اطلاعات ثبت اولیه نگهداری می‌شوند.</p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={deleteCheck} disabled={deleting || saving} className="rounded-xl border border-red-300 bg-white px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50">{deleting ? "در حال حذف..." : "حذف چک"}</button>
-              <button type="button" onClick={() => router.push("/dashboard/debt-documents")} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">انصراف</button>
-              <button type="submit" disabled={saving || deleting} className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
+              <button type="button" onClick={() => router.push("/dashboard/debt-documents")} disabled={saving || deleting} className="min-w-32 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">انصراف</button>
+              <button type="button" onClick={deleteCheck} disabled={deleting || saving} className="min-w-32 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">{deleting ? "در حال حذف..." : "حذف چک"}</button>
+              <button type="submit" disabled={saving || deleting} className="min-w-32 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
             </div>
           </div>
         </form>
