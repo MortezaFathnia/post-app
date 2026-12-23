@@ -88,7 +88,6 @@ export default function ManualContractWizard() {
   const [enabledGuarantors, setEnabledGuarantors] = useState([true, false, false]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [bankRecords, setBankRecords] = useState<BankDetails[]>([]);
   const [selectedBankId, setSelectedBankId] = useState("");
   const [bankLoading, setBankLoading] = useState(true);
   const [savingBank, setSavingBank] = useState(false);
@@ -107,7 +106,6 @@ export default function ManualContractWizard() {
         if (cancelled) return;
         const banks = (bankData.records ?? []) as BankDetails[];
         const counters = (counterData.records ?? []) as CounterDetails[];
-        setBankRecords(banks);
         const bank = banks[0];
         const counter = counters[0];
         if (bank) {
@@ -232,7 +230,6 @@ export default function ManualContractWizard() {
       }
       const record = result.record as BankDetails;
       setSelectedBankId(String(record.id));
-      setBankRecords(current => [record, ...current.filter(item => item.id !== record.id)]);
       setSuccess("اطلاعات بانک و شعبه در جدول اطلاعات بانک ذخیره شد.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "خطا در ذخیره اطلاعات بانک و شعبه.");
