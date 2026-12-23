@@ -83,7 +83,11 @@ const personFields = (suffix: "مدیون" | "ضامن 1" | "ضامن 2" | "ضا
   ];
 };
 
-const applicantFields = personFields("مدیون");
+const applicantFields: Field[] = [
+  { key: "نام مدیون", label: "نام", required: true },
+  { key: "نام خانوادگی مدیون", label: "نام خانوادگی", required: true },
+  ...personFields("مدیون").filter(item => item.key !== "نام و نام خانوادگی مدیون"),
+];
 const guarantorFields = [personFields("ضامن 1"), personFields("ضامن 2"), personFields("ضامن 3")];
 
 function normalizeDigits(value: string) {
@@ -231,7 +235,16 @@ export default function ManualContractWizard() {
       const response = await fetch("/api/contracts/manual", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ row: values, enabledGuarantors }),
+        body: JSON.stringify({
+          row: {
+            ...values,
+            "نام و نام خانوادگی مدیون": [values["نام مدیون"], values["نام خانوادگی مدیون"]]
+              .map(value => (value ?? "").trim())
+              .filter(Boolean)
+              .join(" "),
+          },
+          enabledGuarantors,
+        }),
       });
       const result = await response.json();
       if (!response.ok || !result.success || !result.contractDetailsId) {
