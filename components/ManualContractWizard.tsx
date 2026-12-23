@@ -1,10 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 type Field = { key: string; label: string; type?: "select" | "date" | "number"; required?: boolean; options?: string[]; placeholder?: string };
 type Step = { id: string; title: string; fields: Field[] };
+type BankDetails = {
+  id: number; bankName: string | null; branchName: string | null; branchCode: string | null;
+  branchPostalCode: string | null; branchPhone: string | null; branchAddress: string | null;
+  branchManager: string | null; ChairCreditCommittee: string | null;
+  CreditCommitteeMember1: string | null; CreditCommitteeMember2: string | null;
+};
+type CounterDetails = {
+  id: number; counterName: string | null; counterCode: string | null;
+  brokerName: string | null; brokerCustomerCode: string | null; bankRepresentative: string | null;
+};
 
 const facilityFields: Field[] = [
   { key: "قرارداد(شماره پیگیری بانک مرکزی)", label: "شماره قرارداد", required: true },
@@ -28,8 +38,6 @@ const facilityFields: Field[] = [
   { key: "سود پیشنهادی تسهیلات مضاربه", label: "سود پیشنهادی تسهیلات مضاربه", type: "number" },
   { key: "نوع وثیقه", label: "نوع وثیقه" },
   { key: "توضیحات کامل وثیقه", label: "توضیحات کامل وثیقه" },
-  { key: "نام باجه", label: "نام باجه" },
-  { key: "کد باجه", label: "کد باجه" },
   { key: "نام بانک", label: "نام بانک" },
   { key: "نام شعبه", label: "نام شعبه" },
   { key: "کد شعبه", label: "کد شعبه" },
@@ -37,8 +45,14 @@ const facilityFields: Field[] = [
   { key: "تلفن شعبه", label: "تلفن شعبه" },
   { key: "آدرس شعبه", label: "آدرس شعبه" },
   { key: "رییس شعبه", label: "رئیس شعبه" },
+  { key: "رئیس کمیته اعتباری", label: "رئیس کمیته اعتباری" },
+  { key: "عضو اول کمیته اعتباری", label: "عضو اول کمیته اعتباری" },
+  { key: "عضو دوم کمیته اعتباری", label: "عضو دوم کمیته اعتباری" },
+  { key: "نام باجه", label: "نام باجه" },
+  { key: "کد باجه", label: "کد باجه" },
   { key: "نام کارگزار", label: "نام کارگزار" },
   { key: "کدمعرف(شماره مشتری کارگزار)", label: "کد معرف / شماره مشتری کارگزار" },
+  { key: "نماینده بانک", label: "نماینده بانک" },
 ];
 
 const personFields = (suffix: "مدیون" | "ضامن 1" | "ضامن 2" | "ضامن 3"): Field[] => {
@@ -90,6 +104,95 @@ export default function ManualContractWizard() {
   const [enabledGuarantors, setEnabledGuarantors] = useState([true, false, false]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [bankRecords, setBankRecords] = useState<BankDetails[]>([]);
+  const [counterRecords, setCounterRecords] = useState<CounterDetails[]>([]);
+  const [selectedBankId, setSelectedBankId] = useState("");
+  const [selectedCounterId, setSelectedCounterId] = useState("");
+  const [bankLoading, setBankLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadReferenceDetails() {
+      try {
+        const [bankResponse, counterResponse] = await Promise.all([
+          fetch("/api/bank-details", { cache: "no-store" }),
+          fetch("/api/counter-details", { cache: "no-store" }),
+        ]);
+        const [bankData, counterData] = await Promise.all([bankResponse.json(), counterResponse.json()]);
+        if (!bankResponse.ok || !bankData.success) throw new Error(bankData.error || "دریافت اطلاعات بانک و شعبه ناموفق بود.");
+        if (!counterResponse.ok || !counterData.success) throw new Error(counterData.error || "دریافت اطلاعات باجه ناموفق بود.");
+        if (cancelled) return;
+        const banks = (bankData.records ?? []) as BankDetails[];
+        const counters = (counterData.records ?? []) as CounterDetails[];
+        setBankRecords(banks);
+        setCounterRecords(counters);
+        const bank = banks[0];
+        const counter = counters[0];
+        if (bank) {
+          setSelectedBankId(String(bank.id));
+          setValues(current => ({
+            ...current,
+            "نام بانک": bank.bankName ?? "",
+            "نام شعبه": bank.branchName ?? "",
+            "کد شعبه": bank.branchCode ?? "",
+            "کد پستی": bank.branchPostalCode ?? "",
+            "تلفن شعبه": bank.branchPhone ?? "",
+            "آدرس شعبه": bank.branchAddress ?? "",
+            "رییس شعبه": bank.branchManager ?? "",
+            "رئیس کمیته اعتباری": bank.ChairCreditCommittee ?? "",
+            "عضو اول کمیته اعتباری": bank.CreditCommitteeMember1 ?? "",
+            "عضو دوم کمیته اعتباری": bank.CreditCommitteeMember2 ?? "",
+          }));
+        }
+        if (counter) {
+          setSelectedCounterId(String(counter.id));
+          setValues(current => ({
+            ...current,
+            "نام باجه": counter.counterName ?? "",
+            "کد باجه": counter.counterCode ?? "",
+            "نام کارگزار": counter.brokerName ?? "",
+            "کدمعرف(شماره مشتری کارگزار)": counter.brokerCustomerCode ?? "",
+            "نماینده بانک": counter.bankRepresentative ?? "",
+          }));
+        }
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : "خطا در دریافت اطلاعات بانک و باجه.");
+      } finally {
+        if (!cancelled) setBankLoading(false);
+      }
+    }
+    void loadReferenceDetails();
+    return () => { cancelled = true; };
+  }, []);
+
+  function applyBankDetails(bank: BankDetails) {
+    setSelectedBankId(String(bank.id));
+    setValues(current => ({
+      ...current,
+      "نام بانک": bank.bankName ?? "",
+      "نام شعبه": bank.branchName ?? "",
+      "کد شعبه": bank.branchCode ?? "",
+      "کد پستی": bank.branchPostalCode ?? "",
+      "تلفن شعبه": bank.branchPhone ?? "",
+      "آدرس شعبه": bank.branchAddress ?? "",
+      "رییس شعبه": bank.branchManager ?? "",
+      "رئیس کمیته اعتباری": bank.ChairCreditCommittee ?? "",
+      "عضو اول کمیته اعتباری": bank.CreditCommitteeMember1 ?? "",
+      "عضو دوم کمیته اعتباری": bank.CreditCommitteeMember2 ?? "",
+    }));
+  }
+
+  function applyCounterDetails(counter: CounterDetails) {
+    setSelectedCounterId(String(counter.id));
+    setValues(current => ({
+      ...current,
+      "نام باجه": counter.counterName ?? "",
+      "کد باجه": counter.counterCode ?? "",
+      "نام کارگزار": counter.brokerName ?? "",
+      "کدمعرف(شماره مشتری کارگزار)": counter.brokerCustomerCode ?? "",
+      "نماینده بانک": counter.bankRepresentative ?? "",
+    }));
+  }
 
   const steps: Step[] = useMemo(() => [
     { id: "facility", title: "اطلاعات تسهیلات", fields: facilityFields },
@@ -194,6 +297,34 @@ export default function ManualContractWizard() {
             </div>
           )}
         </div>
+
+        {currentStep.id === "facility" && (
+          <div className="mb-6 grid gap-4 rounded-xl border border-blue-100 bg-blue-50/60 p-4 md:grid-cols-2">
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold text-slate-700">انتخاب بانک و شعبه از اطلاعات ثبت‌شده</span>
+              <select value={selectedBankId} onChange={event => {
+                const selected = bankRecords.find(record => String(record.id) === event.target.value);
+                if (selected) applyBankDetails(selected);
+                else setSelectedBankId("");
+              }} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-800">
+                <option value="">{bankLoading ? "در حال دریافت..." : bankRecords.length ? "انتخاب بانک / شعبه" : "اطلاعاتی ثبت نشده است"}</option>
+                {bankRecords.map(record => <option key={record.id} value={record.id}>{[record.bankName, record.branchName, record.branchCode].filter(Boolean).join(" - ")}</option>)}
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold text-slate-700">انتخاب باجه</span>
+              <select value={selectedCounterId} onChange={event => {
+                const selected = counterRecords.find(record => String(record.id) === event.target.value);
+                if (selected) applyCounterDetails(selected);
+                else setSelectedCounterId("");
+              }} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-800">
+                <option value="">{bankLoading ? "در حال دریافت..." : counterRecords.length ? "انتخاب باجه" : "اطلاعات باجه ثبت نشده است"}</option>
+                {counterRecords.map(record => <option key={record.id} value={record.id}>{[record.counterCode, record.counterName].filter(Boolean).join(" - ")}</option>)}
+              </select>
+            </label>
+            <p className="text-xs text-slate-600 md:col-span-2">اطلاعات انتخاب‌شده به‌صورت خودکار در فیلدهای فرم قرار می‌گیرد و در صورت نیاز قابل ویرایش است.</p>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {currentStep.fields.map(field => (
