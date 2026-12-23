@@ -505,9 +505,11 @@ header h2 {
 }
 
 @media print {
+  /* Reserve a signature strip on every printed A4 page. The fixed footer
+     repeats automatically on each printed page, as in the Morabaha contract. */
   @page {
     size: A4 portrait;
-    margin: 0;
+    margin: 0 0 38mm 0;
   }
 
   html,
@@ -1470,45 +1472,71 @@ body.template-debt-discounting-contract .side-text p {
   writing-mode: vertical-rl;
 }
 
+/* Match the Morabaha contract's three-column signature layout. */
 body.template-debt-discounting-contract .signature-footer {
   position: relative;
-  margin-top: 5mm;
+  margin: 5mm 0 0;
+  padding: 0;
   background: #fff;
   break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 body.template-debt-discounting-contract .signature-table {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-direction: row;
   direction: rtl;
   width: 100%;
+  min-height: 29mm;
 }
 
 body.template-debt-discounting-contract .signature-cell {
-  min-width: 0;
-  min-height: 29mm;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 29mm;
+  flex: 0 0 auto;
   border: 1px solid #222;
   text-align: center;
+  overflow: hidden;
   font-size: 7.4pt;
 }
 
-body.template-debt-discounting-contract .signature-cell strong {
-  display: block;
+body.template-debt-discounting-contract .signature-cell:nth-child(1),
+body.template-debt-discounting-contract .signature-cell:nth-child(2) {
+  width: 20%;
+}
+
+body.template-debt-discounting-contract .signature-cell:nth-child(3) {
+  width: 60%;
+}
+
+body.template-debt-discounting-contract .signature-title {
+  flex: 0 0 auto;
+  margin: 0;
   min-height: 9mm;
   padding: 1.5mm .5mm;
   border-bottom: 1px solid #222;
+  font-size: 7.4pt;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-body.template-debt-discounting-contract .signature-cell span {
+body.template-debt-discounting-contract .signature-note {
+  flex: 0 0 auto;
   min-height: 5mm;
+  margin: 0;
   padding: 1mm;
   border-bottom: 1px solid #aaa;
+  font-size: 7.2pt;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 body.template-debt-discounting-contract .signature {
+  display: block;
+  flex: 1 1 auto;
   min-height: 14mm;
 }
 
@@ -1541,9 +1569,27 @@ body.template-debt-discounting-contract .page-number {
 
   body.template-debt-discounting-contract .document {
     width: 210mm !important;
-    min-height: 297mm !important;
+    min-height: 259mm !important;
     margin: 0 !important;
+    padding-bottom: 0 !important;
     box-shadow: none !important;
+  }
+
+  body.template-debt-discounting-contract .signature-footer {
+    position: fixed !important;
+    left: 16mm !important;
+    right: 16mm !important;
+    bottom: -32mm !important;
+    width: auto !important;
+    height: 29mm !important;
+    margin: 0 !important;
+    z-index: 20;
+  }
+
+  body.template-debt-discounting-contract .signature-table,
+  body.template-debt-discounting-contract .signature-cell {
+    height: 29mm !important;
+    min-height: 29mm !important;
   }
 
   body.template-debt-discounting-contract .contract-info,
