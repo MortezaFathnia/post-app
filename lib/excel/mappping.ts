@@ -98,11 +98,14 @@ export function mapDbExcelRow(row: DbExcelRow) {
     .replace(/ك/g, "ک")
     .replace(/[\u200c\s]+/g, " ")
     .trim();
-  const contractType = facilityType.includes("قرض الحسنه")
+  const normalizedFacilityType = facilityType.replace(/[\u200c\s]+/g, " ").trim();
+  const contractType = normalizedFacilityType.includes("قرض الحسنه")
     ? ContractType.INTEREST_FREE_LOAN
-    : facilityType.includes("مرابحه کارت اعتباری")
+    : normalizedFacilityType.includes("مرابحه کارت اعتباری")
       ? ContractType.CREDIT_CARD
-      : ContractType.MORABAHA;
+      : normalizedFacilityType.includes("خرید دین") || normalizedFacilityType.includes("خریدِ دین")
+        ? ContractType.DEBT_DISCOUNTING
+        : ContractType.MORABAHA;
 
   const mapped = {
     contractType,
