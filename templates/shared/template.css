@@ -1276,19 +1276,18 @@ body.template-debt-discounting-contract {
   direction: rtl;
   text-align: right;
   font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
-  font-size: 9pt;
-  line-height: 1.72;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  page: debt-discounting;
 }
 
 body.template-debt-discounting-contract .document {
   position: relative;
   box-sizing: border-box;
   width: 210mm;
-  min-height: 297mm;
-  margin: 10mm auto;
-  padding: 10mm 16mm 34mm;
+  margin: 0 auto;
+  padding: 0;
   background: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
 }
 
 body.template-debt-discounting-contract .header {
@@ -1375,24 +1374,24 @@ body.template-debt-discounting-contract .stamp {
 
 body.template-debt-discounting-contract .contract-info,
 body.template-debt-discounting-contract .contract-terms {
-  margin: 0 0 2.5mm;
+  margin: 0 0 2.2mm;
   padding: 0;
   text-align: justify;
-  font-size: 9pt;
-  line-height: 1.72;
+  font-size: 9.1pt;
+  line-height: 1.62;
 }
 
 body.template-debt-discounting-contract .contract-info h2,
 body.template-debt-discounting-contract .contract-terms h2 {
   margin: 1mm 0 1.5mm;
-  font-size: 9.2pt;
+  font-size: 9.5pt;
   font-weight: 900;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 body.template-debt-discounting-contract .contract-info p,
 body.template-debt-discounting-contract .contract-terms p {
-  margin: 0 0 1.7mm;
+  margin: 0 0 1.3mm;
   text-align: justify;
   line-height: inherit;
 }
@@ -1552,7 +1551,7 @@ body.template-debt-discounting-contract .page-number {
 
 @media print {
   /* Reserve a signature strip on every printed A4 page. */
-  @page {
+  @page debt-discounting {
     size: A4 portrait;
     margin: 0 0 38mm 0;
   }
@@ -1564,13 +1563,13 @@ body.template-debt-discounting-contract .page-number {
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
+    page: debt-discounting;
   }
 
   body.template-debt-discounting-contract .document {
     width: 210mm !important;
-    min-height: 259mm !important;
     margin: 0 !important;
-    padding-bottom: 0 !important;
+    padding: 0 !important;
     box-shadow: none !important;
   }
 
@@ -1591,9 +1590,8 @@ body.template-debt-discounting-contract .page-number {
     min-height: 29mm !important;
   }
 
-  body.template-debt-discounting-contract .contract-info,
-  body.template-debt-discounting-contract .contract-terms,
   body.template-debt-discounting-contract .documents-table,
+  body.template-debt-discounting-contract .formula,
   body.template-debt-discounting-contract .signature-footer {
     break-inside: avoid;
     page-break-inside: avoid;
