@@ -433,6 +433,18 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     const value = values.find((item) => item !== null && item !== undefined && String(item).trim() !== "");
     return value === undefined ? "" : String(value).trim();
   };
+  const getArchiveValue = (...keys: string[]): unknown => {
+    const normalizedKeys = keys.map((key) => key
+      .replace(/[يى]/g, "ی")
+      .replace(/ك/g, "ک")
+      .replace(/[\\u200c\\s]+/g, " ")
+      .trim()
+      .toLocaleLowerCase());
+    const match = normalizedArchiveEntries.find(([key, value]) =>
+      normalizedKeys.includes(key) && value !== null && value !== undefined && String(value).trim() !== ""
+    );
+    return match?.[1];
+  };
   const approvalRequestedAmount = approvalValue(
     contract.facilityAmount,
     latestArchiveRecord?.approvedAmount,
@@ -810,13 +822,38 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const debtDiscountingRequiredPromissoryNoteAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingRepaymentRial > 0
     ? calculatePromissoryNoteRequired(debtDiscountingRepaymentRial / 10)
     : 0;
-  // The debt-discounting check collateral must match a 12-month installment
-  // Morabaha calculation, regardless of the debt-discounting repayment mode.
-  const debtDiscountingCheckRepaymentRial = parseLoanNumber(installmentPrincipal) > 0
-    ? calculateEqualInstallment(installmentPrincipal, installmentRate, 12).totalRepayment
+  // Use the same equal-installment formula as Morabaha, with the actual
+  // contract term and installment interval (not a hard-coded 12 months).
+  const debtDiscountingPrincipal = parseLoanNumber(approvalValue(
+    installmentPrincipal,
+    contract.payableAmount,
+    baseTemplateData.facilityAmount,
+    approvalFacilityAmount,
+  ));
+  const debtDiscountingDuration = parseLoanNumber(approvalValue(
+    maturityDuration,
+    getArchiveValue("مدت تسهیلات(به ماه)", "مدت تسهیلات به ماه", "مدت بازپرداخت تسهیلات", "مدت بازپرداخت", "مدت قرارداد", "مدت"),
+  ));
+  const debtDiscountingInterval = parseLoanNumber(approvalValue(
+    contract.installmentInterval,
+    getArchiveValue("فاصله اقساط", "فاصله اقساط مبادله ای"),
+    "1",
+  ));
+  const debtDiscountingInstallmentCount = Math.max(1, Math.floor(
+    debtDiscountingDuration > 0
+      ? debtDiscountingDuration / (debtDiscountingInterval > 0 ? debtDiscountingInterval : 1)
+      : parseLoanNumber(approvalValue(installmentCount, "12")),
+  ));
+  const debtDiscountingRate = approvalValue(
+    installmentRate,
+    getArchiveValue("نرخ سود تسهیلات", "نرخ سود"),
+    "23",
+  );
+  const debtDiscountingInstallmentRepaymentRial = debtDiscountingPrincipal > 0
+    ? calculateEqualInstallment(debtDiscountingPrincipal, debtDiscountingRate, debtDiscountingInstallmentCount).totalRepayment
     : 0;
-  const debtDiscountingCheckCollateralAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingCheckRepaymentRial > 0
-    ? calculatePromissoryNoteRequired(debtDiscountingCheckRepaymentRial / 10)
+  const debtDiscountingCheckCollateralAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingInstallmentRepaymentRial > 0
+    ? calculatePromissoryNoteRequired(debtDiscountingInstallmentRepaymentRial / 10)
     : debtDiscountingRequiredPromissoryNoteAmount;
   const requiredPromissoryNoteAmount = effectiveContractType === "MORABAHA"
     ? calculatePromissoryNoteRequired(morabahaRepaymentRial / 10)
@@ -846,23 +883,26 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         ? formatLoanAmount(qardRequiredPromissoryNoteAmount)
         : requiredPromissoryNoteAmountDisplay,
     ...(effectiveContractType === "DEBT_DISCOUNTING" ? {
-      collateralTotalValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
-      collateralValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
-      pledgedCollateralValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
+      // The three headline values and the check/promissory-note rows follow
+      // the Morabaha installment calculation for this contract's duration.
+      requiredPromissoryNoteAmount: formatLoanAmount(debtDiscountingCheckCollateralAmount),
+      collateralTotalValue: formatLoanAmount(debtDiscountingCheckCollateralAmount),
+      collateralValue: formatLoanAmount(debtDiscountingCheckCollateralAmount),
+      pledgedCollateralValue: formatLoanAmount(debtDiscountingCheckCollateralAmount),
       checkCollateral: formatLoanAmount(debtDiscountingCheckCollateralAmount),
-      promissoryCollateral: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
+      promissoryCollateral: formatLoanAmount(debtDiscountingCheckCollateralAmount),
       promissoryNoteDetails: approvalValue(
-        archiveRawData["شماره سفته"], archiveRawData["شماره سفته‌ها"],
-        archiveRawData["مشخصات سفته"], archiveRawData["شماره سفته/سفته‌ها"], " "
+        getArchiveValue("شماره سفته", "شماره سفته‌ها", "مشخصات سفته", "شماره سفته/سفته‌ها"),
+        " "
       ),
-      realEstateCollateral: approvalValue(archiveRawData["اموال غیرمنقول"], "0"),
-      securitiesCollateral: approvalValue(archiveRawData["اوراق بهادار"], "0"),
-      insuredCollateral: approvalValue(archiveRawData["بیمه وثایق"], "0"),
-      otherCollateral: approvalValue(archiveRawData["سایر موارد"], "0"),
-      depositCollateral: approvalValue(archiveRawData["سپرده بلند مدت"], archiveRawData["سپرده بلندمدت"], "0"),
-      guaranteeCollateral: approvalValue(archiveRawData["ضمانت نامه"], archiveRawData["ضمانت‌نامه"], "0"),
-      goodsCollateral: approvalValue(archiveRawData["کالا"], "0"),
-      cashCollateral: approvalValue(archiveRawData["نقدی"], "0"),
+      realEstateCollateral: approvalValue(getArchiveValue("اموال غیرمنقول"), "0"),
+      securitiesCollateral: approvalValue(getArchiveValue("اوراق بهادار"), "0"),
+      insuredCollateral: approvalValue(getArchiveValue("بیمه وثایق"), "0"),
+      otherCollateral: approvalValue(getArchiveValue("سایر موارد"), "0"),
+      depositCollateral: approvalValue(getArchiveValue("سپرده بلند مدت", "سپرده بلندمدت"), "0"),
+      guaranteeCollateral: approvalValue(getArchiveValue("ضمانت نامه", "ضمانت‌نامه"), "0"),
+      goodsCollateral: approvalValue(getArchiveValue("کالا"), "0"),
+      cashCollateral: approvalValue(getArchiveValue("نقدی"), "0"),
     } : {}),
     ...(effectiveContractType === "INTEREST_FREE_LOAN" ? {
       // Keep all four headline collateral amounts aligned with the Morabaha contract.
