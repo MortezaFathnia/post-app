@@ -181,8 +181,15 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     && !Array.isArray(latestArchiveRecord.rawData)
     ? latestArchiveRecord.rawData as unknown as Record<string, unknown>
     : {};
+  const normalizedArchiveEntries = Object.entries(archiveRawData).map(([key, value]) => [
+    key.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u200c\s]+/g, " ").trim().toLocaleLowerCase(),
+    value,
+  ] as const);
   const archiveFacilityType = String(
-    archiveRawData["نوع تسهیلات"] ?? latestArchiveRecord?.facilityTitle ?? archiveRawData["عنوان تسهیلات"] ?? "",
+    normalizedArchiveEntries.find(([key, value]) =>
+      ["نوع تسهیلات", "نوع وام", "عنوان تسهیلات"].includes(key) &&
+      value !== null && value !== undefined && String(value).trim()
+    )?.[1] ?? latestArchiveRecord?.facilityTitle ?? "",
   );
   const archiveDuration = String(
     latestArchiveRecord?.duration ?? archiveRawData["مدت"] ?? archiveRawData["مدت تسهیلات(به ماه)"] ?? "",
