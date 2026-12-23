@@ -859,8 +859,8 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     totalInterest: installmentCalculation && installmentCalculation.totalInterest > 0
       ? formatLoanAmount(installmentCalculation.totalInterest)
       : templateData.totalInterest ?? "",
-    requiredPromissoryNoteAmount: effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingRequiredPromissoryNoteAmount > 0
-      ? formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount)
+    requiredPromissoryNoteAmount: effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingCheckCollateralAmount > 0
+      ? formatLoanAmount(debtDiscountingCheckCollateralAmount)
       : effectiveContractType === "INTEREST_FREE_LOAN" && qardRequiredPromissoryNoteAmount > 0
         ? formatLoanAmount(qardRequiredPromissoryNoteAmount)
         : requiredPromissoryNoteAmountDisplay,
