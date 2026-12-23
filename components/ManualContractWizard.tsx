@@ -89,7 +89,6 @@ export default function ManualContractWizard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [bankRecords, setBankRecords] = useState<BankDetails[]>([]);
-  const [counterRecords, setCounterRecords] = useState<CounterDetails[]>([]);
   const [selectedBankId, setSelectedBankId] = useState("");
   const [bankLoading, setBankLoading] = useState(true);
   const [savingBank, setSavingBank] = useState(false);
@@ -109,7 +108,6 @@ export default function ManualContractWizard() {
         const banks = (bankData.records ?? []) as BankDetails[];
         const counters = (counterData.records ?? []) as CounterDetails[];
         setBankRecords(banks);
-        setCounterRecords(counters);
         const bank = banks[0];
         const counter = counters[0];
         if (bank) {
