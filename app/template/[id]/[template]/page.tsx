@@ -199,7 +199,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     .toLocaleLowerCase();
   const effectiveContractType = normalizedArchiveFacilityType.includes("مرابحه کارت اعتباری")
     ? "CREDIT_CARD"
-    : contract.contractType;
+    : normalizedArchiveFacilityType.includes("خرید دین")
+      ? "DEBT_DISCOUNTING"
+      : contract.contractType;
 
   const templateDefinition = getContractTemplate(effectiveContractType, template);
   if (!templateDefinition) notFound();
