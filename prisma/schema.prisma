@@ -116,6 +116,20 @@ model ContractDetails {
 }
 
 
+
+model GuaranteeExtension {
+  id              Int      @id @default(autoincrement())
+  formNumber      String?
+  guaranteeNumber String?
+  company         String?
+  data            Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([guaranteeNumber])
+  @@index([createdAt])
+}
+
 model BayeganiGuarantee {
   id                       Int             @id @default(autoincrement())
   rowNumber                String?
