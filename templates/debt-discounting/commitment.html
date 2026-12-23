@@ -1,349 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>تعهدنامه عدم تبدیل تعهد</title>
-
-  </head>
-
-<body class="template-debt-discounting-commitment">
-  <div class="document-date-top"><strong>تاریخ:</strong> {{documentDate}}</div>
-
-
-<div class="page">
-
-  <!-- ================= HEADER ================= -->
-
-  <header class="header">
-
-    <div class="bismillah">
-      بسمه تعالی
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>تعهدنامه خرید دین</title>
+</head>
+<body class="template-morabaha-commitment">
+  <main class="morabaha-commitment-page">
+    <div class="header">
+      <h2 class="bismillah no-margin display-flex align-items-center justify-content-center text-bold">بسمه تعالی</h2>
+      <div class="logo-container display-flex align-items-center justify-content-center">
+        <img src="/logo.svg" alt="لوگو پست بانک ایران" class="logo">
+      </div>
+      <div class="meta display-flex flex-direction-column ml-2 align-items-end">
+        <p>تاریخ: {{documentDate}}</p>
+        <p>شماره: {{contractNumber}}</p>
+      </div>
+      <div class="title-container position-relative display-flex flex-direction-column align-items-center justify-content-center">
+        <h1 class="no-margin">تعهدنامه</h1>
+        <h2 class="no-margin">« تسهیلات خرید دین »</h2>
+        <div class="stamp">محل الصاق تمبر</div>
+      </div>
     </div>
 
-    <!-- اگر لوگوی واقعی دارید، می‌توانید این قسمت را با img جایگزین کنید -->
-    <div style="font-size: 30px; line-height: 1;">
-      ◉
-    </div>
-
-    <div class="bank-name">
-      پست بانک ایران
-    </div>
-
-    <div class="document-title">
-      تعهدنامه عدم تبدیل تعهد
-    </div>
-
-  </header>
-
-  <!-- ================= TOP INFORMATION ================= -->
-
-  <section class="top-info">
-
-    <div class="top-info-right">
-
+    <section class="morabaha-commitment-content">
+      <h3 class="no-padding">رئیس محترم شعبه <span class="morabaha-commitment-fill">{{branchName}}</span></h3>
       <p>
-        <strong>احتراماً اینجانب / شرکت</strong>
+        احتراماً، اینجانب / این شرکت <span class="morabaha-commitment-fill">{{applicantName}}</span>
+        به شماره مشتری <span class="morabaha-commitment-fill">{{customerNumber}}</span>،
+        متقاضی استفاده از تسهیلات خرید دین به شماره قرارداد
+        <span class="morabaha-commitment-fill">{{contractNumber}}</span>، بدینوسیله تعهد و اقرار می‌نمایم:
+      </p>
+      <p><strong>۱-</strong>
+        اسناد تجاری و مطالبات ارائه‌شده جهت استفاده از تسهیلات خرید دین، واقعی، معتبر و ناشی از معاملات و تعهدات قانونی بوده و اطلاعات و مدارک مربوط به آن‌ها صحیح و کامل است.
+      </p>
+      <p><strong>۲-</strong>
+        مسئولیت صحت اصالت اسناد، امضاها، ظهرنویسی‌ها، سررسیدها و مشخصات بدهکاران اسناد بر عهده اینجانب / این شرکت بوده و در صورت کشف هرگونه جعل، تبانی، صوری بودن معامله یا مغایرت در مدارک، پاسخگوی کلیه آثار و خسارات قانونی و قراردادی خواهم بود.
+      </p>
+      <p><strong>۳-</strong>
+        متعهد می‌گردم در سررسید اسناد و در صورت عدم وصول تمام یا بخشی از مطالبات موضوع خرید دین، حسب اعلام بانک نسبت به پرداخت بدهی و ایفای کلیه تعهدات خود اقدام نمایم. اعطای تسهیلات و دریافت اسناد از سوی بانک به منزله اسقاط حقوق قانونی بانک نخواهد بود.
+      </p>
+      <p><strong>۴-</strong>
+        چک‌ها / سفته‌های تحویلی به بانک صرفاً بابت تضمین انجام تعهدات بوده و به هیچ عنوان موجب تبدیل تعهد یا برائت ذمه اینجانب / این شرکت نمی‌گردد. کلیه تعهدات قراردادی و وثایق و تضمینات مربوط به قرارداد خرید دین تا تسویه کامل بدهی به قوت و اعتبار خود باقی است.
+      </p>
+      <p><strong>۵-</strong>
+        بانک مجاز است در صورت عدم ایفای تعهدات یا عدم وصول اسناد در سررسید، از کلیه حقوق و طرق قانونی و قراردادی برای وصول مطالبات خود استفاده نماید.
       </p>
 
-      <p>
-        <span class="field-value">
-          {{applicantName}}
-        </span>
-      </p>
-
-      <p>
-        به عنوان
-        <span class="field-value">
-          {{applicantRole}}
-        </span>
-      </p>
-
-      <p>
-        به بانک پست بانک ایران
-      </p>
-
-    </div>
-
-    <div class="top-info-left">
-
-      <p>
-        <strong>مرابحه / خرید دین</strong>
-      </p>
-
-      <p>
-        <strong>
-          به منظور پرداخت بدهی تسهیلات / تعهدات شماره
-        </strong>
-      </p>
-
-      <p>
-        <span class="field-value">
-          {{contractNumber}}
-        </span>
-      </p>
-
-      <p>
-        فقره چک / سفته به شرح:
-      </p>
-
-    </div>
-
-  </section>
-
-  <!-- ================= DOCUMENT TABLE ================= -->
-
-  <table class="documents-table">
-
-    <thead>
-      <tr>
-        <th class="row-number">
-          ردیف
-        </th>
-
-        <th class="document-type">
-          نوع سند
-        </th>
-
-        <th class="due-date">
-          تاریخ سررسید سند
-        </th>
-
-        <th class="serial">
-          شماره سریال
-        </th>
-
-        <th class="nominal">
-          مبلغ اسمی سند
-        </th>
-
-        <th class="description">
-          توضیحات
-        </th>
-      </tr>
-    </thead>
-
-    <tbody>
-
-      <tr>
-        <td>۱</td>
-        <td>{{debtDocumentType1}}</td>
-        <td>{{debtDocumentDueDate1}}</td>
-        <td>{{debtDocumentSerial1}}</td>
-        <td>{{debtDocumentNominalAmount1}}</td>
-        <td rowspan="12" class="description-cell">
-          {{debtDocumentDescription}}
-        </td>
-      </tr>
-
-      <tr>
-        <td>۲</td>
-        <td>{{debtDocumentType2}}</td>
-        <td>{{debtDocumentDueDate2}}</td>
-        <td>{{debtDocumentSerial2}}</td>
-        <td>{{debtDocumentNominalAmount2}}</td>
-      </tr>
-
-      <tr>
-        <td>۳</td>
-        <td>{{debtDocumentType3}}</td>
-        <td>{{debtDocumentDueDate3}}</td>
-        <td>{{debtDocumentSerial3}}</td>
-        <td>{{debtDocumentNominalAmount3}}</td>
-      </tr>
-
-      <tr>
-        <td>۴</td>
-        <td>{{debtDocumentType4}}</td>
-        <td>{{debtDocumentDueDate4}}</td>
-        <td>{{debtDocumentSerial4}}</td>
-        <td>{{debtDocumentNominalAmount4}}</td>
-      </tr>
-
-      <tr>
-        <td>۵</td>
-        <td>{{debtDocumentType5}}</td>
-        <td>{{debtDocumentDueDate5}}</td>
-        <td>{{debtDocumentSerial5}}</td>
-        <td>{{debtDocumentNominalAmount5}}</td>
-      </tr>
-
-      <tr>
-        <td>۶</td>
-        <td>{{debtDocumentType6}}</td>
-        <td>{{debtDocumentDueDate6}}</td>
-        <td>{{debtDocumentSerial6}}</td>
-        <td>{{debtDocumentNominalAmount6}}</td>
-      </tr>
-
-      <tr>
-        <td>۷</td>
-        <td>{{debtDocumentType7}}</td>
-        <td>{{debtDocumentDueDate7}}</td>
-        <td>{{debtDocumentSerial7}}</td>
-        <td>{{debtDocumentNominalAmount7}}</td>
-      </tr>
-
-      <tr>
-        <td>۸</td>
-        <td>{{debtDocumentType8}}</td>
-        <td>{{debtDocumentDueDate8}}</td>
-        <td>{{debtDocumentSerial8}}</td>
-        <td>{{debtDocumentNominalAmount8}}</td>
-      </tr>
-
-      <tr>
-        <td>۹</td>
-        <td>{{debtDocumentType9}}</td>
-        <td>{{debtDocumentDueDate9}}</td>
-        <td>{{debtDocumentSerial9}}</td>
-        <td>{{debtDocumentNominalAmount9}}</td>
-      </tr>
-
-      <tr>
-        <td>۱۰</td>
-        <td>{{debtDocumentType10}}</td>
-        <td>{{debtDocumentDueDate10}}</td>
-        <td>{{debtDocumentSerial10}}</td>
-        <td>{{debtDocumentNominalAmount10}}</td>
-      </tr>
-
-      <tr>
-        <td>۱۱</td>
-        <td>{{debtDocumentType11}}</td>
-        <td>{{debtDocumentDueDate11}}</td>
-        <td>{{debtDocumentSerial11}}</td>
-        <td>{{debtDocumentNominalAmount11}}</td>
-      </tr>
-
-      <tr>
-        <td>۱۲</td>
-        <td>{{debtDocumentType12}}</td>
-        <td>{{debtDocumentDueDate12}}</td>
-        <td>{{debtDocumentSerial12}}</td>
-        <td>{{debtDocumentNominalAmount12}}</td>
-      </tr>
-
-    </tbody>
-
-  </table>
-
-  <!-- ================= STATEMENT ================= -->
-
-  <section class="statement">
-
-    <p>
-      تقدیم می‌نمایم، ضمن تأیید آن که اینجانب / شرکت
-      <strong>{{applicantName}}</strong>
-      معادل وجه چک‌های / سفته‌های فوق را در حساب خود موجودی دارم،
-      اعلام می‌نمایم در صورت عدم وصول وجه چک‌های / سفته‌های یاد شده به هر علت،
-      آن بانک حق دارد علاوه بر تعقیب کیفری صادرکنندگان، با حفظ کلیه حقوق قانونی
-      خود از محل قراردادهای مربوطه و با هر نحو مقتضی که مصلحت بداند نسبت به
-      وصول مطالبات خود اقدام نماید.
-    </p>
-
-    <p>
-      تصریح می‌نمایم چک‌های / سفته‌های فوق‌الاشاره به منزله تبدیل تعهد نبوده
-      و کلیه تعهدات قراردادی این شرکت و نیز وثایق و تضمینات قراردادهای مربوط
-      به قوت و اعتبار قانونی خود باقی است.
-    </p>
-
-  </section>
-
-  <!-- ================= SIGNATURE LOCATIONS ================= -->
-
-  <table class="signature-table">
-
-    <thead>
-      <tr>
-        <th>
-          محل امضاء وام گیرنده
-        </th>
-
-        <th>
-          محل امضاء ضامن اول
-        </th>
-
-        <th>
-          محل امضاء ضامن دوم
-        </th>
-
-        <th>
-          محل امضاء ضامن سوم
-        </th>
-      </tr>
-    </thead>
-
-    <tbody>
-
-      <tr>
-
-        <td>
-          <strong>{{applicantName}}</strong>
-
-          <div class="signature-placeholder"></div>
-
-          امضاء و اثر انگشت
-        </td>
-
-        <td>
-          <strong>{{guarantor1Name}}</strong>
-
-          <div class="signature-placeholder"></div>
-
-          امضاء و اثر انگشت
-        </td>
-
-        <td>
-          <strong>{{guarantor2Name}}</strong>
-
-          <div class="signature-placeholder"></div>
-
-          امضاء و اثر انگشت
-        </td>
-
-        <td>
-          <strong>{{guarantor3Name}}</strong>
-
-          <div class="signature-placeholder"></div>
-
-          امضاء و اثر انگشت
-        </td>
-
-      </tr>
-
-    </tbody>
-
-  </table>
-
-  <div class="signature-note">
-    بدینوسیله صحت امضای مسعود / سپردن گواهی می‌گردد.
-  </div>
-
-  <!-- ================= BRANCH SIGNATURE ================= -->
-
-  <div class="branch-signatures">
-
-    <div>
-      مهر و امضاء شعبه گناباد
-    </div>
-
-    <div>
-      <span>
-        امضای اول:
-        {{branchSigner1}}
-      </span>
-
-      <span>
-        امضای دوم:
-        {{branchSigner2}}
-      </span>
-    </div>
-
-  </div>
-
-</div>
-
+      <p><strong>مشخصات اسناد و تضمین‌های تحویلی:</strong></p>
+      <table style="width:100%;border-collapse:collapse;font-size:9pt;text-align:center;margin:2mm 0 4mm">
+        <thead>
+          <tr>
+            <th style="border:1px solid #222;padding:2mm">ردیف</th>
+            <th style="border:1px solid #222;padding:2mm">نوع سند</th>
+            <th style="border:1px solid #222;padding:2mm">تاریخ سررسید</th>
+            <th style="border:1px solid #222;padding:2mm">شماره سریال</th>
+            <th style="border:1px solid #222;padding:2mm">مبلغ اسمی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="border:1px solid #222;padding:2mm">۱</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentType1}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentDueDate1}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentSerial1}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentNominalAmount1}}</td></tr>
+          <tr><td style="border:1px solid #222;padding:2mm">۲</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentType2}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentDueDate2}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentSerial2}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentNominalAmount2}}</td></tr>
+          <tr><td style="border:1px solid #222;padding:2mm">۳</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentType3}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentDueDate3}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentSerial3}}</td><td style="border:1px solid #222;padding:2mm">{{debtDocumentNominalAmount3}}</td></tr>
+        </tbody>
+      </table>
+      <p>{{debtDocumentDescription}}</p>
+    </section>
+
+    <footer class="morabaha-commitment-signature display-flex flex-direction-column align-items-center">
+      <div class="display-flex"><p class="ml-2">نام و نام خانوادگی / نام شرکت:</p><p class="morabaha-commitment-signature-name">{{applicantName}}</p></div>
+      <div class="display-flex"><p class="ml-2">تاریخ:</p><p class="morabaha-commitment-signature-date">{{documentDate}}</p></div>
+      <p>محل امضاء و مهر متقاضی / وام‌گیرنده</p>
+      <div class="morabaha-commitment-signature-space"></div>
+    </footer>
+    <aside class="morabaha-commitment-side-text">نمونه ۶۶۷ ب ماه / سال</aside>
+  </main>
 </body>
 </html>
