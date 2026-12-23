@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTheme } from "@/components/ThemeProvider";
 
@@ -76,9 +76,16 @@ function isActivePath(pathname: string, href: string) {
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [expandedMenu, setExpandedMenu] = useState<string | null>(null);
-  const [collapsedMenus, setCollapsedMenus] = useState<string[]>([]);
+  const activeParent = menuItems.find((item) =>
+    "children" in item && item.children?.some((child) =>
+      pathname === child.href || pathname.startsWith(`${child.href}/`)
+    )
+  );
+  const [expandedMenu, setExpandedMenu] = useState<string | null>(
+    activeParent && "children" in activeParent ? activeParent.href : null
+  );
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -146,36 +153,33 @@ export default function Sidebar() {
                   : isActivePath(pathname, item.href);
                 return (
                   <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => {
+                    {hasChildren ? (
+                      <button type="button" onClick={() => {
+                        const opening = expandedMenu !== item.href;
+                        setExpandedMenu(opening ? item.href : null);
+                        if (opening && item.children?.[0]) router.push(item.children[0].href);
                         setMobileOpen(false);
-                        if (hasChildren) {
-                          setCollapsedMenus((current) =>
-                            current.includes(item.href)
-                              ? current.filter((href) => href !== item.href)
-                              : [...current, item.href]
-                          );
-                        }
-                      }}
-                      aria-current={pathname === item.href ? "page" : undefined}
-                      className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-right transition ${
-                        active
-                          ? "bg-blue-600 text-white shadow-md shadow-blue-600/15"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
-                      }`}
-                    >
-                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-lg ${active ? "bg-white/15 text-white" : "bg-slate-100 text-slate-600 group-hover:bg-white"}`} aria-hidden="true">
-                        {item.icon}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-semibold">{item.title}</span>
-                        <span className={`mt-0.5 block text-[11px] ${active ? "text-blue-100" : "text-slate-400"}`}>
-                          {item.description}
+                      }} aria-expanded={expandedMenu === item.href}
+                        className={`group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-right transition ${childActive || active ? "bg-blue-600 text-white shadow-md shadow-blue-600/15" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`}>
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-lg ${childActive || active ? "bg-white/15 text-white" : "bg-slate-100 text-slate-600 group-hover:bg-white"}`} aria-hidden="true">{item.icon}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold">{item.title}</span>
+                          <span className={`mt-0.5 block text-[11px] ${childActive || active ? "text-blue-100" : "text-slate-400"}`}>{item.description}</span>
                         </span>
-                      </span>
-                    </Link>
-                    {"children" in item && !collapsedMenus.includes(item.href) && (active || childActive || expandedMenu === item.href) && item.children && (
+                        <span aria-hidden="true" className="text-xs">{expandedMenu === item.href ? "⌃" : "⌄"}</span>
+                      </button>
+                    ) : (
+                      <Link href={item.href} onClick={() => setMobileOpen(false)}
+                        aria-current={pathname === item.href ? "page" : undefined}
+                        className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-right transition ${active ? "bg-blue-600 text-white shadow-md shadow-blue-600/15" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`}>
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-lg ${active ? "bg-white/15 text-white" : "bg-slate-100 text-slate-600 group-hover:bg-white"}`} aria-hidden="true">{item.icon}</span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold">{item.title}</span>
+                          <span className={`mt-0.5 block text-[11px] ${active ? "text-blue-100" : "text-slate-400"}`}>{item.description}</span>
+                        </span>
+                      </Link>
+                    )}
+                    {"children" in item && expandedMenu === item.href && item.children && (
                       <ul className="mr-6 mt-1 space-y-1 border-r border-slate-200 pr-3">
                         {item.children.map((child) => {
                           const childActive = pathname === child.href;
@@ -183,13 +187,7 @@ export default function Sidebar() {
                             <li key={child.href}>
                               <Link
                                 href={child.href}
-                                onClick={() => {
-                                  if (item.title === "خرید دین") {
-                                    setExpandedMenu(item.href);
-                                    setCollapsedMenus((current) => current.filter((href) => href !== item.href));
-                                  }
-                                  setMobileOpen(false);
-                                }}
+                                onClick={() => setMobileOpen(false)}
                                 aria-current={childActive ? "page" : undefined}
                                 className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-right text-sm transition ${
                                   childActive
