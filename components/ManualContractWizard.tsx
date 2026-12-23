@@ -106,6 +106,7 @@ export default function ManualContractWizard() {
   const [counterRecords, setCounterRecords] = useState<CounterDetails[]>([]);
   const [counterOptions, setCounterOptions] = useState<CounterOption[]>([]);
   const [counterQuery, setCounterQuery] = useState("");
+  const [counterFilter, setCounterFilter] = useState("");
   const [counterOpen, setCounterOpen] = useState(false);
 
   useEffect(() => {
@@ -128,7 +129,23 @@ export default function ManualContractWizard() {
         const counters = (counterData.records ?? []) as CounterDetails[];
         const options = (counterOptionsData.counters ?? []) as CounterOption[];
         setCounterRecords(counters);
-        setCounterOptions(options);
+        const mergedOptions = [
+          ...options,
+          ...counters
+            .filter(record => record.counterCode && record.counterName)
+            .map((record, index) => ({
+              id: -((record.id ?? index + 1)),
+              code: String(record.counterCode),
+              name: String(record.counterName),
+            })),
+        ];
+        const uniqueOptions = mergedOptions.filter((option, index, all) =>
+          all.findIndex(item =>
+            normalizeCounterSearch(item.code) === normalizeCounterSearch(option.code)
+            && normalizeCounterSearch(item.name) === normalizeCounterSearch(option.name)
+          ) === index
+        );
+        setCounterOptions(uniqueOptions);
         const bank = banks[0];
         const counter = counters[0];
         if (bank) {
@@ -149,6 +166,7 @@ export default function ManualContractWizard() {
         }
         if (counter) {
           setCounterQuery([counter.counterCode, counter.counterName].filter(Boolean).join("-"));
+          setCounterFilter("");
           setValues(current => ({
             ...current,
             "نام باجه": counter.counterName ?? "",
@@ -282,22 +300,24 @@ export default function ManualContractWizard() {
   ];
   const inputClass = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
   const renderFields = (fields: Field[]) => fields.map(field => (
-    <label key={field.key} className="block">
+    <div key={field.key} className="block">
       <span className="mb-1.5 block text-sm font-medium text-slate-700">
         {field.label}{field.required && <span className="mr-1 text-red-500">*</span>}
       </span>
       {field.key === "نام باجه" ? (
-        <div className="relative">
+        <div className="relative z-40">
+          <div className="relative">
           <input
             role="combobox"
             aria-autocomplete="list"
             aria-expanded={counterOpen}
             aria-controls="manual-contract-counter-options"
             value={counterQuery}
-            onFocus={() => setCounterOpen(true)}
+            onFocus={() => { setCounterFilter(""); setCounterOpen(true); }}
             onChange={event => {
               const query = event.target.value;
               setCounterQuery(query);
+              setCounterFilter(query);
               setCounterOpen(true);
               const normalized = normalizeCounterSearch(query);
               const exact = counterOptions.find(option =>
@@ -323,7 +343,7 @@ export default function ManualContractWizard() {
             onKeyDown={event => {
               if (event.key === "Escape") setCounterOpen(false);
               if (event.key === "Enter" && counterOpen) {
-                const query = normalizeCounterSearch(counterQuery);
+                const query = normalizeCounterSearch(counterFilter);
                 const first = counterOptions.find(option =>
                   normalizeCounterSearch(`${option.code} ${option.name}`).includes(query)
                   || normalizeCounterSearch(`${option.code}-${option.name}`).includes(query)
@@ -348,14 +368,28 @@ export default function ManualContractWizard() {
               }
             }}
             onBlur={() => window.setTimeout(() => setCounterOpen(false), 120)}
-            className={inputClass}
-            placeholder="کد یا نام باجه را جستجو کنید..."
+            className={`${inputClass} pl-10`}
+            placeholder="برای انتخاب کلیک کنید یا کد/نام باجه را جستجو کنید..."
             autoComplete="off"
           />
+          <button
+            type="button"
+            aria-label="نمایش فهرست باجه‌ها"
+            aria-expanded={counterOpen}
+            onMouseDown={event => event.preventDefault()}
+            onClick={() => {
+              setCounterFilter("");
+              setCounterOpen(open => !open);
+            }}
+            className="absolute inset-y-0 left-0 flex w-10 items-center justify-center rounded-l-xl text-slate-500 hover:bg-slate-50"
+          >
+            <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true"><path fillRule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" /></svg>
+          </button>
+          </div>
           {counterOpen && (
             <div id="manual-contract-counter-options" role="listbox" className="absolute inset-x-0 top-full z-50 mt-1 max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
               {counterOptions.filter(option => {
-                const query = normalizeCounterSearch(counterQuery);
+                const query = normalizeCounterSearch(counterFilter);
                 return !query || normalizeCounterSearch(`${option.code} ${option.name}`).includes(query)
                   || normalizeCounterSearch(`${option.code}-${option.name}`).includes(query);
               }).slice(0, 50).map(option => (
@@ -388,7 +422,7 @@ export default function ManualContractWizard() {
                 </button>
               ))}
               {counterOptions.filter(option => {
-                const query = normalizeCounterSearch(counterQuery);
+                const query = normalizeCounterSearch(counterFilter);
                 return !query || normalizeCounterSearch(`${option.code} ${option.name}`).includes(query)
                   || normalizeCounterSearch(`${option.code}-${option.name}`).includes(query);
               }).length === 0 && <p className="px-3 py-4 text-center text-sm text-slate-500">موردی پیدا نشد.</p>}
@@ -410,7 +444,7 @@ export default function ManualContractWizard() {
           className={inputClass}
         />
       )}
-    </label>
+    </div>
   ));
 
   return (
