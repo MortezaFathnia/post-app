@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PersianDatePicker from "@/components/PersianDatePicker";
 
 type FormValues = {
@@ -97,8 +97,73 @@ const positions: {
   { key: "branch", left: "29%", top: "89.4%", width: "30%", align: "center" },
 ];
 
+type SavedGuaranteeExtension = {
+  id: number;
+  formNumber: string | null;
+  guaranteeNumber: string | null;
+  company: string | null;
+  data: FormValues;
+  updatedAt: string;
+};
+
 export default function GuaranteeExtensionPage() {
   const [values, setValues] = useState<FormValues>(initialValues);
+  const [savedRecords, setSavedRecords] = useState<SavedGuaranteeExtension[]>([]);
+  const [selectedRecordId, setSelectedRecordId] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [noticeError, setNoticeError] = useState(false);
+
+  const refreshSavedRecords = async () => {
+    try {
+      const response = await fetch("/api/guarantees/extension");
+      const result = await response.json();
+      if (response.ok && result.success) setSavedRecords(result.records ?? []);
+    } catch {
+      setNotice("دریافت سوابق ذخیره‌شده انجام نشد.");
+      setNoticeError(true);
+    }
+  };
+
+  useEffect(() => {
+    void refreshSavedRecords();
+  }, []);
+
+  const saveValues = async () => {
+    setSaving(true);
+    setNotice("");
+    setNoticeError(false);
+    try {
+      const response = await fetch("/api/guarantees/extension", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: selectedRecordId ? Number(selectedRecordId) : undefined,
+          values,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "ذخیره اطلاعات انجام نشد.");
+      setSelectedRecordId(String(result.record.id));
+      setNotice("اطلاعات با موفقیت در پایگاه داده ذخیره شد.");
+      await refreshSavedRecords();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "ذخیره اطلاعات انجام نشد.");
+      setNoticeError(true);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const loadSavedRecord = (id: string) => {
+    setSelectedRecordId(id);
+    const record = savedRecords.find((item) => String(item.id) === id);
+    if (record?.data) {
+      setValues({ ...initialValues, ...record.data });
+      setNotice("اطلاعات سابقه انتخاب‌شده بارگذاری شد.");
+      setNoticeError(false);
+    }
+  };
   const update = (key: keyof FormValues, value: string) =>
     setValues((current) => ({ ...current, [key]: value }));
 
@@ -110,11 +175,30 @@ export default function GuaranteeExtensionPage() {
           <h1 className="mt-1 text-2xl font-extrabold text-slate-900">تمدید ضمانتنامه</h1>
           <p className="mt-2 text-sm text-slate-500">مقادیر را در فرم وارد کنید؛ جایگاه آن‌ها روی تصویر نمونه نمایش داده می‌شود.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={saveValues} disabled={saving} className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60">
+            {saving ? "در حال ذخیره..." : selectedRecordId ? "ذخیره تغییرات" : "ذخیره در پایگاه داده"}
+          </button>
           <button type="button" onClick={() => window.print()} className="rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800">چاپ فرم A4</button>
           <button type="button" onClick={() => setValues(initialValues)} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700">پاک‌کردن فرم</button>
         </div>
       </header>
+
+      <section className="no-print flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <label className="min-w-[260px] flex-1">
+          <span className="mb-1.5 block text-xs font-semibold text-slate-600">سوابق ذخیره‌شده</span>
+          <select value={selectedRecordId} onChange={(event) => loadSavedRecord(event.target.value)} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800">
+            <option value="">فرم جدید</option>
+            {savedRecords.map((record) => (
+              <option key={record.id} value={record.id}>
+                {record.guaranteeNumber || record.formNumber || `سابقه ${record.id}`} — {record.company || "بدون نام متقاضی"}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" onClick={() => { setSelectedRecordId(""); setValues(initialValues); setNotice(""); }} className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">فرم جدید</button>
+        {notice && <p role="status" className={`w-full text-sm ${noticeError ? "text-red-600" : "text-emerald-700"}`}>{notice}</p>}
+      </section>
 
       <section className="no-print rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <h2 className="mb-4 font-bold text-slate-800">ورود اطلاعات</h2>
