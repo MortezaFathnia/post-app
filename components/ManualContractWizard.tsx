@@ -117,7 +117,7 @@ export default function ManualContractWizard() {
             "نام بانک": bank.bankName ?? "",
             "نام شعبه": bank.branchName ?? "",
             "کد شعبه": bank.branchCode ?? "",
-            "کد پستی": bank.branchPostalCode ?? "",
+            "کد پستی شعبه": bank.branchPostalCode ?? "",
             "تلفن شعبه": bank.branchPhone ?? "",
             "آدرس شعبه": bank.branchAddress ?? "",
             "رییس شعبه": bank.branchManager ?? "",
