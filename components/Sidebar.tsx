@@ -42,7 +42,16 @@ const menuItems = [
       { title: "پاکسازی چک های گزارش روزانه", href: "/dashboard/debt-documents/daily-report-check-cleanup", icon: "⌕", description: "تطبیق سریال و مبلغ چک با گزارش روزانه" },
     ],
   },
-  { title: "بایگانی تسهیلات", href: "/dashboard/bayegani", icon: "▣", description: "ورود و ویرایش فایل بایگانی" },
+  {
+    title: "بایگانی تسهیلات",
+    href: "/dashboard/bayegani",
+    icon: "▣",
+    description: "مدیریت آرشیو و ثبت رکورد تسهیلات",
+    children: [
+      { title: "آرشیو بایگانی تسهیلات", href: "/dashboard/bayegani", icon: "▤", description: "مشاهده و جستجوی رکوردهای بایگانی تسهیلات" },
+      { title: "ثبت رکورد جدید", href: "/dashboard/bayegani/new", icon: "+", description: "ثبت دستی رکورد جدید تسهیلات" },
+    ],
+  },
   {
     title: "ماشین حساب",
     href: "/dashboard/calculator/loan-installment",
