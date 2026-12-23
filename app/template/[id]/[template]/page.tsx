@@ -804,6 +804,12 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             || "9",
         ).totalRepayment
     : 0;
+  const debtDiscountingRepaymentRial = contract.loanType === "MATURITY"
+    ? parseLoanNumber(maturityPayableAmount || contract.payableAmount || contract.purchasePrice || approvalPurchaseAmount)
+    : (installmentCalculation?.totalRepayment || parseLoanNumber(contract.payableAmount || contract.purchasePrice || approvalPurchaseAmount));
+  const debtDiscountingRequiredPromissoryNoteAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingRepaymentRial > 0
+    ? calculatePromissoryNoteRequired(debtDiscountingRepaymentRial / 10)
+    : 0;
   const requiredPromissoryNoteAmount = effectiveContractType === "MORABAHA"
     ? calculatePromissoryNoteRequired(morabahaRepaymentRial / 10)
     : effectiveContractType === "CREDIT_CARD"
@@ -826,9 +832,30 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     totalInterest: installmentCalculation && installmentCalculation.totalInterest > 0
       ? formatLoanAmount(installmentCalculation.totalInterest)
       : templateData.totalInterest ?? "",
-    requiredPromissoryNoteAmount: effectiveContractType === "INTEREST_FREE_LOAN" && qardRequiredPromissoryNoteAmount > 0
-      ? formatLoanAmount(qardRequiredPromissoryNoteAmount)
-      : requiredPromissoryNoteAmountDisplay,
+    requiredPromissoryNoteAmount: effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingRequiredPromissoryNoteAmount > 0
+      ? formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount)
+      : effectiveContractType === "INTEREST_FREE_LOAN" && qardRequiredPromissoryNoteAmount > 0
+        ? formatLoanAmount(qardRequiredPromissoryNoteAmount)
+        : requiredPromissoryNoteAmountDisplay,
+    ...(effectiveContractType === "DEBT_DISCOUNTING" ? {
+      collateralTotalValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
+      collateralValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
+      pledgedCollateralValue: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
+      checkCollateral: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
+      promissoryCollateral: formatLoanAmount(debtDiscountingRequiredPromissoryNoteAmount),
+      promissoryNoteDetails: approvalValue(
+        archiveRawData["شماره سفته"], archiveRawData["شماره سفته‌ها"],
+        archiveRawData["مشخصات سفته"], archiveRawData["شماره سفته/سفته‌ها"], " "
+      ),
+      realEstateCollateral: approvalValue(archiveRawData["اموال غیرمنقول"], "0"),
+      securitiesCollateral: approvalValue(archiveRawData["اوراق بهادار"], "0"),
+      insuredCollateral: approvalValue(archiveRawData["بیمه وثایق"], "0"),
+      otherCollateral: approvalValue(archiveRawData["سایر موارد"], "0"),
+      depositCollateral: approvalValue(archiveRawData["سپرده بلند مدت"], archiveRawData["سپرده بلندمدت"], "0"),
+      guaranteeCollateral: approvalValue(archiveRawData["ضمانت نامه"], archiveRawData["ضمانت‌نامه"], "0"),
+      goodsCollateral: approvalValue(archiveRawData["کالا"], "0"),
+      cashCollateral: approvalValue(archiveRawData["نقدی"], "0"),
+    } : {}),
     ...(effectiveContractType === "INTEREST_FREE_LOAN" ? {
       // Keep all four headline collateral amounts aligned with the Morabaha contract.
       collateralTotalValue: formatLoanAmount(qardRequiredPromissoryNoteAmount),
