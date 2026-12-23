@@ -822,51 +822,21 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             || "9",
         ).totalRepayment
     : 0;
-  const debtDiscountingRepaymentRial = contract.loanType === "MATURITY"
-    ? parseLoanNumber(maturityPayableAmount || contract.payableAmount || contract.purchasePrice || approvalPurchaseAmount)
-    : (installmentCalculation?.totalRepayment || parseLoanNumber(contract.payableAmount || contract.purchasePrice || approvalPurchaseAmount));
-  const debtDiscountingRequiredPromissoryNoteAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingRepaymentRial > 0
+  // Keep debt-discounting collateral calculation identical to Morabaha:
+  // maturity contracts use the shared simple-interest calculation; installment
+  // contracts use the shared equal-installment calculation and actual term.
+  const debtDiscountingRepaymentRial = isMaturityLoan
+    ? maturitySalePrice
+    : debtDiscountingPrincipal > 0
+      ? calculateEqualInstallment(
+          debtDiscountingPrincipal,
+          installmentRate,
+          debtDiscountingInstallmentCount,
+        ).totalRepayment
+      : 0;
+  const debtDiscountingCheckCollateralAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingRepaymentRial > 0
     ? calculatePromissoryNoteRequired(debtDiscountingRepaymentRial / 10)
     : 0;
-  // Use the same equal-installment formula as Morabaha, with the actual
-  // contract term and installment interval (not a hard-coded 12 months).
-  const debtDiscountingPrincipal = parseLoanNumber(firstPositiveLoanValue(
-    contract.purchasePrice,
-    contract.facilityAmount,
-    latestArchiveRecord?.approvedAmount,
-    getArchiveValue("مبلغ اصل تسهیلات", "مبلغ تسهیلات", "مبلغ خرید نقدی", "مبلغ تسهیلات اعطایی", "مبلغ تسهیلات اعطایی(سهم بانک)"),
-    baseTemplateData.purchasePrice,
-    baseTemplateData.approvedAmount,
-    baseTemplateData.facilityAmount,
-    contract.payableAmount,
-    installmentPrincipal,
-    approvalFacilityAmount,
-  ));
-  const debtDiscountingDuration = parseLoanNumber(firstPositiveLoanValue(
-    maturityDuration,
-    getArchiveValue("مدت تسهیلات(به ماه)", "مدت تسهیلات به ماه", "مدت بازپرداخت تسهیلات", "مدت بازپرداخت", "مدت قرارداد", "مدت"),
-  ));
-  const debtDiscountingInterval = parseLoanNumber(firstPositiveLoanValue(
-    contract.installmentInterval,
-    getArchiveValue("فاصله اقساط", "فاصله اقساط مبادله ای"),
-    "1",
-  ));
-  const debtDiscountingInstallmentCount = Math.max(1, Math.floor(
-    debtDiscountingDuration > 0
-      ? debtDiscountingDuration / (debtDiscountingInterval > 0 ? debtDiscountingInterval : 1)
-      : parseLoanNumber(firstPositiveLoanValue(installmentCount, "12")),
-  ));
-  const debtDiscountingRate = firstPositiveLoanValue(
-    installmentRate,
-    getArchiveValue("نرخ سود تسهیلات", "نرخ سود"),
-    "23",
-  );
-  const debtDiscountingInstallmentRepaymentRial = debtDiscountingPrincipal > 0
-    ? calculateEqualInstallment(debtDiscountingPrincipal, debtDiscountingRate, debtDiscountingInstallmentCount).totalRepayment
-    : 0;
-  const debtDiscountingCheckCollateralAmount = effectiveContractType === "DEBT_DISCOUNTING" && debtDiscountingInstallmentRepaymentRial > 0
-    ? calculatePromissoryNoteRequired(debtDiscountingInstallmentRepaymentRial / 10)
-    : debtDiscountingRequiredPromissoryNoteAmount;
   const requiredPromissoryNoteAmount = effectiveContractType === "MORABAHA"
     ? calculatePromissoryNoteRequired(morabahaRepaymentRial / 10)
     : effectiveContractType === "CREDIT_CARD"
@@ -905,7 +875,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       promissoryCollateral: formatLoanAmount(debtDiscountingCheckCollateralAmount),
       promissoryNoteDetails: approvalValue(
         getArchiveValue("شماره سفته", "شماره سفته‌ها", "مشخصات سفته", "شماره سفته/سفته‌ها"),
-        " "
+        "—"
       ),
       realEstateCollateral: approvalValue(getArchiveValue("اموال غیرمنقول"), "0"),
       securitiesCollateral: approvalValue(getArchiveValue("اوراق بهادار"), "0"),
