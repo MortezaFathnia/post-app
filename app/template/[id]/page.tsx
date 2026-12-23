@@ -219,7 +219,9 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
   const normalizedArchiveFacilityType = normalizeClassificationText(archiveFacilityTypeForRouting);
   const effectiveContractType = normalizedArchiveFacilityType.includes(normalizeClassificationText("مرابحه کارت اعتباری"))
     ? "CREDIT_CARD"
-    : contract.contractType;
+    : normalizedArchiveFacilityType.includes(normalizeClassificationText("خرید دین"))
+      ? "DEBT_DISCOUNTING"
+      : contract.contractType;
   const templateSet = getContractTemplateSet(effectiveContractType);
 
   if (!templateSet) {
