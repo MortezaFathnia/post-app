@@ -827,7 +827,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   // contracts use the shared equal-installment calculation and actual term.
   const debtDiscountingRepaymentRial = isMaturityLoan
     ? maturitySalePrice
-    : debtDiscountingPrincipal > 0
+    : parseLoanNumber(installmentPrincipal) > 0
       ? calculateEqualInstallment(
           installmentPrincipal,
           installmentRate,
