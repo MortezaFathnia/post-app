@@ -15,6 +15,17 @@ type CounterDetails = {
   id: number; counterName: string | null; counterCode: string | null;
   brokerName: string | null; brokerCustomerCode: string | null; bankRepresentative: string | null;
 };
+type CounterOption = { id: number; code: string; name: string };
+
+function normalizeCounterSearch(value: string) {
+  return value
+    .replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .trim()
+    .toLocaleLowerCase();
+}
 
 const facilityFields: Field[] = [
   { key: "قرارداد(شماره پیگیری بانک مرکزی)", label: "شماره قرارداد", required: true },
@@ -92,21 +103,32 @@ export default function ManualContractWizard() {
   const [selectedBankId, setSelectedBankId] = useState("");
   const [bankLoading, setBankLoading] = useState(true);
   const [savingBank, setSavingBank] = useState(false);
+  const [counterRecords, setCounterRecords] = useState<CounterDetails[]>([]);
+  const [counterOptions, setCounterOptions] = useState<CounterOption[]>([]);
+  const [counterQuery, setCounterQuery] = useState("");
+  const [counterOpen, setCounterOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     async function loadReferenceDetails() {
       try {
-        const [bankResponse, counterResponse] = await Promise.all([
+        const [bankResponse, counterResponse, counterOptionsResponse] = await Promise.all([
           fetch("/api/bank-details", { cache: "no-store" }),
           fetch("/api/counter-details", { cache: "no-store" }),
+          fetch("/api/bayegani/counters", { cache: "no-store" }),
         ]);
-        const [bankData, counterData] = await Promise.all([bankResponse.json(), counterResponse.json()]);
+        const [bankData, counterData, counterOptionsData] = await Promise.all([
+          bankResponse.json(), counterResponse.json(), counterOptionsResponse.json(),
+        ]);
         if (!bankResponse.ok || !bankData.success) throw new Error(bankData.error || "دریافت اطلاعات بانک و شعبه ناموفق بود.");
         if (!counterResponse.ok || !counterData.success) throw new Error(counterData.error || "دریافت اطلاعات باجه ناموفق بود.");
+        if (!counterOptionsResponse.ok || !counterOptionsData.success) throw new Error(counterOptionsData.error || "دریافت فهرست باجه‌ها ناموفق بود.");
         if (cancelled) return;
         const banks = (bankData.records ?? []) as BankDetails[];
         const counters = (counterData.records ?? []) as CounterDetails[];
+        const options = (counterOptionsData.counters ?? []) as CounterOption[];
+        setCounterRecords(counters);
+        setCounterOptions(options);
         const bank = banks[0];
         const counter = counters[0];
         if (bank) {
@@ -126,6 +148,7 @@ export default function ManualContractWizard() {
           }));
         }
         if (counter) {
+          setCounterQuery([counter.counterCode, counter.counterName].filter(Boolean).join("-"));
           setValues(current => ({
             ...current,
             "نام باجه": counter.counterName ?? "",
@@ -252,8 +275,7 @@ export default function ManualContractWizard() {
     { key: "عضو دوم کمیته اعتباری", label: "عضو دوم کمیته اعتباری" },
   ];
   const counterFields: Field[] = [
-    { key: "نام باجه", label: "نام باجه" },
-    { key: "کد باجه", label: "کد باجه" },
+    { key: "نام باجه", label: "کد باجه-نام باجه" },
     { key: "نام کارگزار", label: "نام کارگزار" },
     { key: "کدمعرف(شماره مشتری کارگزار)", label: "کد معرف / شماره مشتری کارگزار" },
     { key: "نماینده بانک", label: "نماینده بانک" },
@@ -264,7 +286,116 @@ export default function ManualContractWizard() {
       <span className="mb-1.5 block text-sm font-medium text-slate-700">
         {field.label}{field.required && <span className="mr-1 text-red-500">*</span>}
       </span>
-      {field.type === "select" ? (
+      {field.key === "نام باجه" ? (
+        <div className="relative">
+          <input
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={counterOpen}
+            aria-controls="manual-contract-counter-options"
+            value={counterQuery}
+            onFocus={() => setCounterOpen(true)}
+            onChange={event => {
+              const query = event.target.value;
+              setCounterQuery(query);
+              setCounterOpen(true);
+              const normalized = normalizeCounterSearch(query);
+              const exact = counterOptions.find(option =>
+                normalizeCounterSearch(`${option.code}-${option.name}`) === normalized
+              );
+              if (exact) {
+                const details = counterRecords.find(record =>
+                  normalizeCounterSearch(record.counterCode ?? "") === normalizeCounterSearch(exact.code)
+                  || normalizeCounterSearch(record.counterName ?? "") === normalizeCounterSearch(exact.name)
+                );
+                setValues(current => ({
+                  ...current,
+                  "نام باجه": exact.name,
+                  "کد باجه": exact.code,
+                  "نام کارگزار": details?.brokerName ?? current["نام کارگزار"] ?? "",
+                  "کدمعرف(شماره مشتری کارگزار)": details?.brokerCustomerCode ?? current["کدمعرف(شماره مشتری کارگزار)"] ?? "",
+                  "نماینده بانک": details?.bankRepresentative ?? current["نماینده بانک"] ?? "",
+                }));
+              } else {
+                setValues(current => ({ ...current, "نام باجه": "", "کد باجه": "" }));
+              }
+            }}
+            onKeyDown={event => {
+              if (event.key === "Escape") setCounterOpen(false);
+              if (event.key === "Enter" && counterOpen) {
+                const query = normalizeCounterSearch(counterQuery);
+                const first = counterOptions.find(option =>
+                  normalizeCounterSearch(`${option.code} ${option.name}`).includes(query)
+                  || normalizeCounterSearch(`${option.code}-${option.name}`).includes(query)
+                );
+                if (first) {
+                  event.preventDefault();
+                  const details = counterRecords.find(record =>
+                    normalizeCounterSearch(record.counterCode ?? "") === normalizeCounterSearch(first.code)
+                    || normalizeCounterSearch(record.counterName ?? "") === normalizeCounterSearch(first.name)
+                  );
+                  setCounterQuery(`${first.code}-${first.name}`);
+                  setValues(current => ({
+                    ...current,
+                    "نام باجه": first.name,
+                    "کد باجه": first.code,
+                    "نام کارگزار": details?.brokerName ?? current["نام کارگزار"] ?? "",
+                    "کدمعرف(شماره مشتری کارگزار)": details?.brokerCustomerCode ?? current["کدمعرف(شماره مشتری کارگزار)"] ?? "",
+                    "نماینده بانک": details?.bankRepresentative ?? current["نماینده بانک"] ?? "",
+                  }));
+                  setCounterOpen(false);
+                }
+              }
+            }}
+            onBlur={() => window.setTimeout(() => setCounterOpen(false), 120)}
+            className={inputClass}
+            placeholder="کد یا نام باجه را جستجو کنید..."
+            autoComplete="off"
+          />
+          {counterOpen && (
+            <div id="manual-contract-counter-options" role="listbox" className="absolute inset-x-0 top-full z-50 mt-1 max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 shadow-xl">
+              {counterOptions.filter(option => {
+                const query = normalizeCounterSearch(counterQuery);
+                return !query || normalizeCounterSearch(`${option.code} ${option.name}`).includes(query)
+                  || normalizeCounterSearch(`${option.code}-${option.name}`).includes(query);
+              }).slice(0, 50).map(option => (
+                <button
+                  key={option.id}
+                  type="button"
+                  role="option"
+                  aria-selected={values["کد باجه"] === option.code && values["نام باجه"] === option.name}
+                  onMouseDown={event => event.preventDefault()}
+                  onClick={() => {
+                    const details = counterRecords.find(record =>
+                      normalizeCounterSearch(record.counterCode ?? "") === normalizeCounterSearch(option.code)
+                      || normalizeCounterSearch(record.counterName ?? "") === normalizeCounterSearch(option.name)
+                    );
+                    setCounterQuery(`${option.code}-${option.name}`);
+                    setValues(current => ({
+                      ...current,
+                      "نام باجه": option.name,
+                      "کد باجه": option.code,
+                      "نام کارگزار": details?.brokerName ?? "",
+                      "کدمعرف(شماره مشتری کارگزار)": details?.brokerCustomerCode ?? "",
+                      "نماینده بانک": details?.bankRepresentative ?? "",
+                    }));
+                    setCounterOpen(false);
+                  }}
+                  className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-right text-sm text-slate-700 transition hover:bg-blue-50 focus:bg-blue-50 focus:outline-none"
+                >
+                  <span className="font-medium">{option.code}-{option.name}</span>
+                  {values["کد باجه"] === option.code && values["نام باجه"] === option.name && <span className="text-xs text-blue-600">انتخاب‌شده</span>}
+                </button>
+              ))}
+              {counterOptions.filter(option => {
+                const query = normalizeCounterSearch(counterQuery);
+                return !query || normalizeCounterSearch(`${option.code} ${option.name}`).includes(query)
+                  || normalizeCounterSearch(`${option.code}-${option.name}`).includes(query);
+              }).length === 0 && <p className="px-3 py-4 text-center text-sm text-slate-500">موردی پیدا نشد.</p>}
+            </div>
+          )}
+        </div>
+      ) : field.type === "select" ? (
         <select value={values[field.key] ?? ""} onChange={event => setField(field.key, event.target.value)} className={inputClass}>
           <option value="">انتخاب کنید</option>
           {field.options?.map(option => <option key={option} value={option}>{option}</option>)}
