@@ -831,9 +831,15 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   // Use the same equal-installment formula as Morabaha, with the actual
   // contract term and installment interval (not a hard-coded 12 months).
   const debtDiscountingPrincipal = parseLoanNumber(firstPositiveLoanValue(
-    installmentPrincipal,
-    contract.payableAmount,
+    contract.purchasePrice,
+    contract.facilityAmount,
+    latestArchiveRecord?.approvedAmount,
+    getArchiveValue("مبلغ اصل تسهیلات", "مبلغ تسهیلات", "مبلغ خرید نقدی", "مبلغ تسهیلات اعطایی", "مبلغ تسهیلات اعطایی(سهم بانک)"),
+    baseTemplateData.purchasePrice,
+    baseTemplateData.approvedAmount,
     baseTemplateData.facilityAmount,
+    contract.payableAmount,
+    installmentPrincipal,
     approvalFacilityAmount,
   ));
   const debtDiscountingDuration = parseLoanNumber(firstPositiveLoanValue(
