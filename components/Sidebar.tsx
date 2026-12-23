@@ -8,14 +8,14 @@ import { useTheme } from "@/components/ThemeProvider";
 const menuItems = [
   { title: "داشبورد", href: "/dashboard", icon: "▦", description: "نمای کلی سامانه" },
   {
-    title: "قراردادها",
-    href: "/dashboard/contracts",
+    title: "مدیریت قراردادها",
+    href: "/dashboard/contracts/archive",
     icon: "▤",
     description: "مدیریت و ثبت قراردادها",
     children: [
-      { title: "ثبت قرارداد جدید", href: "/dashboard/contracts/new", icon: "+", description: "ثبت دستی قرارداد به‌صورت مرحله‌ای" },
-      { title: "بارگذاری درخواست قرارداد", href: "/dashboard/upload", icon: "⇧", description: "بارگذاری درخواست و اطلاعات قرارداد از طریق فایل Excel" },
       { title: "آرشیو قراردادها", href: "/dashboard/contracts/archive", icon: "▤", description: "مشاهده و جستجوی قراردادهای ثبت‌شده" },
+      { title: "بارگذاری درخواست قرارداد", href: "/dashboard/upload", icon: "⇧", description: "بارگذاری درخواست و اطلاعات قرارداد از طریق فایل Excel" },
+      { title: "ثبت قرارداد جدید", href: "/dashboard/contracts/new", icon: "+", description: "ثبت دستی قرارداد به‌صورت مرحله‌ای" },
     ],
   },
   {
