@@ -505,11 +505,9 @@ header h2 {
 }
 
 @media print {
-  /* Reserve a signature strip on every printed A4 page. The fixed footer
-     repeats automatically on each printed page, as in the Morabaha contract. */
   @page {
     size: A4 portrait;
-    margin: 0 0 38mm 0;
+    margin: 0;
   }
 
   html,
@@ -1553,9 +1551,10 @@ body.template-debt-discounting-contract .page-number {
 }
 
 @media print {
+  /* Reserve a signature strip on every printed A4 page. */
   @page {
     size: A4 portrait;
-    margin: 0;
+    margin: 0 0 38mm 0;
   }
 
   html,
