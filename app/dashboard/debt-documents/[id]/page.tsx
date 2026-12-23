@@ -183,8 +183,8 @@ export default function DebtDocumentCheckEditPage() {
             <p className="text-xs text-slate-500">تاریخ و فایل مبدأ به‌صورت اطلاعات ثبت اولیه نگهداری می‌شوند.</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => router.push("/dashboard/debt-documents")} disabled={saving || deleting} className="min-w-32 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">انصراف</button>
-              <button type="button" onClick={deleteCheck} disabled={deleting || saving} className="min-w-32 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">{deleting ? "در حال حذف..." : "حذف چک"}</button>
-              <button type="submit" disabled={saving || deleting} className="min-w-32 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
+              <button type="button" onClick={deleteCheck} disabled={deleting || saving} className="min-w-32 rounded-xl border border-red-600 bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-red-700 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50">{deleting ? "در حال حذف..." : "حذف چک"}</button>
+              <button type="submit" disabled={saving || deleting} className="min-w-32 rounded-xl border border-blue-600 bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-blue-700 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
             </div>
           </div>
         </form>
