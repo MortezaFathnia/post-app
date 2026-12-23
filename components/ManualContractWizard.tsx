@@ -88,6 +88,7 @@ export default function ManualContractWizard() {
   const [enabledGuarantors, setEnabledGuarantors] = useState([true, false, false]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [selectedBankId, setSelectedBankId] = useState("");
   const [bankLoading, setBankLoading] = useState(true);
   const [savingBank, setSavingBank] = useState(false);
@@ -360,8 +361,8 @@ export default function ManualContractWizard() {
         {success && <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{success}</div>}
 
         <div className="flex flex-wrap items-center justify-end gap-3">
-          <button type="button" onClick={() => router.push("/dashboard/contracts")} disabled={loading || saving} className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">انصراف</button>
-          <button type="submit" disabled={loading || saving} className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
+          <button type="button" onClick={() => router.push("/dashboard/contracts")} disabled={loading || savingBank} className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">انصراف</button>
+          <button type="submit" disabled={loading || savingBank} className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
             {loading ? "در حال ثبت..." : "ثبت نهایی قرارداد"}
           </button>
         </div>
