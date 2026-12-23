@@ -180,7 +180,7 @@ export default function GuaranteeExtensionPage() {
             {saving ? "در حال ذخیره..." : selectedRecordId ? "ذخیره تغییرات" : "ذخیره در پایگاه داده"}
           </button>
           <button type="button" onClick={() => window.print()} className="rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800">چاپ فرم A4</button>
-          <button type="button" onClick={() => setValues(initialValues)} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700">پاک‌کردن فرم</button>
+          <button type="button" onClick={() => { setSelectedRecordId(""); setValues(initialValues); setNotice(""); }} className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700">پاک‌کردن فرم</button>
         </div>
       </header>
 
