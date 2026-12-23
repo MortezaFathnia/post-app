@@ -433,11 +433,17 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     const value = values.find((item) => item !== null && item !== undefined && String(item).trim() !== "");
     return value === undefined ? "" : String(value).trim();
   };
+  const firstPositiveLoanValue = (...values: unknown[]): string => {
+    for (const value of values) {
+      if (value !== null && value !== undefined && parseLoanNumber(value) > 0) return String(value).trim();
+    }
+    return "";
+  };
   const getArchiveValue = (...keys: string[]): unknown => {
     const normalizedKeys = keys.map((key) => key
       .replace(/[يى]/g, "ی")
       .replace(/ك/g, "ک")
-      .replace(/[\\u200c\\s]+/g, " ")
+      .replace(/[\u200c\s]+/g, " ")
       .trim()
       .toLocaleLowerCase());
     const match = normalizedArchiveEntries.find(([key, value]) =>
@@ -824,17 +830,17 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     : 0;
   // Use the same equal-installment formula as Morabaha, with the actual
   // contract term and installment interval (not a hard-coded 12 months).
-  const debtDiscountingPrincipal = parseLoanNumber(approvalValue(
+  const debtDiscountingPrincipal = parseLoanNumber(firstPositiveLoanValue(
     installmentPrincipal,
     contract.payableAmount,
     baseTemplateData.facilityAmount,
     approvalFacilityAmount,
   ));
-  const debtDiscountingDuration = parseLoanNumber(approvalValue(
+  const debtDiscountingDuration = parseLoanNumber(firstPositiveLoanValue(
     maturityDuration,
     getArchiveValue("مدت تسهیلات(به ماه)", "مدت تسهیلات به ماه", "مدت بازپرداخت تسهیلات", "مدت بازپرداخت", "مدت قرارداد", "مدت"),
   ));
-  const debtDiscountingInterval = parseLoanNumber(approvalValue(
+  const debtDiscountingInterval = parseLoanNumber(firstPositiveLoanValue(
     contract.installmentInterval,
     getArchiveValue("فاصله اقساط", "فاصله اقساط مبادله ای"),
     "1",
@@ -842,9 +848,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const debtDiscountingInstallmentCount = Math.max(1, Math.floor(
     debtDiscountingDuration > 0
       ? debtDiscountingDuration / (debtDiscountingInterval > 0 ? debtDiscountingInterval : 1)
-      : parseLoanNumber(approvalValue(installmentCount, "12")),
+      : parseLoanNumber(firstPositiveLoanValue(installmentCount, "12")),
   ));
-  const debtDiscountingRate = approvalValue(
+  const debtDiscountingRate = firstPositiveLoanValue(
     installmentRate,
     getArchiveValue("نرخ سود تسهیلات", "نرخ سود"),
     "23",
