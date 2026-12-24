@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { mapDbExcelRow } from "@/lib/excel/mappping";
 import type { DbExcelRow } from "@/lib/excel/types";
 import { mapBayeganiExcelRow } from "@/lib/excel/map-bayegani-record";
+import { resolveFacilityClassification } from "@/lib/facility-classification";
 
 export const runtime = "nodejs";
 
@@ -518,8 +519,23 @@ export async function POST(request: NextRequest) {
         }
         highestSerial = rowSerial;
 
+        const rawFacilityType = values["نوع تسهیلات"] ?? values["نوع تسهیلات(انتخاب شود)"] ?? values["نوع وام"] ?? values["عنوان تسهیلات"] ?? "";
+        const rawDuration = values["مدت"] ?? values["مدت تسهیلات(به ماه)"] ?? values["مدت تسهیلات (به ماه)"] ?? values["مدت تسهیلات به ماه"] ?? values["مدت قرارداد"] ?? "";
+        const classification = await resolveFacilityClassification(
+          tx,
+          internalFacilityNumber,
+          mappedRecordData.classification ?? null,
+          rawFacilityType,
+          rawDuration,
+        );
+        const rawDataWithClassification = {
+          ...(values as Record<string, unknown>),
+          ...(classification ? { "طبقه": classification } : {}),
+        };
         const recordData = {
           ...mappedRecordData,
+          classification,
+          rawData: rawDataWithClassification as Prisma.InputJsonObject,
           facilityCode: matchedFacilityCode?.code ?? null,
           facilityNumber: internalFacilityNumber,
           serial: rowSerial.toString(),
