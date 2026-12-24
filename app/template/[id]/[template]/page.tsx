@@ -941,9 +941,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   // This keeps unused guarantor slots (including the fourth) out of the printout.
   if (template === "contract" && effectiveContractType === "CREDIT_CARD") {
     replacedHtml = replacedHtml.replace(
-      /<p\\b[^>]*>\\s*ضامن\\s+(?:اول|دوم|سوم|چهارم):[\\s\\S]*?<\\/p>/gi,
+      /<p\b[^>]*>\s*ضامن\s+(?:اول|دوم|سوم|چهارم):[\s\S]*?<\/p>/gi,
       (paragraph) => {
-        const fieldValues = [...paragraph.matchAll(/<span\\b[^>]*class="[^"]*\\bfield\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/span>/gi)]
+        const fieldValues = [...paragraph.matchAll(/<span\b[^>]*class="[^"]*\bfield\b[^"]*"[^>]*>([\s\S]*?)<\/span>/gi)]
           .map((match) => match[1].replace(/<[^>]*>/g, "").trim());
         return fieldValues.some(Boolean) ? paragraph : "";
       },
