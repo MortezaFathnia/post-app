@@ -199,6 +199,30 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     .filter((link) => ["GUARANTOR_1", "GUARANTOR_2", "GUARANTOR_3", "GUARANTOR_4"].includes(link.role))
     .sort((a, b) => Number(a.role.split("_").at(-1)) - Number(b.role.split("_").at(-1)));
   const guarantorData: Record<string, string> = {};
+  // Always render all four guarantor slots in the credit-card contract.
+  // Missing linked Customer records intentionally produce blank fields while
+  // preserving the complete printed labels and field layout.
+  const guarantorFieldNames = [
+    "Name",
+    "FatherName",
+    "BirthDate",
+    "BirthCertificate",
+    "BirthCertificateNumber",
+    "BirthPlace",
+    "BirthCertificateSerial",
+    "NationalCode",
+    "PostalCode",
+    "Address",
+    "Landline",
+    "Mobile",
+    "CustomerNumber",
+    "Email",
+  ];
+  for (const slot of [1, 2, 3, 4]) {
+    for (const field of guarantorFieldNames) {
+      guarantorData[`guarantor${slot}${field}`] = "";
+    }
+  }
   guarantorLinks.forEach((link) => {
     const customer = link.customer;
     if (!customer) return;
