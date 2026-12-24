@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import * as XLSX from "xlsx";
 import { prisma } from "@/lib/prisma";
 import { normalizeCounterName, normalizePersianText } from "@/lib/normalize-persian";
+import { requiresSpecialFacilityClassification, SPECIAL_FACILITY_CLASSIFICATION } from "@/lib/facility-classification";
 
 export const runtime = "nodejs";
 
@@ -398,6 +399,24 @@ export async function POST(request: NextRequest) {
         });
       }
       const validFacilityCodes = new Set((await tx.facilityCode.findMany({ select: { code: true } })).map((item) => item.code));
+      const specialClassification = await tx.facilityClassification.findUnique({
+        where: { classification: SPECIAL_FACILITY_CLASSIFICATION },
+        select: { classification: true },
+      });
+      const specialRecords = records.filter((record) => requiresSpecialFacilityClassification(cell(record.facilityNumber)));
+      if (specialRecords.length && !specialClassification) {
+        throw new Error("طبقه ۲۰ در جدول FacilityClassification ثبت نشده است.");
+      }
+      if (specialClassification) {
+        for (const record of specialRecords) {
+          record.classification = String(specialClassification.classification);
+          const rawData = record.rawData as Record<string, unknown>;
+          rawData["طبقه"] = String(specialClassification.classification);
+          if (Object.prototype.hasOwnProperty.call(rawData, "طبقه بایگانی")) {
+            rawData["طبقه بایگانی"] = String(specialClassification.classification);
+          }
+        }
+      }
       await tx.bayeganiRecord.deleteMany();
       let count = 0;
       for (let offset = 0; offset < records.length; offset += 300) {
