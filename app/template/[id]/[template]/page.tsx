@@ -7,6 +7,7 @@ import { getContractTemplate } from "@/lib/templates/contract-templates";
 import { getTemplateData } from "@/lib/templates/template-data";
 import { getDaysBetweenJalaliDates, getTodayDateJalali, sumDatesJalali } from "@/lib/date/jalali";
 import { calculateDurationInDays, calculateEqualInstallment, calculateMorabahaProfit, calculatePromissoryNoteRequired, formatLoanAmount, numberToPersianWords, parseLoanNumber } from "@/lib/finance/loan-calculations";
+import { resolveClassificationFromRules, type FacilityClassificationRule } from "@/lib/facility-classification";
 
 import TemplateToolbar from "./TemplateToolbar";
 
@@ -35,12 +36,6 @@ function getTemplateFolder(contractType: string): string {
   }
 }
 
-type ClassificationRule = {
-  classification: number;
-  facilityType: string | null;
-  duration: string | null;
-};
-
 function normalizeDigits(value: unknown): string {
   return String(value ?? "")
     .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
@@ -55,40 +50,6 @@ function normalizeClassificationText(value: unknown): string {
     .trim()
     .replace(/^\d+\s*[-–]\s*/, "")
     .toLocaleLowerCase();
-}
-
-function resolveArchiveClassification(
-  rules: ClassificationRule[],
-  facilityType: string,
-  duration: string,
-): string {
-  const normalizedType = normalizeClassificationText(facilityType);
-  const monthsText = normalizeDigits(duration).replace(/[^0-9.]/g, "");
-  const months = Number(monthsText);
-
-  const typeRule = normalizedType
-    ? rules.find((rule) => normalizeClassificationText(rule.facilityType) === normalizedType)
-    : undefined;
-  if (typeRule) return String(typeRule.classification);
-
-  if (!monthsText || !Number.isFinite(months)) return "";
-  for (const rule of rules) {
-    const range = normalizeDigits(rule.duration).trim().replace(/\s/g, "");
-    if (!range) continue;
-
-    const between = range.match(/^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)$/);
-    if (between && months >= Number(between[1]) && months <= Number(between[2])) return String(rule.classification);
-
-    const greaterThan = range.match(/^>\s*(\d+(?:\.\d+)?)$/);
-    if (greaterThan && months > Number(greaterThan[1])) return String(rule.classification);
-
-    const atLeast = range.match(/^>=\s*(\d+(?:\.\d+)?)$/);
-    if (atLeast && months >= Number(atLeast[1])) return String(rule.classification);
-
-    const exact = range.match(/^\d+(?:\.\d+)?$/);
-    if (exact && months === Number(range)) return String(rule.classification);
-  }
-  return "";
 }
 
 function escapeHtml(value: string): string {
@@ -192,11 +153,20 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     )?.[1] ?? latestArchiveRecord?.facilityTitle ?? "",
   );
   const archiveDuration = String(
-    latestArchiveRecord?.duration ?? archiveRawData["مدت"] ?? archiveRawData["مدت تسهیلات(به ماه)"] ?? "",
+    [
+      latestArchiveRecord?.duration,
+      archiveRawData["مدت"],
+      archiveRawData["مدت تسهیلات(به ماه)"],
+      archiveRawData["مدت تسهیلات به ماه"],
+      contract.contractDuration,
+    ].find((value) => value !== null && value !== undefined && String(value).trim() !== "") ?? "",
   );
-  const resolvedClassification = resolveArchiveClassification(
-    classificationRules, archiveFacilityType, archiveDuration,
-  ) || latestArchiveRecord?.classification || "";
+  const resolvedClassification = resolveClassificationFromRules(
+    classificationRules as FacilityClassificationRule[],
+    archiveFacilityType,
+    archiveDuration,
+    latestArchiveRecord?.classification ?? null,
+  ) ?? "";
 
   const normalizedArchiveFacilityType = archiveFacilityType
     .replace(/[يى]/g, "ی")
