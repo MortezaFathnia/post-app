@@ -11,6 +11,7 @@ export default function FacilityClassificationsPage() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [repairing, setRepairing] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -29,6 +30,22 @@ export default function FacilityClassificationsPage() {
     finally { setLoading(false); }
   }
   useEffect(() => { void loadItems(); }, []);
+
+  async function repairSpecialFacilityClassifications() {
+    setRepairing(true);
+    setError("");
+    setMessage("");
+    try {
+      const response = await fetch("/api/facility-classifications/repair", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "اصلاح طبقه‌بندی ناموفق بود.");
+      setMessage(data.message || `طبقه ۲۰ برای ${data.updated ?? 0} قرارداد اصلاح شد.`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "اصلاح طبقه‌بندی ناموفق بود.");
+    } finally {
+      setRepairing(false);
+    }
+  }
 
   const filtered = useMemo(() => {
     const term = search.trim().toLocaleLowerCase("fa");
@@ -72,10 +89,16 @@ export default function FacilityClassificationsPage() {
 
   return (
     <main dir="rtl" className="space-y-6 p-4 sm:p-6 lg:p-8">
-      <header>
-        <p className="text-sm font-medium text-blue-600">مدیریت سامانه</p>
-        <h1 className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-slate-100">طبقه‌بندی تسهیلات</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">مدیریت فهرست مرجع طبقه، نوع تسهیلات و مدت</p>
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-sm font-medium text-blue-600">مدیریت سامانه</p>
+          <h1 className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-slate-100">طبقه‌بندی تسهیلات</h1>
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">مدیریت فهرست مرجع طبقه، نوع تسهیلات و مدت</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">طبق جدول مرجع، تمام قراردادهای دارای شماره 1538.340 باید در طبقه ۲۰ (خرید دین) ثبت شوند.</p>
+        </div>
+        <button type="button" onClick={() => void repairSpecialFacilityClassifications()} disabled={repairing} className="shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
+          {repairing ? "در حال اصلاح قراردادها..." : "اصلاح طبقه قراردادهای 1538.340"}
+        </button>
       </header>
       <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
         <h2 className="mb-4 text-lg font-bold text-slate-900 dark:text-slate-100">{editingId === null ? "ثبت طبقه جدید" : "ویرایش طبقه"}</h2>
