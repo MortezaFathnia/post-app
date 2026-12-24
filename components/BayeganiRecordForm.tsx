@@ -119,7 +119,9 @@ export default function BayeganiRecordForm({ recordId, newPage = false }: Props)
   }, []);
 
   useEffect(() => {
-    const facilityNumber = String(fields["شماره تسهیلات"] || "").trim();
+    const facilityNumber = String(fields["شماره تسهیلات"] || "").trim()
+      .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+      .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
     if (!facilityNumber.includes("1538.340")) return;
     const reference = classificationOptions.find((item) => item.classification === 20);
     if (!reference) return;
