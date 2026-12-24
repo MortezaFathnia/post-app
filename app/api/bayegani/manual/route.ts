@@ -109,6 +109,20 @@ export async function POST(request: NextRequest) {
     // Serial is assigned globally from the highest numeric serial in the archive.
     // Serializable isolation plus the unique database index protects against duplicate serials.
     const record = await prisma.$transaction(async (tx) => {
+      // A facility number may appear only once in the Bayegani archive,
+      // regardless of the serial assigned to the new manual record.
+      const duplicateFacility = await tx.bayeganiRecord.findFirst({
+        where: { facilityNumber },
+        select: { id: true, serial: true },
+      });
+      if (duplicateFacility) {
+        const duplicateError = new Error(
+          "شماره تسهیلات «" + facilityNumber + "» قبلاً در بایگانی ثبت شده است (سریال: " + (duplicateFacility.serial || "—") + "). شماره تسهیلات باید یکتا باشد."
+        );
+        duplicateError.name = "DuplicateFacilityNumberError";
+        throw duplicateError;
+      }
+
       const existing = await tx.bayeganiRecord.findMany({
         where: { serial: { not: null } },
         select: { serial: true, serialSort: true },
@@ -236,6 +250,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(response, { status: 201 });
   } catch (error) {
     console.error("Manual Bayegani record creation failed:", error);
-    return NextResponse.json({ success: false, error: error instanceof Error ? error.message : "ثبت رکورد ناموفق بود." }, { status: 500 });
+    const isDuplicateFacility = error instanceof Error && error.name === "DuplicateFacilityNumberError";
+    return NextResponse.json(
+      { success: false, error: error instanceof Error ? error.message : "ثبت رکورد ناموفق بود." },
+      { status: isDuplicateFacility ? 409 : 500 },
+    );
   }
 }
