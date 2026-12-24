@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { normalizeCounterName, normalizePersianText } from "@/lib/normalize-persian";
+import { resolveFacilityClassification } from "@/lib/facility-classification";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -120,6 +121,16 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     const facilityNumber = value(raw, "شماره تسهيلات", "شماره تسهیلات");
     if (!facilityNumber) return NextResponse.json({ success: false, error: "کد قرارداد الزامی است." }, { status: 400 });
+    const resolvedClassification = await resolveFacilityClassification(
+      prisma,
+      facilityNumber,
+      value(raw, "طبقه", "طبقه بایگانی") || null,
+    );
+    if (resolvedClassification) {
+      raw["طبقه"] = resolvedClassification;
+      if (Object.prototype.hasOwnProperty.call(raw, "طبقه بایگانی")) raw["طبقه بایگانی"] = resolvedClassification;
+    }
+
     const personType = value(raw, "نوع شخص") || "حقیقی";
     if (!["حقیقی", "حقوقی"].includes(personType)) {
       return NextResponse.json({ success: false, error: "نوع شخص معتبر نیست." }, { status: 400 });
