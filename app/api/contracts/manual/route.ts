@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ContractType, LoanType, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { mapDbExcelRow } from "@/lib/excel/mappping";
+import { resolveFacilityClassification } from "@/lib/facility-classification";
 
 export const runtime = "nodejs";
 
@@ -176,13 +177,15 @@ export async function POST(request: NextRequest) {
       });
       const serialSort = highestSerial(allSerials) + 1n;
       const serial = serialSort.toString();
-      const facilityType = clean(row["نوع تسهیلات(انتخاب شود)"]);
-      const duration = Number(digits(clean(row["مدت تسهیلات(به ماه)"]))) || 0;
-      const classification = facilityType.includes("ضمان") ? "10"
-        : facilityType.includes("خرید دین") ? "20"
-        : facilityType.includes("رحمت غیر حضوری") ? "60"
-        : facilityType.includes("رحمت حضوری") ? "61"
-        : duration > 36 ? "50" : duration >= 24 ? "40" : duration > 0 ? "30" : "";
+      const facilityType = clean(row["نوع تسهیلات(انتخاب شود)"]) || clean(row["نوع تسهیلات"]);
+      const duration = clean(row["مدت تسهیلات(به ماه)"]) || clean(row["مدت تسهیلات"]) || clean(row["مدت"]);
+      const classification = await resolveFacilityClassification(
+        tx,
+        contractNumber,
+        null,
+        facilityType,
+        duration,
+      ) ?? "";
       const counterCode = clean(row["کد باجه"]);
       const counterName = clean(row["نام باجه"]);
       const archiveCode = counterCode && classification ? `${counterCode}-${classification}-${serial}` : null;
