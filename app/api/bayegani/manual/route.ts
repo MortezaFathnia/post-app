@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { normalizeCounterName, normalizePersianText } from "@/lib/normalize-persian";
+import { resolveFacilityClassification } from "@/lib/facility-classification";
 
 function value(raw: Record<string, unknown>, ...keys: string[]) {
   for (const key of keys) {
@@ -121,6 +122,16 @@ export async function POST(request: NextRequest) {
         );
         duplicateError.name = "DuplicateFacilityNumberError";
         throw duplicateError;
+      }
+
+      const classification = await resolveFacilityClassification(
+        tx,
+        facilityNumber,
+        value(raw, "طبقه", "طبقه بایگانی") || null,
+      );
+      if (classification) {
+        raw["طبقه"] = classification;
+        if (Object.prototype.hasOwnProperty.call(raw, "طبقه بایگانی")) raw["طبقه بایگانی"] = classification;
       }
 
       const existing = await tx.bayeganiRecord.findMany({
