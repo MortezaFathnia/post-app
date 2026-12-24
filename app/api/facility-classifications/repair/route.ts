@@ -16,7 +16,13 @@ export async function POST() {
     }
 
     const records = await prisma.bayeganiRecord.findMany({
-      where: { facilityNumber: { contains: SPECIAL_FACILITY_NUMBER_FRAGMENT } },
+      where: {
+        OR: [
+          { facilityNumber: { contains: SPECIAL_FACILITY_NUMBER_FRAGMENT } },
+          { facilityNumber: { contains: "۱۵۳۸.۳۴۰" } },
+          { facilityNumber: { contains: "١٥٣٨.٣٤٠" } },
+        ],
+      },
       select: { id: true, rawData: true },
     });
     let updated = 0;
