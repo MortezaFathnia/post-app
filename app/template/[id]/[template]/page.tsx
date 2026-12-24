@@ -936,6 +936,20 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
 
   let replacedHtml = replaceTemplate(templateHtml, finalTemplateData);
 
+  // In credit-card contracts, render a guarantor paragraph only when that
+  // guarantor has an actual linked record with at least one populated detail.
+  // This keeps unused guarantor slots (including the fourth) out of the printout.
+  if (template === "contract" && effectiveContractType === "CREDIT_CARD") {
+    replacedHtml = replacedHtml.replace(
+      /<p\\b[^>]*>\\s*ضامن\\s+(?:اول|دوم|سوم|چهارم):[\\s\\S]*?<\\/p>/gi,
+      (paragraph) => {
+        const fieldValues = [...paragraph.matchAll(/<span\\b[^>]*class="[^"]*\\bfield\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/span>/gi)]
+          .map((match) => match[1].replace(/<[^>]*>/g, "").trim());
+        return fieldValues.some(Boolean) ? paragraph : "";
+      },
+    );
+  }
+
   // The Morabaha source contains two alternative versions of Article 3.
   // Remove the inactive version after placeholder replacement so it cannot
   // appear even if an inline visibility style is overridden by template CSS.
