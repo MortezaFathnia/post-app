@@ -5,6 +5,7 @@ import DocumentPrintPanel from "./DocumentPrintPanel";
 import { prisma } from "@/lib/prisma";
 import { getContractTemplateSet } from "@/lib/templates/contract-templates";
 import { getTodayDateJalali, sumDatesJalali } from "@/lib/date/jalali";
+import { normalizeClassificationText, resolveClassificationFromRules, type FacilityClassificationRule } from "@/lib/facility-classification";
 
 type PageProps = {
   params: Promise<{
@@ -12,40 +13,6 @@ type PageProps = {
   }>;
 };
 
-
-type ClassificationRule = { classification: number; facilityType: string | null; duration: string | null; };
-
-function normalizeClassificationDigits(value: unknown): string {
-  return String(value ?? "")
-    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
-    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
-}
-function normalizeClassificationText(value: unknown): string {
-  return normalizeClassificationDigits(value).replace(/[يى]/g, "ی").replace(/ك/g, "ک")
-    .replace(/[\u200c\s]+/g, " ").trim().replace(/^\d+\s*[-–]\s*/, "").toLocaleLowerCase();
-}
-function resolveArchiveClassification(rules: ClassificationRule[], facilityType: unknown, duration: unknown): string {
-  const normalizedType = normalizeClassificationText(facilityType);
-  const typeRule = normalizedType ? rules.find((rule) => normalizeClassificationText(rule.facilityType) === normalizedType) : undefined;
-  if (typeRule) return String(typeRule.classification);
-  const durationText = normalizeClassificationDigits(duration).trim();
-  const monthsText = durationText.replace(/[^0-9.]/g, "");
-  const months = Number(monthsText);
-  if (!monthsText || !Number.isFinite(months)) return "";
-  for (const rule of rules) {
-    const range = normalizeClassificationDigits(rule.duration).trim().replace(/\s/g, "");
-    if (!range) continue;
-    const between = range.match(/^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)$/);
-    if (between && months >= Number(between[1]) && months <= Number(between[2])) return String(rule.classification);
-    const greaterThan = range.match(/^>\s*(\d+(?:\.\d+)?)$/);
-    if (greaterThan && months > Number(greaterThan[1])) return String(rule.classification);
-    const atLeast = range.match(/^>=\s*(\d+(?:\.\d+)?)$/);
-    if (atLeast && months >= Number(atLeast[1])) return String(rule.classification);
-    const exact = range.match(/^\d+(?:\.\d+)?$/);
-    if (exact && months === Number(range)) return String(rule.classification);
-  }
-  return "";
-}
 
 function getUploadedArchiveTitle(rawData: unknown, fallbackApplicantName: string): string {
   if (!rawData || typeof rawData !== "object" || Array.isArray(rawData)) return fallbackApplicantName;
@@ -274,7 +241,7 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
     const installmentCount = getArchiveInstallmentCount(contract.loanType, duration, record.installmentCount);
     const calculatedEndDate = sumDatesJalali(startDate, duration);
     const endDate = calculatedEndDate || (hasUsableDate(record.endDate) ? record.endDate! : "");
-    const classification = resolveArchiveClassification(classificationRules, facilityType, duration) || record.classification || "";
+    const classification = resolveClassificationFromRules(classificationRules, facilityType, duration) || record.classification || "";
     const rawCounterCode = Object.entries(rawData).find(([key, value]) =>
       ["کد باجه", "کد باجه عامل"].includes(key.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u200c\s]+/g, " ").trim()) &&
       value !== null && value !== undefined && String(value).trim()
@@ -397,7 +364,7 @@ export default async function TemplateSelectionPage({ params }: PageProps) {
                   );
                   const calculatedEndDate = sumDatesJalali(displayedArchiveStartDate, duration);
                   const displayedEndDate = calculatedEndDate || (hasUsableDate(record.endDate) ? record.endDate! : "—");
-                  const classification = resolveArchiveClassification(classificationRules, facilityType, duration) || record.classification || "—";
+                  const classification = resolveClassificationFromRules(classificationRules, facilityType, duration, record.classification) || "—";
                   const rawCounterCode = Object.entries(rawData).find(([key, value]) =>
                     ["کد باجه", "کد باجه عامل"].includes(key.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u200c\s]+/g, " ").trim()) &&
                     value !== null && value !== undefined && String(value).trim()
