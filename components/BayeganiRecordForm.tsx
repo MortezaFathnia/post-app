@@ -16,6 +16,7 @@ type ApiRecord = {
 };
 type CounterOption = { name: string; code: string };
 type FacilityCodeOption = { id: number; code: string; name: string };
+type FacilityClassificationOption = { classification: number; facilityType: string | null; duration: string | null };
 
 const initialFields: Record<string, string> = {
   "شماره تسهیلات": "",
@@ -101,8 +102,35 @@ export default function BayeganiRecordForm({ recordId, newPage = false }: Props)
   const [counterOpen, setCounterOpen] = useState(false);
   const [facilityCodes, setFacilityCodes] = useState<FacilityCodeOption[]>([]);
   const [facilityQuery, setFacilityQuery] = useState("");
+  const [classificationOptions, setClassificationOptions] = useState<FacilityClassificationOption[]>([]);
   const [facilityOpen, setFacilityOpen] = useState(false);
 
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/facility-classifications", { cache: "no-store" })
+      .then(async (res) => {
+        const result = await res.json();
+        if (!res.ok || !result.success) throw new Error(result.error || "دریافت طبقه‌بندی ناموفق بود.");
+        if (active) setClassificationOptions(Array.isArray(result.classifications) ? result.classifications : []);
+      })
+      .catch(() => { /* Keep manual entry available if the reference list cannot be loaded. */ });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    const facilityNumber = String(fields["شماره تسهیلات"] || "").trim();
+    if (!facilityNumber.includes("1538.340")) return;
+    const reference = classificationOptions.find((item) => item.classification === 20);
+    if (!reference) return;
+    const expected = String(reference.classification);
+    setFields((current) => {
+      if (current["طبقه"] === expected) return current;
+      const next = { ...current, "طبقه": expected };
+      next["کد بایگانی"] = buildNewArchiveCode(next) || next["کد بایگانی"];
+      return next;
+    });
+  }, [fields["شماره تسهیلات"], classificationOptions]);
 
   useEffect(() => {
     let active = true;
