@@ -65,7 +65,7 @@ function printPreview() {
 
       // Copy the fully populated, paginated live DOM, not the pre-pagination
       // source document. This keeps all contract text and party fields intact.
-      const html = "<!doctype html>\\n" + previewDocument.documentElement.outerHTML;
+      const html = "<!doctype html>\n" + previewDocument.documentElement.outerHTML;
       printWindow.document.open();
       printWindow.document.write(html);
       printWindow.document.close();
