@@ -10,6 +10,7 @@ import { calculateDurationInDays, calculateEqualInstallment, calculateMorabahaPr
 import { resolveClassificationFromRules, type FacilityClassificationRule } from "@/lib/facility-classification";
 
 import TemplateToolbar from "./TemplateToolbar";
+import TemplatePreviewFrame from "./TemplatePreviewFrame";
 
 type PageProps = {
   params: Promise<{
@@ -1680,19 +1681,10 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     <div style={{ minHeight: "100vh", background: "#f3f4f6" }}>
       <TemplateToolbar backUrl={`/template/${contract.id}`} showDownload={template !== "request"} />
       <main style={{ padding: "20px", display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
-        <iframe
+        <TemplatePreviewFrame
           title={templateDefinition.title}
           srcDoc={finalHtml}
-          className="template-preview-frame"
-          style={{
-            display: "block",
-            width: template === "approval" ? "210mm" : "100%",
-            maxWidth: template === "approval" ? "calc(100vw - 40px)" : "100%",
-            height: "calc(100vh - 90px)",
-            margin: "0 auto",
-            border: "none", background: "white",
-            overflow: "hidden", boxShadow: "0 0 10px rgba(0, 0, 0, 0.1)",
-          }}
+          template={template}
         />
       </main>
     </div>
