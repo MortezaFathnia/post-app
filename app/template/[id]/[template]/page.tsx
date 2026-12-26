@@ -1340,7 +1340,10 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         }
       }
     </style>` : "";
-  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4DebtDiscountingStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
+  const debtDiscountingSharedStyles = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING"
+    ? sharedStyles.replaceAll("template-morabaha-contract", "template-debt-discounting-contract")
+    : "";
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${debtDiscountingSharedStyles ? `<style id="debt-discounting-shared-styles">${debtDiscountingSharedStyles}</style>` : ""}${a4ContractStyles}${a4DebtDiscountingStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
