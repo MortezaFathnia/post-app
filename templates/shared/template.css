@@ -2193,3 +2193,104 @@ body.template-morabaha-annex .signature {
   flex: 1 1 auto;
   min-height: 20mm;
 }
+
+
+/* Compact approval forms: keep all approval tables on one A4 portrait sheet. */
+body.template-credit-card-approval {
+  width: 210mm;
+  min-width: 210mm;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #111;
+  font-size: 7.2pt;
+  line-height: 1.25;
+}
+
+body.template-credit-card-approval .page {
+  box-sizing: border-box;
+  width: 210mm;
+  min-width: 210mm;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 6mm 7mm 5mm;
+  background: #fff;
+  color: #111;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-size: 7.2pt;
+  line-height: 1.25;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
+}
+
+body.template-credit-card-approval .section-title {
+  margin: 1.5mm 0 0.7mm;
+  padding: 0;
+  font-size: 7.6pt;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+body.template-credit-card-approval table {
+  width: 100%;
+  margin: 0 0 1mm;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 6.8pt;
+  line-height: 1.2;
+}
+
+body.template-credit-card-approval th,
+body.template-credit-card-approval td {
+  padding: 1mm 1.2mm;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+body.template-credit-card-approval .committee-table td {
+  height: 12mm;
+  text-align: center;
+}
+
+body.template-credit-card-approval .committee-table .signature-space td {
+  height: 7mm;
+}
+
+body.template-credit-card-approval .footer {
+  margin-top: 1mm;
+  font-size: 6.5pt;
+  text-align: center;
+}
+
+@media screen {
+  body.template-credit-card-approval {
+    min-height: 297mm;
+    margin: 10mm auto;
+    background: #e5e7eb;
+  }
+}
+
+@media print {
+  body.template-credit-card-approval,
+  body.template-credit-card-approval .page {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 5mm 6mm 4mm !important;
+    box-shadow: none !important;
+  }
+
+  body.template-credit-card-approval .page {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  body.template-credit-card-approval table,
+  body.template-credit-card-approval tr,
+  body.template-credit-card-approval th,
+  body.template-credit-card-approval td {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
