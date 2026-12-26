@@ -1282,8 +1282,7 @@ body.template-debt-discounting-contract {
   font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
   font-size: 9.1pt;
   line-height: 1.62;
-  page: debt-discounting;
-}
+  }
 
 body.template-debt-discounting-contract .document {
   position: relative;
@@ -1568,21 +1567,14 @@ body.template-debt-discounting-contract .page-number {
 }
 
 @media print {
-  /* Reserve a signature strip on every printed A4 page. */
-  @page debt-discounting {
-    size: A4 portrait;
-    margin: 0 0 38mm 0;
-  }
-
-  html,
+  /* Reserve a signature strip on every printed A4 page. */\nhtml,
   body.template-debt-discounting-contract {
     width: 210mm !important;
     min-width: 210mm !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
-    page: debt-discounting;
-  }
+    }
 
   body.template-debt-discounting-contract .document {
     width: 210mm !important;
