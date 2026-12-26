@@ -1366,6 +1366,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
 
           let page;
           let content;
+          let section;
           const createPage = () => {
             page = document.createElement("div");
             page.className = "a4-page";
@@ -1382,123 +1383,63 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             number.className = "a4-page-number";
             page.appendChild(number);
             doc.appendChild(page);
+            section = null;
           };
           const isOverflowing = () => content.scrollHeight > content.clientHeight + 1;
-          const moveToNextPage = () => createPage();
-
-          const appendParagraphInParts = (paragraph) => {
-            const words = (paragraph.textContent || "").trim().split(/\s+/).filter(Boolean);
-            let text = "";
-            words.forEach((word) => {
-              const candidate = text ? text + " " + word : word;
-              const part = paragraph.cloneNode(false);
-              part.textContent = candidate;
-              content.appendChild(part);
-              if (isOverflowing() && text) {
-                content.removeChild(part);
-                moveToNextPage();
-                const nextPart = paragraph.cloneNode(false);
-                nextPart.textContent = word;
-                content.appendChild(nextPart);
-                text = word;
-              } else {
-                text = candidate;
-              }
-              if (isOverflowing()) {
-                part.style.fontSize = "8pt";
-                part.style.lineHeight = "1.25";
-              }
-            });
-          };
-
-          const appendStandalone = (node) => {
-            content.appendChild(node);
-            if (isOverflowing() && content.children.length > 1) {
-              content.removeChild(node);
-              moveToNextPage();
-              content.appendChild(node);
+          const appendSectionChild = (sectionClass, child) => {
+            if (!section) {
+              section = document.createElement("section");
+              section.className = sectionClass;
+              content.appendChild(section);
             }
-            if (isOverflowing() && node.tagName === "P") {
-              content.removeChild(node);
-              appendParagraphInParts(node);
-            } else if (isOverflowing()) {
-              node.style.fontSize = "8.5pt";
-              node.style.lineHeight = "1.25";
+            section.appendChild(child);
+            if (isOverflowing() && section.children.length > 1) {
+              section.removeChild(child);
+              if (!section.children.length) content.removeChild(section);
+              createPage();
+              section = document.createElement("section");
+              section.className = sectionClass;
+              section.appendChild(child);
+              content.appendChild(section);
+            } else if (isOverflowing() && section.children.length === 1) {
+              child.style.fontSize = "8pt";
+              child.style.lineHeight = "1.35";
             }
           };
 
           createPage();
           blocks.forEach((block) => {
             if (block.tagName !== "SECTION") {
-              appendStandalone(block.cloneNode(true));
+              const node = block.cloneNode(true);
+              content.appendChild(node);
+              if (isOverflowing() && content.children.length > 1) {
+                content.removeChild(node);
+                createPage();
+                content.appendChild(node);
+              }
+              if (isOverflowing()) {
+                node.style.fontSize = "8.5pt";
+                node.style.lineHeight = "1.35";
+              }
               return;
             }
 
-            let section = document.createElement("section");
-            section.className = block.className;
+            const sectionClass = block.className;
             const children = Array.from(block.childNodes).filter((child) =>
               child.nodeType === Node.ELEMENT_NODE ||
               (child.nodeType === Node.TEXT_NODE && child.textContent.trim())
             );
-
             children.forEach((child) => {
-              const part = child.cloneNode(true);
-              section.appendChild(part);
-              content.appendChild(section);
-
-              if (isOverflowing() && section.children.length > 1) {
-                section.removeChild(part);
-                if (!section.children.length) content.removeChild(section);
-                moveToNextPage();
-                section = document.createElement("section");
-                section.className = block.className;
-                section.appendChild(part);
-                content.appendChild(section);
-              }
-
-              if (isOverflowing() && section.children.length === 1 && part.tagName === "P") {
-                content.removeChild(section);
-                section = document.createElement("section");
-                section.className = block.className;
-                const words = (part.textContent || "").trim().split(/\s+/).filter(Boolean);
-                let paragraphText = "";
-                words.forEach((word) => {
-                  const paragraph = part.cloneNode(false);
-                  paragraph.textContent = paragraphText ? paragraphText + " " + word : word;
-                  section.appendChild(paragraph);
-                  content.appendChild(section);
-                  if (isOverflowing() && paragraphText) {
-                    section.removeChild(paragraph);
-                    if (!section.children.length) content.removeChild(section);
-                    moveToNextPage();
-                    section = document.createElement("section");
-                    section.className = block.className;
-                    const nextParagraph = part.cloneNode(false);
-                    nextParagraph.textContent = word;
-                    section.appendChild(nextParagraph);
-                    content.appendChild(section);
-                    paragraphText = word;
-                  } else {
-                    paragraphText = paragraph.textContent;
-                  }
-                  if (isOverflowing()) {
-                    paragraph.style.fontSize = "8pt";
-                    paragraph.style.lineHeight = "1.25";
-                  }
-                });
-              } else if (isOverflowing() && section.children.length === 1) {
-                part.style.fontSize = "8.5pt";
-                part.style.lineHeight = "1.25";
-              }
+              appendSectionChild(sectionClass, child.cloneNode(true));
             });
+            section = null;
           });
 
           doc.querySelectorAll(".a4-page-number").forEach((element, index) => {
             element.textContent = (index + 1).toLocaleString("fa-IR");
           });
-
-          // Signal completion only after every A4 page has been created and numbered.
           doc.dataset.paginationStatus = "complete";
+          window.dispatchEvent(new Event("a4pagesready"));
         };
 
         const convertVisibleDigitsToPersian = () => {
