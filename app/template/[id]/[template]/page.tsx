@@ -1343,7 +1343,88 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const debtDiscountingSharedStyles = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING"
     ? sharedStyles.replaceAll("template-morabaha-contract", "template-debt-discounting-contract")
     : "";
-  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${debtDiscountingSharedStyles ? `<style id="debt-discounting-shared-styles">${debtDiscountingSharedStyles}</style>` : ""}${a4ContractStyles}${a4DebtDiscountingStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
+  const a4DebtDiscountingPrintFix = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING" ? `
+    <style id="a4-debt-discounting-print-fix">
+      @page { size: A4 portrait; margin: 0 !important; }
+      @media print {
+        html, body.template-debt-discounting-contract {
+          width: 210mm !important;
+          min-width: 0 !important;
+          max-width: 210mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          display: block !important;
+          overflow: visible !important;
+          background: #fff !important;
+        }
+        body.template-debt-discounting-contract .document {
+          width: 210mm !important;
+          min-width: 210mm !important;
+          max-width: 210mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: visible !important;
+        }
+        body.template-debt-discounting-contract .a4-page {
+          position: relative !important;
+          display: flex !important;
+          box-sizing: border-box !important;
+          width: 210mm !important;
+          min-width: 210mm !important;
+          max-width: 210mm !important;
+          height: 297mm !important;
+          min-height: 297mm !important;
+          margin: 0 !important;
+          padding: 9mm 14mm 48mm 18mm !important;
+          overflow: hidden !important;
+          box-shadow: none !important;
+          break-after: page !important;
+          page-break-after: always !important;
+        }
+        body.template-debt-discounting-contract .a4-page:last-child {
+          break-after: auto !important;
+          page-break-after: auto !important;
+        }
+        body.template-debt-discounting-contract .a4-page-content {
+          display: block !important;
+          flex: 1 1 auto !important;
+          width: 100% !important;
+          min-width: 0 !important;
+          min-height: 0 !important;
+          overflow: hidden !important;
+        }
+        body.template-debt-discounting-contract .signature-footer {
+          position: absolute !important;
+          top: auto !important;
+          left: 14mm !important;
+          right: 18mm !important;
+          bottom: 10mm !important;
+          width: auto !important;
+          height: 32mm !important;
+          min-height: 32mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          z-index: 5 !important;
+          break-inside: avoid !important;
+          page-break-inside: avoid !important;
+        }
+        body.template-debt-discounting-contract .signature-table,
+        body.template-debt-discounting-contract .signature-cell {
+          width: auto;
+          height: 32mm !important;
+          min-height: 32mm !important;
+          max-height: 32mm !important;
+        }
+        body.template-debt-discounting-contract .signature-cell:nth-child(1),
+        body.template-debt-discounting-contract .signature-cell:nth-child(2) {
+          width: 20% !important;
+        }
+        body.template-debt-discounting-contract .signature-cell:nth-child(3) {
+          width: 60% !important;
+        }
+      }
+    </style>` : "";
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${debtDiscountingSharedStyles ? `<style id="debt-discounting-shared-styles">${debtDiscountingSharedStyles}</style>` : ""}${a4ContractStyles}${a4DebtDiscountingStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}${a4DebtDiscountingPrintFix}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
