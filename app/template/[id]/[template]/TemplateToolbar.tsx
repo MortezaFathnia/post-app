@@ -11,28 +11,58 @@ function getPreviewFrame() {
   return document.querySelector<HTMLIFrameElement>(".template-preview-frame");
 }
 
-async function printPreview() {
+function printPreview() {
   const frame = getPreviewFrame();
   const previewWindow = frame?.contentWindow;
   const previewDocument = frame?.contentDocument;
-  if (!previewWindow || !previewDocument) return;
+  if (!previewWindow || !previewDocument?.documentElement) return;
 
-  // Wait until the template's pagination script has finished creating all A4 pages.
-  if (previewDocument.body?.classList.contains("template-morabaha-contract")
-    || previewDocument.body?.classList.contains("template-debt-discounting-contract")) {
-    if (previewDocument.querySelector(".document")?.getAttribute("data-pagination-status") !== "complete") {
-      await new Promise<void>((resolve) => {
-        const finish = () => resolve();
-        previewWindow.addEventListener("a4pagesready", finish, { once: true });
-        window.setTimeout(finish, 5000);
-      });
-    }
+  // Open the print document synchronously from the click handler so popup
+  // blockers do not prevent printing. Printing a top-level document also
+  // avoids browser-specific iframe print behavior.
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    previewWindow.focus();
+    previewWindow.print();
+    return;
   }
 
-  if (previewDocument.fonts?.ready) await previewDocument.fonts.ready;
-  await new Promise<void>((resolve) => window.setTimeout(resolve, 150));
-  previewWindow.focus();
-  previewWindow.print();
+  const html = "<!doctype html>\\n" + previewDocument.documentElement.outerHTML;
+  printWindow.document.open();
+  printWindow.document.write(html);
+  printWindow.document.close();
+
+  const waitForImages = () => Promise.all(
+    Array.from(printWindow.document.images).map((image) =>
+      image.complete
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            image.addEventListener("load", () => resolve(), { once: true });
+            image.addEventListener("error", () => resolve(), { once: true });
+          }),
+    ),
+  );
+
+  const startPrint = async () => {
+    try {
+      if (printWindow.document.fonts?.ready) await printWindow.document.fonts.ready;
+      await waitForImages();
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 250));
+      printWindow.focus();
+      printWindow.print();
+      printWindow.addEventListener("afterprint", () => printWindow.close(), { once: true });
+    } catch {
+      printWindow.close();
+      previewWindow.focus();
+      previewWindow.print();
+    }
+  };
+
+  if (printWindow.document.readyState === "complete") {
+    void startPrint();
+  } else {
+    printWindow.addEventListener("load", () => void startPrint(), { once: true });
+  }
 }
 
 function downloadPreview() {
