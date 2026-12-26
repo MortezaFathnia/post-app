@@ -48,9 +48,9 @@ function printPreview() {
       if (printWindow.document.fonts?.ready) await printWindow.document.fonts.ready;
       await waitForImages();
       await new Promise<void>((resolve) => window.setTimeout(resolve, 250));
+      printWindow.addEventListener("afterprint", () => printWindow.close(), { once: true });
       printWindow.focus();
       printWindow.print();
-      printWindow.addEventListener("afterprint", () => printWindow.close(), { once: true });
     } catch {
       printWindow.close();
       previewWindow.focus();
