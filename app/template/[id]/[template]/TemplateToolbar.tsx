@@ -11,9 +11,26 @@ function getPreviewFrame() {
   return document.querySelector<HTMLIFrameElement>(".template-preview-frame");
 }
 
-function printPreview() {
-  const previewWindow = getPreviewFrame()?.contentWindow;
-  if (!previewWindow) return;
+async function printPreview() {
+  const frame = getPreviewFrame();
+  const previewWindow = frame?.contentWindow;
+  const previewDocument = frame?.contentDocument;
+  if (!previewWindow || !previewDocument) return;
+
+  // Wait until the template's pagination script has finished creating all A4 pages.
+  if (previewDocument.body?.classList.contains("template-morabaha-contract")
+    || previewDocument.body?.classList.contains("template-debt-discounting-contract")) {
+    if (previewDocument.querySelector(".document")?.getAttribute("data-pagination-status") !== "complete") {
+      await new Promise<void>((resolve) => {
+        const finish = () => resolve();
+        previewWindow.addEventListener("a4pagesready", finish, { once: true });
+        window.setTimeout(finish, 5000);
+      });
+    }
+  }
+
+  if (previewDocument.fonts?.ready) await previewDocument.fonts.ready;
+  await new Promise<void>((resolve) => window.setTimeout(resolve, 150));
   previewWindow.focus();
   previewWindow.print();
 }
