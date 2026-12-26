@@ -1519,6 +1519,22 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
             section = null;
           });
 
+          // Remove pages that contain no printable contract content. The section
+          // splitter can leave an empty page when a block is moved to the next
+          // page; keeping it creates blank page 1/2 in the print preview.
+          doc.querySelectorAll(".a4-page").forEach((candidate) => {
+            const pageContent = candidate.querySelector(".a4-page-content");
+            if (!pageContent) {
+              candidate.remove();
+              return;
+            }
+            const hasText = Boolean(pageContent.textContent?.replace(/\\s+/g, "").trim());
+            const hasVisualContent = Boolean(pageContent.querySelector(
+              "img, svg, canvas, table, video, iframe, input, textarea, .field, .loan-box"
+            ));
+            if (!hasText && !hasVisualContent) candidate.remove();
+          });
+
           doc.querySelectorAll(".a4-page-number").forEach((element, index) => {
             element.textContent = (index + 1).toLocaleString("fa-IR");
           });
