@@ -1101,99 +1101,6 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         .replaceAll("a4-contract-pagination", "a4-debt-discounting-pagination")
         .replaceAll("template-morabaha-contract", "template-debt-discounting-contract")
     : "";
-  // Debt-discounting contract contains dense legal clauses and a document table.
-  // Use a slightly tighter A4 content rhythm so printed pages stay within the
-  // printable area while keeping the same shared page numbering/signature layout.
-  const a4DebtDiscountingContractStyles = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING" ? `
-    <style id="a4-debt-discounting-contract-layout">
-      body.template-debt-discounting-contract .a4-page {
-        padding: 7mm 12mm 45mm 16mm;
-      }
-      body.template-debt-discounting-contract .a4-page-content {
-        font-size: 8.4pt;
-        line-height: 1.55;
-        overflow-wrap: anywhere;
-      }
-      body.template-debt-discounting-contract .contract-info,
-      body.template-debt-discounting-contract .contract-terms,
-      body.template-debt-discounting-contract .contract-time {
-        margin-bottom: 1.4mm;
-        font-size: 8.4pt;
-        line-height: 1.55;
-      }
-      body.template-debt-discounting-contract .contract-info h2,
-      body.template-debt-discounting-contract .contract-terms h2,
-      body.template-debt-discounting-contract .contract-time h2 {
-        margin: 0.8mm 0 1mm;
-        font-size: 8.7pt;
-        line-height: 1.45;
-      }
-      body.template-debt-discounting-contract .contract-info p,
-      body.template-debt-discounting-contract .contract-terms p,
-      body.template-debt-discounting-contract .contract-time p {
-        margin-bottom: 1.1mm;
-        line-height: 1.55;
-      }
-      body.template-debt-discounting-contract .documents-table {
-        width: 100%;
-        max-width: 100%;
-        table-layout: fixed;
-        border-collapse: collapse;
-        font-size: 7pt;
-        line-height: 1.35;
-      }
-      body.template-debt-discounting-contract .documents-table th,
-      body.template-debt-discounting-contract .documents-table td {
-        padding: 0.8mm 0.6mm;
-        overflow-wrap: anywhere;
-        word-break: normal;
-        vertical-align: middle;
-      }
-      body.template-debt-discounting-contract .loan-box {
-        margin: 1mm 0;
-        padding: 1mm 1.5mm;
-        line-height: 1.45;
-      }
-      body.template-debt-discounting-contract .qard-collateral-row {
-        gap: 0.8mm 1mm;
-        line-height: 1.4;
-      }
-      body.template-debt-discounting-contract .signature-footer {
-        bottom: 8mm;
-      }
-      @media print {
-        html, body {
-          width: 210mm !important;
-          min-width: 210mm !important;
-          margin: 0 !important;
-          padding: 0 !important;
-          background: #fff !important;
-          print-color-adjust: exact;
-          -webkit-print-color-adjust: exact;
-        }
-        body.template-debt-discounting-contract .a4-page {
-          box-sizing: border-box;
-          width: 210mm !important;
-          height: 297mm !important;
-          min-height: 297mm !important;
-          margin: 0 !important;
-          padding: 7mm 12mm 45mm 16mm !important;
-          overflow: hidden;
-          box-shadow: none !important;
-          break-after: page;
-          page-break-after: always;
-        }
-        body.template-debt-discounting-contract .a4-page:last-child {
-          break-after: auto;
-          page-break-after: auto;
-        }
-        body.template-debt-discounting-contract .a4-page-content {
-          min-height: 0;
-          max-height: 100%;
-          overflow: hidden;
-        }
-      }
-    </style>` : "";
   const a4CommitmentStyles = template === "commitment" ? `
     <style id="a4-commitment-centering">
       @page { size: A4 portrait; margin: 0; }
@@ -1433,7 +1340,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         }
       }
     </style>` : "";
-  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4DebtDiscountingStyles}${a4DebtDiscountingContractStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
+  const sharedStyleTag = `${fontStyle}<style id="shared-template-styles">${sharedStyles}</style>${a4ContractStyles}${a4DebtDiscountingStyles}${a4AnnexStyles}${a4ApprovalStyles}${a4CommitmentStyles}`;
   const generatedHtml = /<\/head\s*>/i.test(replacedHtml)
     ? replacedHtml.replace(/<\/head\s*>/i, `${sharedStyleTag}</head>`)
     : /<html[\s>]/i.test(replacedHtml)
