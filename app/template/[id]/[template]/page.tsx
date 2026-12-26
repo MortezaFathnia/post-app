@@ -1346,8 +1346,12 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const a4DebtDiscountingPrintFix = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING" ? `
     <style id="a4-debt-discounting-print-fix">
       @page { size: A4 portrait; margin: 0 !important; }
+      /* Override the legacy named page too: it reserves 38mm at the bottom,
+         fragmenting fixed-height A4 sheets and leaving logo-only pages. */
+      @page debt-discounting { size: A4 portrait; margin: 0 !important; }
       @media print {
         html, body.template-debt-discounting-contract {
+          page: auto !important;
           width: 210mm !important;
           min-width: 0 !important;
           max-width: 210mm !important;
