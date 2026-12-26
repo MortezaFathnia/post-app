@@ -17,23 +17,37 @@ function printPreview() {
   const previewDocument = frame?.contentDocument;
   if (!previewWindow || !previewDocument?.documentElement) return;
 
-  // Open the print document synchronously from the click handler so popup
-  // blockers do not prevent printing. Printing a top-level document also
-  // avoids browser-specific iframe print behavior.
+  // Open synchronously from the click handler so popup blockers do not
+  // prevent printing. Do not copy the iframe until its A4 pagination is done.
   const printWindow = window.open("", "_blank");
   if (!printWindow) {
-    previewWindow.focus();
-    previewWindow.print();
+    const printWhenReady = () => {
+      previewWindow.focus();
+      previewWindow.print();
+    };
+    if (previewDocument.body?.dataset.paginationStatus === "complete") {
+      printWhenReady();
+    } else {
+      previewDocument.addEventListener("a4pagesready", printWhenReady, { once: true });
+    }
     return;
   }
 
-  const html = "<!doctype html>\\n" + previewDocument.documentElement.outerHTML;
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
+  const waitForPagination = () => new Promise<void>((resolve) => {
+    const body = previewDocument.body;
+    if (!body || body.dataset.paginationStatus === "complete") {
+      resolve();
+      return;
+    }
+    const timeout = window.setTimeout(resolve, 5000);
+    previewDocument.addEventListener("a4pagesready", () => {
+      window.clearTimeout(timeout);
+      resolve();
+    }, { once: true });
+  });
 
-  const waitForImages = () => Promise.all(
-    Array.from(printWindow.document.images).map((image) =>
+  const waitForImages = (doc: Document) => Promise.all(
+    Array.from(doc.images).map((image) =>
       image.complete
         ? Promise.resolve()
         : new Promise<void>((resolve) => {
@@ -45,8 +59,19 @@ function printPreview() {
 
   const startPrint = async () => {
     try {
+      await waitForPagination();
+      if (previewDocument.fonts?.ready) await previewDocument.fonts.ready;
+      await waitForImages(previewDocument);
+
+      // Copy the fully populated, paginated live DOM, not the pre-pagination
+      // source document. This keeps all contract text and party fields intact.
+      const html = "<!doctype html>\\n" + previewDocument.documentElement.outerHTML;
+      printWindow.document.open();
+      printWindow.document.write(html);
+      printWindow.document.close();
+
       if (printWindow.document.fonts?.ready) await printWindow.document.fonts.ready;
-      await waitForImages();
+      await waitForImages(printWindow.document);
       await new Promise<void>((resolve) => window.setTimeout(resolve, 250));
       printWindow.addEventListener("afterprint", () => printWindow.close(), { once: true });
       printWindow.focus();
@@ -58,13 +83,8 @@ function printPreview() {
     }
   };
 
-  if (printWindow.document.readyState === "complete") {
-    void startPrint();
-  } else {
-    printWindow.addEventListener("load", () => void startPrint(), { once: true });
-  }
+  void startPrint();
 }
-
 function downloadPreview() {
   const previewDocument = getPreviewFrame()?.contentDocument;
   if (!previewDocument?.documentElement) return;
