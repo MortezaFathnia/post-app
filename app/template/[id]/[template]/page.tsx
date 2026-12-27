@@ -1363,16 +1363,16 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     : "";
   const a4DebtDiscountingPrintFix = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING" ? `
     <style id="a4-debt-discounting-print-fix">
-      @page { size: A4 portrait; margin: 0 !important; }
+      @page { size: A4 portrait; margin: 10mm !important; }
       /* Override the legacy named page too: it reserves 38mm at the bottom,
          fragmenting fixed-height A4 sheets and leaving logo-only pages. */
-      @page debt-discounting { size: A4 portrait; margin: 0 !important; }
+      @page debt-discounting { size: A4 portrait; margin: 10mm !important; }
       @media print {
         html, body.template-debt-discounting-contract {
           page: auto !important;
-          width: 210mm !important;
+          width: 190mm !important;
           min-width: 0 !important;
-          max-width: 210mm !important;
+          max-width: 190mm !important;
           margin: 0 !important;
           padding: 0 !important;
           display: block !important;
@@ -1380,9 +1380,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           background: #fff !important;
         }
         body.template-debt-discounting-contract .document {
-          width: 210mm !important;
-          min-width: 210mm !important;
-          max-width: 210mm !important;
+          width: 190mm !important;
+          min-width: 190mm !important;
+          max-width: 190mm !important;
           margin: 0 !important;
           padding: 0 !important;
           overflow: visible !important;
@@ -1391,11 +1391,11 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           position: relative !important;
           display: flex !important;
           box-sizing: border-box !important;
-          width: 210mm !important;
-          min-width: 210mm !important;
-          max-width: 210mm !important;
-          height: 297mm !important;
-          min-height: 297mm !important;
+          width: 190mm !important;
+          min-width: 190mm !important;
+          max-width: 190mm !important;
+          height: 277mm !important;
+          min-height: 277mm !important;
           margin: 0 !important;
           padding: 9mm 14mm 48mm 18mm !important;
           overflow: hidden !important;
