@@ -1085,31 +1085,13 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       }
       body.template-morabaha-contract .a4-page-content section { break-inside: auto; page-break-inside: auto; }
       @media screen {
-        /* Keep the browser preview flush; printer margins are applied only on print. */
-        body.template-morabaha-contract .a4-page { margin: 0 auto; }
+        body.template-morabaha-contract .a4-page { margin: 10mm auto; }
       }
       @media print {
-        @page { size: A4 portrait; margin: 10mm; }
-        html, body {
-          width: 190mm !important;
-          min-width: 0 !important;
-          margin: 0 !important;
-          padding: 0 !important;
-          background: #fff !important;
-        }
-        body.template-morabaha-contract .document {
-          width: 190mm !important;
-          margin: 0 auto !important;
-        }
+        html, body { width: 210mm !important; background: #fff !important; }
         body.template-morabaha-contract .a4-page {
-          box-sizing: border-box !important;
-          margin: 0 !important;
-          box-shadow: none !important;
-          width: 190mm !important;
-          min-width: 190mm !important;
-          height: 277mm !important;
-          break-after: page;
-          page-break-after: always;
+          margin: 0; box-shadow: none; width: 210mm; height: 297mm;
+          break-after: page; page-break-after: always;
         }
         body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       }
@@ -1363,6 +1345,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     : "";
   const a4DebtDiscountingPrintFix = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING" ? `
     <style id="a4-debt-discounting-print-fix">
+      @media screen {
+        body.template-debt-discounting-contract .a4-page { margin: 0 auto !important; }
+      }
       @page { size: A4 portrait; margin: 10mm !important; }
       /* Override the legacy named page too: it reserves 38mm at the bottom,
          fragmenting fixed-height A4 sheets and leaving logo-only pages. */
