@@ -2133,9 +2133,11 @@ body.template-debt-discounting-contract .morabaha-collateral-editable[contentedi
 body.template-morabaha-annex .document {
   position: relative;
   box-sizing: border-box;
+  flex: 0 0 210mm;
   width: 210mm;
+  min-width: 210mm;
   min-height: 297mm;
-  margin: 10mm auto;
+  margin: 0 auto;
   padding: 10mm 16mm 53mm;
   background: #fff;
 }
@@ -2217,9 +2219,26 @@ body.template-morabaha-annex .signature {
 }
 
 @media print {
+  @page morabaha-annex {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html:has(body.template-morabaha-annex),
+  body.template-morabaha-annex {
+    page: morabaha-annex !important;
+    width: 190mm !important;
+    min-width: 190mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
   body.template-morabaha-annex .document {
-    width: 210mm !important;
-    min-height: 297mm !important;
+    box-sizing: border-box !important;
+    width: 190mm !important;
+    min-width: 190mm !important;
+    min-height: 277mm !important;
     margin: 0 !important;
     padding: 10mm 16mm 53mm !important;
     box-shadow: none !important;
@@ -2228,7 +2247,7 @@ body.template-morabaha-annex .signature {
   body.template-morabaha-annex .signature-footer {
     left: 16mm !important;
     right: 16mm !important;
-    bottom: 10mm !important;
+    bottom: 0 !important;
     height: 37mm !important;
   }
 
