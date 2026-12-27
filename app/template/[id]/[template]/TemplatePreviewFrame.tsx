@@ -11,6 +11,7 @@ type TemplatePreviewFrameProps = {
 export default function TemplatePreviewFrame({ title, srcDoc, template }: TemplatePreviewFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const isApproval = template === "approval";
+  const a4WidthPx = 794;
 
   useEffect(() => {
     const iframe = iframeRef.current;
@@ -33,7 +34,7 @@ export default function TemplatePreviewFrame({ title, srcDoc, template }: Templa
           doc.body?.offsetWidth ?? 0,
         );
         const availableWidth = wrapper.clientWidth;
-        const naturalWidth = Math.max(contentWidth, isApproval ? 794 : iframe.clientWidth);
+        const naturalWidth = Math.max(contentWidth, a4WidthPx);
         const scale = availableWidth > 0 && naturalWidth > availableWidth
           ? availableWidth / naturalWidth
           : 1;
@@ -98,7 +99,7 @@ export default function TemplatePreviewFrame({ title, srcDoc, template }: Templa
         style={{
           display: "block",
           flex: "0 0 auto",
-          width: isApproval ? "210mm" : "100%",
+          width: "210mm",
           maxWidth: "none",
           minHeight: "calc(100vh - 90px)",
           height: "calc(100vh - 90px)",
