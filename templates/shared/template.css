@@ -2401,3 +2401,52 @@ body.template-credit-card-approval .footer {
     font-size: 6pt !important;
   }
 }
+
+
+/* Page 1 of the Morabaha request: use the available sheet height instead of leaving a large empty area. */
+body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-header {
+  min-height: 41mm;
+}
+body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-person {
+  row-gap: 2mm;
+  padding: 3mm 0;
+}
+body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-person > div {
+  min-height: 6.5mm;
+}
+body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-intro {
+  margin: 3mm 0;
+  line-height: 1.8;
+}
+body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-fields {
+  margin-top: 2mm;
+  line-height: 1.85;
+}
+body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-fields > div {
+  min-height: 8mm;
+  padding: 0.6mm 0;
+}
+@media print {
+  body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-header {
+    min-height: 41mm !important;
+  }
+  body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-person {
+    row-gap: 2mm !important;
+    padding: 3mm 0 !important;
+  }
+  body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-person > div {
+    min-height: 6.5mm !important;
+  }
+  body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-intro {
+    margin: 3mm 0 !important;
+    line-height: 1.8 !important;
+  }
+  body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-fields {
+    margin-top: 2mm !important;
+    line-height: 1.85 !important;
+  }
+  body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-request-page-two) .morabaha-request-fields > div {
+    min-height: 8mm !important;
+    padding: 0.6mm 0 !important;
+  }
+}
