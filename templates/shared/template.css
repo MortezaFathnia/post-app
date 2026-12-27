@@ -737,7 +737,8 @@ body.template-morabaha-request-form {
   width: 210mm;
   height: 297mm;
   min-height: 297mm;
-  margin: 10mm auto;
+  max-width: 210mm;
+  margin: 0 auto;
   padding: 4mm;
   background: #fff;
   box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
@@ -1611,73 +1612,73 @@ body.template-debt-discounting-contract .page-number {
   }
 }
 
-/* Increase vertical spacing so both Morabaha request sheets use the A4 page more fully. */
+/* Compact both request sheets so their content stays inside the A4 page. */
 .template-morabaha-request-form .morabaha-request-frame {
-  font-size: 8.8pt;
-  line-height: 1.7;
+  font-size: 8.1pt;
+  line-height: 1.45;
 }
 
 .template-morabaha-request-form .morabaha-request-header {
-  min-height: 41mm;
+  min-height: 34mm;
 }
 
 .template-morabaha-request-form .morabaha-request-person {
-  row-gap: 2.5mm;
-  padding: 3mm 0;
+  row-gap: 1mm;
+  padding: 1.5mm 0;
 }
 
 .template-morabaha-request-form .morabaha-request-person div {
-  min-height: 6.5mm;
+  min-height: 4.5mm;
 }
 
 .template-morabaha-request-form .morabaha-request-intro {
-  margin: 3mm 0;
-  line-height: 1.8;
+  margin: 1.5mm 0;
+  line-height: 1.5;
 }
 
 .template-morabaha-request-form .morabaha-request-fields {
-  margin-top: 2mm;
-  line-height: 1.85;
+  margin-top: .5mm;
+  line-height: 1.5;
 }
 
 .template-morabaha-request-form .morabaha-request-fields>div {
-  min-height: 8mm;
+  min-height: 5.3mm;
 }
 
 .template-morabaha-request-form .morabaha-request-page-two-header {
-  min-height: 18mm;
-  margin-bottom: 3mm;
+  min-height: 13mm;
+  margin-bottom: 1mm;
 }
 
 .template-morabaha-request-form .morabaha-request-financial p {
-  min-height: 8mm;
+  min-height: 5mm;
 }
 
 .template-morabaha-request-form .morabaha-request-properties {
-  margin-top: 3mm;
+  margin-top: 1mm;
 }
 
 .template-morabaha-request-form .morabaha-request-properties th,
 .template-morabaha-request-form .morabaha-request-properties td {
-  height: 9mm;
-  padding: 1.5mm;
+  height: 6mm;
+  padding: .6mm;
 }
 
 .template-morabaha-request-form .morabaha-request-applicant-sign {
-  margin: 3mm 0 5mm;
-  line-height: 2;
+  margin: 2mm 0 3mm;
+  line-height: 1.5;
 }
 
 .template-morabaha-request-form .morabaha-request-attachments {
-  margin-top: 2mm;
-  font-size: 7.5pt;
-  line-height: 1.8;
+  margin-top: 1mm;
+  font-size: 7pt;
+  line-height: 1.45;
 }
 
 .template-morabaha-request-form .morabaha-request-branch-approval {
-  margin-top: 3mm;
-  padding-top: 2mm;
-  line-height: 1.8;
+  margin-top: 1mm;
+  padding-top: .7mm;
+  line-height: 1.45;
 }
 
 
