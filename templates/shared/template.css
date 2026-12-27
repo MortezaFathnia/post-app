@@ -2129,13 +2129,19 @@ body.template-debt-discounting-contract .morabaha-collateral-editable[contentedi
   }
 }
 
-/* Annex signature footer: reuse the contract signature-table structure. */
+/* Annex: use the available A4 page space for a contract-sized signature area. */
+body.template-morabaha-annex .document {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 297mm;
+  padding-bottom: 52mm;
+}
 body.template-morabaha-annex .signature-footer {
   position: absolute;
   left: 18mm;
   right: 14mm;
-  bottom: 10mm;
-  height: 32mm;
+  bottom: 8mm;
+  height: 40mm;
   margin: 0;
   padding: 0;
   background: #fff;
@@ -2145,13 +2151,13 @@ body.template-morabaha-annex .signature-table {
   flex-direction: row;
   direction: rtl;
   width: 100%;
-  height: 32mm;
+  height: 40mm;
 }
 body.template-morabaha-annex .signature-cell {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  height: 32mm;
+  height: 40mm;
   min-width: 0;
   flex: 0 0 auto;
   border: 1px solid #222;
@@ -2184,7 +2190,7 @@ body.template-morabaha-annex .signature-note {
 body.template-morabaha-annex .signature {
   display: block;
   flex: 1 1 auto;
-  min-height: 20mm;
+  min-height: 28mm;
 }
 
 
