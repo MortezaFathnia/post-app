@@ -974,6 +974,7 @@ body.template-morabaha-request-form {
 }
 
 @media print {
+  /* Print the two request sheets with exactly the same geometry as screen view. */
   @page {
     size: A4 portrait;
     margin: 0;
@@ -998,35 +999,43 @@ body.template-morabaha-request-form {
     height: 297mm !important;
     min-height: 297mm !important;
     max-height: 297mm !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
     padding: 4mm !important;
     overflow: hidden !important;
+    background: #fff !important;
     box-shadow: none !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-    break-after: auto !important;
-    page-break-after: auto !important;
-  }
-
-  body.template-morabaha-request-form .morabaha-request-sheet:first-of-type {
-    break-after: page !important;
-    page-break-after: always !important;
-  }
-
-  body.template-morabaha-request-form .morabaha-request-sheet:last-of-type {
     break-before: auto !important;
     page-break-before: auto !important;
     break-after: auto !important;
     page-break-after: auto !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
+  /* Keep the same frame border, padding, font size and line spacing as screen. */
   body.template-morabaha-request-form .morabaha-request-frame {
+    position: relative !important;
     box-sizing: border-box !important;
     width: 100% !important;
     height: 100% !important;
     min-height: 0 !important;
-    max-height: 100% !important;
+    max-height: none !important;
+    border: 1.2px solid #111 !important;
+    padding: 5mm 6mm 8mm !important;
+    font-size: 8.3pt !important;
+    line-height: 1.55 !important;
     overflow: hidden !important;
+  }
+
+  /* The second sheet starts on the next printed page; no extra trailing page. */
+  body.template-morabaha-request-form .morabaha-request-page-two {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  body.template-morabaha-request-form .morabaha-request-page-two:last-of-type {
+    break-after: auto !important;
+    page-break-after: auto !important;
   }
 }
 
