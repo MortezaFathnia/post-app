@@ -974,17 +974,17 @@ body.template-morabaha-request-form {
 }
 
 @media print {
-  /* Print the two request sheets with exactly the same geometry as screen view. */
+  /* Reserve a real printer-safe A4 area so the request form cannot be clipped horizontally. */
   @page {
     size: A4 portrait;
-    margin: 0;
+    margin: 10mm;
   }
 
   html,
   body.template-morabaha-request-form {
-    width: 210mm !important;
-    min-width: 210mm !important;
-    max-width: 210mm !important;
+    width: 190mm !important;
+    min-width: 190mm !important;
+    max-width: 190mm !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
@@ -993,13 +993,13 @@ body.template-morabaha-request-form {
   body.template-morabaha-request-form .morabaha-request-sheet {
     display: block !important;
     box-sizing: border-box !important;
-    width: 210mm !important;
-    min-width: 210mm !important;
-    max-width: 210mm !important;
-    height: 297mm !important;
-    min-height: 297mm !important;
-    max-height: 297mm !important;
-    margin: 0 auto !important;
+    width: 190mm !important;
+    min-width: 190mm !important;
+    max-width: 190mm !important;
+    height: 277mm !important;
+    min-height: 277mm !important;
+    max-height: 277mm !important;
+    margin: 0 !important;
     padding: 4mm !important;
     overflow: hidden !important;
     background: #fff !important;
@@ -1012,7 +1012,6 @@ body.template-morabaha-request-form {
     page-break-inside: avoid !important;
   }
 
-  /* Keep the same frame border, padding, font size and line spacing as screen. */
   body.template-morabaha-request-form .morabaha-request-frame {
     position: relative !important;
     box-sizing: border-box !important;
@@ -1027,7 +1026,6 @@ body.template-morabaha-request-form {
     overflow: hidden !important;
   }
 
-  /* The second sheet starts on the next printed page; no extra trailing page. */
   body.template-morabaha-request-form .morabaha-request-page-two {
     break-before: page !important;
     page-break-before: always !important;
