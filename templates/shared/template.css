@@ -347,7 +347,7 @@ header h2 {
   width: 210mm;
   min-width: 210mm;
   min-height: 297mm;
-  margin: 10mm auto;
+  margin: 0 auto;
   padding: 12mm 16mm 14mm;
   background: #fff;
   color: #111;
@@ -508,26 +508,27 @@ header h2 {
   }
 }
 
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 0;
-  }
+@page non-novation {
+  size: A4 portrait;
+  margin: 10mm;
+}
 
+@media print {
   html,
   body {
-    width: 210mm !important;
-    min-width: 210mm !important;
+    width: auto !important;
+    min-width: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
   }
 
   .template-non-novation {
+    page: non-novation;
     box-sizing: border-box;
-    width: 210mm !important;
-    min-width: 210mm !important;
-    min-height: 297mm !important;
+    width: 190mm !important;
+    min-width: 190mm !important;
+    min-height: 277mm !important;
     margin: 0 !important;
     padding: 12mm 16mm 14mm;
     box-shadow: none !important;
