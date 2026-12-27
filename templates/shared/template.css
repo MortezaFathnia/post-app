@@ -983,25 +983,50 @@ body.template-morabaha-request-form {
   body.template-morabaha-request-form {
     width: 210mm !important;
     min-width: 210mm !important;
+    max-width: 210mm !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
   }
 
   body.template-morabaha-request-form .morabaha-request-sheet {
+    display: block !important;
+    box-sizing: border-box !important;
     width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
     height: 297mm !important;
     min-height: 297mm !important;
+    max-height: 297mm !important;
     margin: 0 !important;
     padding: 4mm !important;
+    overflow: hidden !important;
     box-shadow: none !important;
-    page-break-after: always;
-    break-after: page;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
   }
 
-  body.template-morabaha-request-form .morabaha-request-sheet:last-child {
-    page-break-after: auto;
-    break-after: auto;
+  body.template-morabaha-request-form .morabaha-request-sheet:first-of-type {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  body.template-morabaha-request-form .morabaha-request-sheet:last-of-type {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  body.template-morabaha-request-form .morabaha-request-frame {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
   }
 }
 
@@ -1612,76 +1637,6 @@ body.template-debt-discounting-contract .page-number {
   }
 }
 
-/* Compact both request sheets so their content stays inside the A4 page. */
-.template-morabaha-request-form .morabaha-request-frame {
-  font-size: 8.1pt;
-  line-height: 1.45;
-}
-
-.template-morabaha-request-form .morabaha-request-header {
-  min-height: 34mm;
-}
-
-.template-morabaha-request-form .morabaha-request-person {
-  row-gap: 1mm;
-  padding: 1.5mm 0;
-}
-
-.template-morabaha-request-form .morabaha-request-person div {
-  min-height: 4.5mm;
-}
-
-.template-morabaha-request-form .morabaha-request-intro {
-  margin: 1.5mm 0;
-  line-height: 1.5;
-}
-
-.template-morabaha-request-form .morabaha-request-fields {
-  margin-top: .5mm;
-  line-height: 1.5;
-}
-
-.template-morabaha-request-form .morabaha-request-fields>div {
-  min-height: 5.3mm;
-}
-
-.template-morabaha-request-form .morabaha-request-page-two-header {
-  min-height: 13mm;
-  margin-bottom: 1mm;
-}
-
-.template-morabaha-request-form .morabaha-request-financial p {
-  min-height: 5mm;
-}
-
-.template-morabaha-request-form .morabaha-request-properties {
-  margin-top: 1mm;
-}
-
-.template-morabaha-request-form .morabaha-request-properties th,
-.template-morabaha-request-form .morabaha-request-properties td {
-  height: 6mm;
-  padding: .6mm;
-}
-
-.template-morabaha-request-form .morabaha-request-applicant-sign {
-  margin: 2mm 0 3mm;
-  line-height: 1.5;
-}
-
-.template-morabaha-request-form .morabaha-request-attachments {
-  margin-top: 1mm;
-  font-size: 7pt;
-  line-height: 1.45;
-}
-
-.template-morabaha-request-form .morabaha-request-branch-approval {
-  margin-top: 1mm;
-  padding-top: .7mm;
-  line-height: 1.45;
-}
-
-
 /* فرم درخواست قرض‌الحسنه رفع احتیاجات ضروری - بازسازی بر اساس فرم نمونه */
 body.template-interest-free-request {
   margin: 0;
@@ -1877,38 +1832,7 @@ body.template-interest-free-request {
 }
 
 
-/* Fix clipped Morabaha request content in screen preview and print output. */
-.template-morabaha-request-form .morabaha-request-sheet {
-  height: auto;
-  min-height: 297mm;
-}
 
-.template-morabaha-request-form .morabaha-request-frame {
-  height: auto;
-  min-height: 289mm;
-  overflow: visible;
-}
-
-@media print {
-  body.template-morabaha-request-form .morabaha-request-sheet {
-    height: auto !important;
-    min-height: 297mm !important;
-    overflow: visible !important;
-    break-inside: auto;
-    page-break-inside: auto;
-  }
-
-  body.template-morabaha-request-form .morabaha-request-frame {
-    height: auto !important;
-    min-height: 289mm !important;
-    overflow: visible !important;
-  }
-
-  body.template-morabaha-request-form .morabaha-request-sheet + .morabaha-request-sheet {
-    break-before: page;
-    page-break-before: always;
-  }
-}
 
 
 /* Writable collateral fields in the interest-free-loan contract */
