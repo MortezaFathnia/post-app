@@ -2288,7 +2288,7 @@ body.template-credit-card-approval .footer {
 }
 
 
-/* Printer-safe A4 layout for approval pages (including template 195). */
+/* Apply the same printer-safe A4 margins to every approval template and every printed page. */
 @media print {
   @page {
     size: A4 portrait;
@@ -2297,56 +2297,75 @@ body.template-credit-card-approval .footer {
 
   html,
   body.template-credit-card-approval {
-    width: 194mm !important;
+    width: auto !important;
     min-width: 0 !important;
-    max-width: 194mm !important;
+    max-width: none !important;
+    min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   body.template-credit-card-approval .page {
     box-sizing: border-box !important;
-    width: 194mm !important;
+    width: 100% !important;
     min-width: 0 !important;
-    max-width: 194mm !important;
+    max-width: none !important;
     min-height: 0 !important;
     height: auto !important;
     margin: 0 !important;
-    padding: 1mm 2mm !important;
-    font-size: 6.6pt !important;
-    line-height: 1.12 !important;
+    padding: 1mm 0 !important;
+    font-size: 7pt !important;
+    line-height: 1.15 !important;
     box-shadow: none !important;
     page-break-after: auto !important;
     break-after: auto !important;
   }
 
   body.template-credit-card-approval .section-title {
-    margin: 0.8mm 0 0.35mm !important;
-    font-size: 7pt !important;
-    line-height: 1.1 !important;
+    margin: 1mm 0 0.5mm !important;
+    font-size: 7.2pt !important;
+    line-height: 1.15 !important;
   }
 
   body.template-credit-card-approval table {
-    margin: 0 0 0.5mm !important;
-    font-size: 6.2pt !important;
-    line-height: 1.08 !important;
+    width: 100% !important;
+    margin: 0 0 0.8mm !important;
+    font-size: 6.6pt !important;
+    line-height: 1.12 !important;
+    table-layout: fixed;
+    border-collapse: collapse;
   }
 
   body.template-credit-card-approval th,
   body.template-credit-card-approval td {
-    padding: 0.55mm 0.8mm !important;
-    line-height: 1.1 !important;
+    padding: 0.7mm 0.9mm !important;
+    line-height: 1.12 !important;
+    overflow-wrap: anywhere;
   }
 
-  /* Keep committee names compact while retaining readable signatures. */
+  /* Allow long tables to continue onto the next sheet, but keep each row intact. */
+  body.template-credit-card-approval thead {
+    display: table-header-group;
+  }
+
+  body.template-credit-card-approval tfoot {
+    display: table-footer-group;
+  }
+
+  body.template-credit-card-approval tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
   body.template-credit-card-approval .committee-table td {
     height: auto !important;
     min-height: 0 !important;
-    padding: 0.6mm 0.7mm !important;
-    font-size: 6pt !important;
-    line-height: 1.05 !important;
-    overflow-wrap: anywhere !important;
+    padding: 0.8mm !important;
+    font-size: 6.4pt !important;
+    line-height: 1.1 !important;
   }
 
   body.template-credit-card-approval .committee-table .value,
@@ -2354,23 +2373,17 @@ body.template-credit-card-approval .footer {
     margin: 0 !important;
     padding: 0 !important;
     min-height: 0 !important;
-    line-height: 1.05 !important;
+    line-height: 1.1 !important;
   }
 
   body.template-credit-card-approval .committee-table .signature-space td,
   body.template-credit-card-approval .committee-table td .signature-space {
-    height: 4mm !important;
-    min-height: 4mm !important;
+    height: 5mm !important;
+    min-height: 5mm !important;
   }
 
   body.template-credit-card-approval .footer {
-    margin-top: 0.5mm !important;
-    font-size: 5.8pt !important;
-  }
-
-  body.template-credit-card-approval table,
-  body.template-credit-card-approval tr {
-    break-inside: avoid;
-    page-break-inside: avoid;
+    margin-top: 0.8mm !important;
+    font-size: 6pt !important;
   }
 }
