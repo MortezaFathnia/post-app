@@ -1085,13 +1085,31 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       }
       body.template-morabaha-contract .a4-page-content section { break-inside: auto; page-break-inside: auto; }
       @media screen {
-        body.template-morabaha-contract .a4-page { margin: 10mm auto; }
+        /* Keep the browser preview flush; printer margins are applied only on print. */
+        body.template-morabaha-contract .a4-page { margin: 0 auto; }
       }
       @media print {
-        html, body { width: 210mm !important; background: #fff !important; }
+        @page { size: A4 portrait; margin: 10mm; }
+        html, body {
+          width: 190mm !important;
+          min-width: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #fff !important;
+        }
+        body.template-morabaha-contract .document {
+          width: 190mm !important;
+          margin: 0 auto !important;
+        }
         body.template-morabaha-contract .a4-page {
-          margin: 0; box-shadow: none; width: 210mm; height: 297mm;
-          break-after: page; page-break-after: always;
+          box-sizing: border-box !important;
+          margin: 0 !important;
+          box-shadow: none !important;
+          width: 190mm !important;
+          min-width: 190mm !important;
+          height: 277mm !important;
+          break-after: page;
+          page-break-after: always;
         }
         body.template-morabaha-contract .a4-page:last-child { break-after: auto; page-break-after: auto; }
       }
