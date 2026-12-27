@@ -1157,7 +1157,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       body.template-morabaha-annex .document {
         position: relative; box-sizing: border-box;
         flex: 0 0 210mm; width: 210mm; min-width: 210mm;
-        min-height: 297mm; margin: 10mm auto;
+        min-height: 297mm;
         padding: 9mm 14mm 48mm 18mm;
         background: #fff; color: #111;
         box-shadow: 0 2px 12px rgba(0,0,0,.14);
