@@ -11,6 +11,13 @@ function getPreviewFrame() {
   return document.querySelector<HTMLIFrameElement>(".template-preview-frame");
 }
 
+function applyMorabahaRequestPrintFix(doc: Document) {
+  if (!doc.body?.classList.contains("template-morabaha-request-form")) return;
+  const style = doc.createElement("style");
+  style.id = "morabaha-request-final-print-width";
+  style.textContent = "@media print {\n  @page { size: A4 portrait; margin: 0 !important; }\n  html, body.template-morabaha-request-form { width:210mm!important; min-width:210mm!important; max-width:210mm!important; margin:0!important; padding:0!important; overflow:visible!important; }\n  body.template-morabaha-request-form .morabaha-request-sheet { box-sizing:border-box!important; width:210mm!important; min-width:210mm!important; max-width:210mm!important; height:297mm!important; min-height:297mm!important; max-height:297mm!important; margin:0!important; padding:4mm!important; overflow:hidden!important; break-inside:avoid!important; page-break-inside:avoid!important; box-shadow:none!important; }\n  body.template-morabaha-request-form .morabaha-request-frame { box-sizing:border-box!important; width:100%!important; min-width:0!important; max-width:100%!important; height:100%!important; overflow:hidden!important; }\n  body.template-morabaha-request-form .morabaha-request-frame *, body.template-morabaha-request-form .morabaha-request-frame *::before, body.template-morabaha-request-form .morabaha-request-frame *::after { box-sizing:border-box!important; max-width:100%!important; min-width:0!important; }\n  body.template-morabaha-request-form .morabaha-request-frame table { width:100%!important; table-layout:fixed!important; }\n  body.template-morabaha-request-form .morabaha-request-frame th, body.template-morabaha-request-form .morabaha-request-frame td, body.template-morabaha-request-form .morabaha-request-frame p, body.template-morabaha-request-form .morabaha-request-frame span, body.template-morabaha-request-form .morabaha-request-frame b, body.template-morabaha-request-form .morabaha-request-frame div { overflow-wrap:anywhere!important; word-break:normal!important; }\n  body.template-morabaha-request-form .morabaha-request-page-two { break-before:page!important; page-break-before:always!important; }\n  body.template-morabaha-request-form .morabaha-request-page-two:last-of-type { break-after:auto!important; page-break-after:auto!important; }\n}";
+  doc.head?.appendChild(style);
+}
 function printPreview() {
   const frame = getPreviewFrame();
   const previewWindow = frame?.contentWindow;
@@ -22,6 +29,7 @@ function printPreview() {
   const printWindow = window.open("", "_blank");
   if (!printWindow) {
     const printWhenReady = () => {
+      applyMorabahaRequestPrintFix(previewDocument);
       previewWindow.focus();
       previewWindow.print();
     };
@@ -69,6 +77,7 @@ function printPreview() {
       printWindow.document.open();
       printWindow.document.write(html);
       printWindow.document.close();
+      applyMorabahaRequestPrintFix(printWindow.document);
 
       if (printWindow.document.fonts?.ready) await printWindow.document.fonts.ready;
       await waitForImages(printWindow.document);
