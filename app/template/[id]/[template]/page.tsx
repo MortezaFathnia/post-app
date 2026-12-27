@@ -1346,7 +1346,9 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const a4DebtDiscountingPrintFix = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING" ? `
     <style id="a4-debt-discounting-print-fix">
       @media screen {
-        body.template-debt-discounting-contract .a4-page { margin: 0 auto !important; }
+        body.template-debt-discounting-contract .a4-page {
+          border: 1px solid #9ca3af !important;
+        }
       }
       @page { size: A4 portrait; margin: 10mm !important; }
       /* Override the legacy named page too: it reserves 38mm at the bottom,
@@ -1384,6 +1386,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           margin: 0 !important;
           padding: 9mm 14mm 48mm 18mm !important;
           overflow: hidden !important;
+          border: none !important;
           box-shadow: none !important;
           break-after: page !important;
           page-break-after: always !important;
