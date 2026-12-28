@@ -1325,6 +1325,42 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       @media screen {
         body.template-credit-card-approval .page { margin: 10mm auto; }
       }
+      /* Debt-discounting approval only: stretch the existing preview content vertically
+         so its tables use the full A4 sheet instead of leaving a large blank footer. */
+      body.template-credit-card-approval.template-debt-discounting-approval .page {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: 297mm;
+        min-height: 297mm;
+        border: 1.8px solid #222;
+      }
+      body.template-credit-card-approval.template-debt-discounting-approval .page > .header {
+        flex: 0 0 auto;
+      }
+      body.template-credit-card-approval.template-debt-discounting-approval .page > .section-title {
+        flex: 0 0 auto;
+      }
+      body.template-credit-card-approval.template-debt-discounting-approval .page > table {
+        flex: 1 1 0;
+        height: 100%;
+        min-height: 0;
+        margin-bottom: 1.5mm;
+      }
+      body.template-credit-card-approval.template-debt-discounting-approval .page > table tbody {
+        height: 100%;
+      }
+      @media print {
+        body.template-credit-card-approval.template-debt-discounting-approval .page {
+          height: 297mm !important;
+          min-height: 297mm !important;
+          margin: 0 !important;
+          border: 1.8px solid #222 !important;
+          box-shadow: none !important;
+          break-after: auto !important;
+          page-break-after: auto !important;
+        }
+      }
       @media print {
         html, body {
           width: 210mm !important; min-height: 0 !important;
