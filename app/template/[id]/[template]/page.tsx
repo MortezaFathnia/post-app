@@ -1346,8 +1346,29 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   const a4DebtDiscountingPrintFix = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING" ? `
     <style id="a4-debt-discounting-print-fix">
       @media screen {
+        /* Measure pagination against the same printable A4 area used by print:
+           190 x 277mm with 48mm reserved for the signature footer. */
         body.template-debt-discounting-contract .a4-page {
+          box-sizing: border-box !important;
+          width: 190mm !important;
+          height: 277mm !important;
+          min-height: 277mm !important;
+          margin: 10mm auto !important;
+          padding: 9mm 14mm 48mm 18mm !important;
+          display: flex !important;
+          flex-direction: column !important;
           border: 1px solid #9ca3af !important;
+        }
+        body.template-debt-discounting-contract .a4-page-content {
+          box-sizing: border-box !important;
+          display: block !important;
+          flex: 1 1 auto !important;
+          width: 100% !important;
+          height: auto !important;
+          min-height: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: visible !important;
         }
       }
       @page { size: A4 portrait; margin: 10mm !important; }
@@ -1396,12 +1417,16 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           page-break-after: auto !important;
         }
         body.template-debt-discounting-contract .a4-page-content {
+          box-sizing: border-box !important;
           display: block !important;
           flex: 1 1 auto !important;
           width: 100% !important;
           min-width: 0 !important;
+          height: auto !important;
           min-height: 0 !important;
-          overflow: hidden !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: visible !important;
         }
         body.template-debt-discounting-contract .signature-footer {
           position: absolute !important;
