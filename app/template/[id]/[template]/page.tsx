@@ -1324,6 +1324,19 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
       }
       @media screen {
         body.template-credit-card-approval .page { margin: 10mm auto; }
+        /* The debt-discounting preview itself must occupy exactly one A4 sheet.
+           Do not add the legacy 10mm outer screen margin to its 297mm height. */
+        body.template-credit-card-approval.template-debt-discounting-approval .page {
+          box-sizing: border-box;
+          width: 210mm;
+          min-width: 210mm;
+          max-width: 210mm;
+          height: 297mm;
+          min-height: 297mm;
+          max-height: 297mm;
+          margin: 0 auto;
+          overflow: hidden;
+        }
       }
       /* Debt-discounting approval only: stretch the existing preview content vertically
          so its tables use the full A4 sheet instead of leaving a large blank footer. */
