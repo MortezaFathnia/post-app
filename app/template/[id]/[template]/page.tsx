@@ -1375,6 +1375,65 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           break-after: auto; page-break-after: auto;
         }
       }
+
+      /* Final, debt-discounting-only print overrides. These must win over the
+         legacy shared approval print rules that force auto height and shrink the page. */
+      @page { size: A4 portrait !important; margin: 0 !important; }
+      @media print {
+        html:has(body.template-debt-discounting-approval),
+        body.template-debt-discounting-approval {
+          display: block !important;
+          box-sizing: border-box !important;
+          width: 210mm !important;
+          min-width: 210mm !important;
+          max-width: 210mm !important;
+          height: 297mm !important;
+          min-height: 297mm !important;
+          max-height: 297mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+          background: #fff !important;
+        }
+        body.template-credit-card-approval.template-debt-discounting-approval .page {
+          display: flex !important;
+          flex-direction: column !important;
+          box-sizing: border-box !important;
+          width: 210mm !important;
+          min-width: 210mm !important;
+          max-width: 210mm !important;
+          height: 297mm !important;
+          min-height: 297mm !important;
+          max-height: 297mm !important;
+          margin: 0 !important;
+          padding: 6mm 7mm 5mm !important;
+          border: 1.8px solid #222 !important;
+          box-shadow: none !important;
+          overflow: hidden !important;
+          font-size: 7.2pt !important;
+          line-height: 1.25 !important;
+          page-break-after: auto !important;
+          break-after: auto !important;
+        }
+        body.template-credit-card-approval.template-debt-discounting-approval .page > .header,
+        body.template-credit-card-approval.template-debt-discounting-approval .page > .section-title {
+          flex: 0 0 auto !important;
+        }
+        body.template-credit-card-approval.template-debt-discounting-approval .page > table {
+          flex: 0 0 auto !important;
+          height: auto !important;
+          min-height: 0 !important;
+          margin: 0 0 1mm !important;
+          font-size: 7.2pt !important;
+          line-height: 1.2 !important;
+        }
+        body.template-credit-card-approval.template-debt-discounting-approval .page > .committee-table {
+          margin-top: auto !important;
+        }
+        body.template-credit-card-approval.template-debt-discounting-approval .page .signature-space td {
+          height: 12mm !important;
+        }
+      }
     </style>` : "";
   const debtDiscountingSharedStyles = template === "contract" && effectiveContractType === "DEBT_DISCOUNTING"
     ? sharedStyles.replaceAll("template-morabaha-contract", "template-debt-discounting-contract")
