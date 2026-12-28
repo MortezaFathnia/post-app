@@ -1257,7 +1257,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
         font-size: 10pt; font-weight: 800; line-height: 1.5;
       }
       body.template-credit-card-approval .section-title {
-        margin: 2.2mm 0 1mm; padding: 1mm 1.5mm;
+        padding: 1mm 1.5mm;
         background: #f0f0f0; border: 1px solid #333;
         font-size: 8.5pt; font-weight: 900; line-height: 1.5;
         break-after: avoid; page-break-after: avoid;
