@@ -1441,7 +1441,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
           line-height: 1.2 !important;
         }
         body.template-credit-card-approval.template-debt-discounting-approval .page > .committee-table {
-          margin-top: auto !important;
+          margin-top: 0 !important;
         }
         body.template-credit-card-approval.template-debt-discounting-approval .page .signature-space td {
           height: 12mm !important;
