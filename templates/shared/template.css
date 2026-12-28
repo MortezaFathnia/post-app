@@ -362,7 +362,14 @@ header h2 {
   text-align: center; line-height: 1.5; font-weight: 700; padding: 1.5mm;
 }
 .template-non-novation .non-novation-bank { margin: 5mm 0 2mm; text-align: center; font-size: 10.5pt; font-weight: 800; }
-.template-non-novation .non-novation-body { padding-top: 1mm; text-align: justify; line-height: 1.65; }
+.template-non-novation .non-novation-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 230mm;
+  padding-top: 1mm;
+  text-align: justify;
+  line-height: 1.85;
+}
 .template-non-novation .non-novation-body p { margin: 0 0 1.5mm; }
 .template-non-novation .non-novation-fields { display: flex; align-items: baseline; gap: 1.5mm; flex-wrap: wrap; }
 .template-non-novation .non-novation-line { display: inline-block; min-width: 28mm; height: 1em; border-bottom: 1px dotted #111; vertical-align: baseline; }
@@ -372,11 +379,16 @@ header h2 {
   align-items: baseline; margin: .4mm 0; white-space: nowrap; line-height: 1.45;
 }
 .template-non-novation .non-novation-cheque-row .non-novation-line { min-width: 0; width: 90%; }
-.template-non-novation .non-novation-signatures { margin-top: 2mm; text-align: center; font-weight: 800; }
-.template-non-novation .non-novation-signature-space { height: 8mm; }
-.template-non-novation .non-novation-certification { margin-top: 2mm; text-align: right; }
-.template-non-novation .non-novation-branch-sign { margin-top: 2mm; text-align: center; font-weight: 800; }
-.template-non-novation .non-novation-bottom-signatures { display: flex; justify-content: space-around; margin-top: 2mm; font-weight: 800; }
+.template-non-novation .non-novation-signatures {
+  margin-top: auto;
+  padding-top: 10mm;
+  text-align: center;
+  font-weight: 800;
+}
+.template-non-novation .non-novation-signature-space { height: 17mm; }
+.template-non-novation .non-novation-certification { margin-top: 5mm; text-align: right; }
+.template-non-novation .non-novation-branch-sign { margin-top: 5mm; text-align: center; font-weight: 800; }
+.template-non-novation .non-novation-bottom-signatures { display: flex; justify-content: space-around; margin-top: 5mm; font-weight: 800; }
 .template-non-novation .non-novation-side-text { position: absolute; left: 4mm; top: 48%; writing-mode: vertical-rl; font-size: 7pt; font-weight: 700; }
 @media screen {
   html, body { min-width: 210mm; min-height: 100%; margin: 0; background: #e5e7eb; }
@@ -386,9 +398,14 @@ header h2 {
   html, body { width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
   .template-non-novation {
     page: non-novation; box-sizing: border-box; width: 190mm !important;
-    min-width: 190mm !important; min-height: 277mm !important; margin: 0 !important;
-    padding: 8mm 13mm !important; box-shadow: none !important;
+    min-width: 190mm !important; height: 277mm !important; min-height: 277mm !important;
+    margin: 0 !important; padding: 8mm 13mm !important; box-shadow: none !important;
     break-after: auto !important; page-break-after: auto !important;
+  }
+  .template-non-novation .non-novation-body {
+    min-height: 210mm !important;
+    height: 210mm !important;
+    flex: 0 0 210mm !important;
   }
 }
 
