@@ -371,14 +371,14 @@ header h2 {
   line-height: 2.1;
   font-size: 10.5pt;
 }
-.template-non-novation .non-novation-body p { margin: 0 0 3.5mm; line-height: 2.1; }
+.template-non-novation .non-novation-body p { line-height: 2; }
 .template-non-novation .non-novation-fields { display: flex; align-items: baseline; gap: 1.5mm; flex-wrap: wrap; }
 .template-non-novation .non-novation-line { display: inline-block; min-width: 28mm; height: 1em; border-bottom: 1px dotted #111; vertical-align: baseline; }
 .template-non-novation .non-novation-cheques { margin: 2mm 0 3mm; }
 .template-non-novation .non-novation-cheque-row {
   display: grid; grid-template-columns: 4mm 1fr 1fr 1fr; gap: 2mm;
   align-items: baseline; margin: 1.2mm 0; padding: .8mm 0;
-  white-space: nowrap; line-height: 1.9;
+  white-space: nowrap; line-height: 1;
 }
 .template-non-novation .non-novation-cheque-row .non-novation-line { min-width: 0; width: 90%; }
 .template-non-novation .non-novation-signatures {
