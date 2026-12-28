@@ -1487,7 +1487,11 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
               content.appendChild(section);
             }
             section.appendChild(child);
-            if (isOverflowing() && section.children.length > 1) {
+            if (isOverflowing() && (section.children.length > 1 || content.children.length > 1)) {
+              // If the first paragraph of a new section does not fit in the
+              // remaining space, move the whole paragraph to the next A4 page.
+              // Shrinking it in place can leave the final guarantor paragraph
+              // clipped at the bottom of the printed page.
               section.removeChild(child);
               if (!section.children.length) content.removeChild(section);
               createPage();
@@ -1495,9 +1499,12 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
               section.className = sectionClass;
               section.appendChild(child);
               content.appendChild(section);
-            } else if (isOverflowing() && section.children.length === 1) {
-              child.style.fontSize = "8pt";
-              child.style.lineHeight = "1.35";
+            }
+            if (isOverflowing()) {
+              // A single paragraph that is taller than a fresh page's content
+              // area must still remain visible rather than being clipped.
+              child.style.fontSize = "7.5pt";
+              child.style.lineHeight = "1.25";
             }
           };
 
