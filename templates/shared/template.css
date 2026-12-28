@@ -380,7 +380,7 @@ header h2 {
 }
 .template-non-novation .non-novation-cheque-row .non-novation-line { min-width: 0; width: 90%; }
 .template-non-novation .non-novation-signatures {
-  margin-top: auto;
+  margin-top: 3rem;
   padding-top: 10mm;
   text-align: center;
   font-weight: 800;
