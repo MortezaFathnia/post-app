@@ -11,47 +11,14 @@ function getPreviewFrame() {
   return document.querySelector<HTMLIFrameElement>(".template-preview-frame");
 }
 
-async function waitForDocumentReady(doc: Document) {
-  if (doc.body?.dataset.paginationStatus !== "complete") {
-    await new Promise<void>((resolve) => {
-      let settled = false;
-      const finish = () => {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(timeout);
-        doc.removeEventListener("a4pagesready", finish);
-        resolve();
-      };
-      const timeout = window.setTimeout(finish, 10000);
-      doc.addEventListener("a4pagesready", finish, { once: true });
-      // Re-check after attaching the listener to avoid missing a completed event.
-      if (doc.body?.dataset.paginationStatus === "complete") finish();
-    });
-  }
-
-  if (doc.fonts?.ready) await doc.fonts.ready;
-
-  await Promise.all(
-    Array.from(doc.images).map((image) =>
-      image.complete
-        ? Promise.resolve()
-        : new Promise<void>((resolve) => {
-            image.addEventListener("load", () => resolve(), { once: true });
-            image.addEventListener("error", () => resolve(), { once: true });
-          }),
-    ),
-  );
-}
-
-async function printPreview() {
+function printPreview() {
   const frame = getPreviewFrame();
   const previewWindow = frame?.contentWindow;
   const previewDocument = frame?.contentDocument;
   if (!previewWindow || !previewDocument?.documentElement) return;
 
-  // Print the live iframe itself. This is the same document the user sees,
-  // and avoids creating a second copy with different layout/content.
-  await waitForDocumentReady(previewDocument);
+  // Invoke print synchronously from the click handler so the browser keeps
+  // the user's activation and opens the print dialog reliably.
   previewWindow.focus();
   previewWindow.print();
 }
