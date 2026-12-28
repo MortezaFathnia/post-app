@@ -340,200 +340,55 @@ header h2 {
   text-align: center;
 }
 
-/* تعهدنامه عدم تبدیل تعهد */
+/* تعهدنامه عدم تبدیل تعهد — compact single-page A4 layout for every facility type */
 .template-non-novation {
-  position: relative;
-  box-sizing: border-box;
-  width: 210mm;
-  min-width: 210mm;
-  min-height: 297mm;
-  margin: 0 auto;
-  padding: 12mm 16mm 14mm;
-  background: #fff;
-  color: #111;
-  font-size: 11pt;
-  line-height: 2;
+  position: relative; box-sizing: border-box; width: 210mm; min-width: 210mm;
+  min-height: 297mm; margin: 0 auto; padding: 8mm 13mm;
+  background: #fff; color: #111; font-size: 9.5pt; line-height: 1.65;
   box-shadow: 0 2px 12px rgba(0, 0, 0, .14);
 }
-
 .template-non-novation .non-novation-header {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-areas: "meta logo title";
-  align-items: start;
-  min-height: 38mm;
-  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas: "meta logo title"; align-items: start;
+  min-height: 30mm; position: relative;
 }
-
-.template-non-novation .non-novation-meta {
-  grid-area: meta;
-  justify-self: start;
-  line-height: 2.2;
-  font-weight: 600;
-}
-
-.template-non-novation .non-novation-logo {
-  grid-area: logo;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.template-non-novation .non-novation-logo img {
-  width: 27mm;
-  height: 27mm;
-  object-fit: contain;
-}
-
-.template-non-novation .non-novation-title {
-  grid-area: title;
-  text-align: center;
-  font-size: 15pt;
-  font-weight: 900;
-  white-space: nowrap;
-  padding-top: 8mm;
-}
-
+.template-non-novation .non-novation-meta { grid-area: meta; justify-self: start; line-height: 1.8; font-weight: 600; }
+.template-non-novation .non-novation-logo { grid-area: logo; display: flex; justify-content: center; align-items: flex-start; }
+.template-non-novation .non-novation-logo img { width: 25mm; height: 25mm; object-fit: contain; }
+.template-non-novation .non-novation-title { grid-area: title; text-align: center; font-size: 13pt; font-weight: 900; white-space: nowrap; padding-top: 6mm; }
 .template-non-novation .non-novation-stamp {
-  position: absolute;
-  top: 34mm;
-  left: 0;
-  width: 21mm;
-  min-height: 27mm;
-  border: 1px solid #111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  line-height: 1.8;
-  font-weight: 700;
-  padding: 2mm;
+  position: absolute; top: 28mm; left: 0; width: 19mm; min-height: 23mm;
+  border: 1px solid #111; display: flex; align-items: center; justify-content: center;
+  text-align: center; line-height: 1.5; font-weight: 700; padding: 1.5mm;
 }
-
-.template-non-novation .non-novation-bank {
-  margin: 12mm 0 5mm;
-  text-align: center;
-  font-size: 12pt;
-  font-weight: 800;
-}
-
-.template-non-novation .non-novation-body {
-  padding-top: 2mm;
-  text-align: justify;
-  line-height: 2.05;
-}
-
-.template-non-novation .non-novation-body p {
-  margin: 0 0 2.5mm;
-}
-
-.template-non-novation .non-novation-fields {
-  display: flex;
-  align-items: baseline;
-  gap: 2mm;
-  flex-wrap: wrap;
-}
-
-.template-non-novation .non-novation-line {
-  display: inline-block;
-  min-width: 34mm;
-  height: 1em;
-  border-bottom: 1px dotted #111;
-  vertical-align: baseline;
-}
-
-.template-non-novation .non-novation-cheques {
-  margin: 2mm 0 3mm;
-}
-
+.template-non-novation .non-novation-bank { margin: 5mm 0 2mm; text-align: center; font-size: 10.5pt; font-weight: 800; }
+.template-non-novation .non-novation-body { padding-top: 1mm; text-align: justify; line-height: 1.65; }
+.template-non-novation .non-novation-body p { margin: 0 0 1.5mm; }
+.template-non-novation .non-novation-fields { display: flex; align-items: baseline; gap: 1.5mm; flex-wrap: wrap; }
+.template-non-novation .non-novation-line { display: inline-block; min-width: 28mm; height: 1em; border-bottom: 1px dotted #111; vertical-align: baseline; }
+.template-non-novation .non-novation-cheques { margin: 1mm 0 1.5mm; }
 .template-non-novation .non-novation-cheque-row {
-  display: grid;
-  grid-template-columns: 3mm 1fr 1fr 1fr;
-  gap: 2mm;
-  align-items: baseline;
-  margin: 1mm 0;
-  white-space: nowrap;
+  display: grid; grid-template-columns: 3mm 1fr 1fr 1fr; gap: 1.5mm;
+  align-items: baseline; margin: .4mm 0; white-space: nowrap; line-height: 1.45;
 }
-
-.template-non-novation .non-novation-cheque-row .non-novation-line {
-  min-width: 0;
-  width: 90%;
-}
-
-.template-non-novation .non-novation-signatures {
-  margin-top: 5mm;
-  text-align: center;
-  font-weight: 800;
-}
-
-.template-non-novation .non-novation-signature-space {
-  height: 17mm;
-}
-
-.template-non-novation .non-novation-certification {
-  margin-top: 4mm;
-  text-align: right;
-}
-
-.template-non-novation .non-novation-branch-sign {
-  margin-top: 5mm;
-  text-align: center;
-  font-weight: 800;
-}
-
-.template-non-novation .non-novation-bottom-signatures {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 7mm;
-  font-weight: 800;
-}
-
-.template-non-novation .non-novation-side-text {
-  position: absolute;
-  left: 5mm;
-  top: 52%;
-  writing-mode: vertical-rl;
-  font-size: 8pt;
-  font-weight: 700;
-}
-
+.template-non-novation .non-novation-cheque-row .non-novation-line { min-width: 0; width: 90%; }
+.template-non-novation .non-novation-signatures { margin-top: 2mm; text-align: center; font-weight: 800; }
+.template-non-novation .non-novation-signature-space { height: 8mm; }
+.template-non-novation .non-novation-certification { margin-top: 2mm; text-align: right; }
+.template-non-novation .non-novation-branch-sign { margin-top: 2mm; text-align: center; font-weight: 800; }
+.template-non-novation .non-novation-bottom-signatures { display: flex; justify-content: space-around; margin-top: 2mm; font-weight: 800; }
+.template-non-novation .non-novation-side-text { position: absolute; left: 4mm; top: 48%; writing-mode: vertical-rl; font-size: 7pt; font-weight: 700; }
 @media screen {
-
-  html,
-  body {
-    min-width: 210mm;
-    min-height: 100%;
-    margin: 0;
-    background: #e5e7eb;
-  }
+  html, body { min-width: 210mm; min-height: 100%; margin: 0; background: #e5e7eb; }
 }
-
-@page non-novation {
-  size: A4 portrait;
-  margin: 10mm;
-}
-
+@page non-novation { size: A4 portrait; margin: 10mm; }
 @media print {
-  html,
-  body {
-    width: auto !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-  }
-
+  html, body { width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
   .template-non-novation {
-    page: non-novation;
-    box-sizing: border-box;
-    width: 190mm !important;
-    min-width: 190mm !important;
-    min-height: 277mm !important;
-    margin: 0 !important;
-    padding: 12mm 16mm 14mm;
-    box-shadow: none !important;
-    page-break-after: always;
-    break-after: page;
+    page: non-novation; box-sizing: border-box; width: 190mm !important;
+    min-width: 190mm !important; min-height: 277mm !important; margin: 0 !important;
+    padding: 8mm 13mm !important; box-shadow: none !important;
+    break-after: auto !important; page-break-after: auto !important;
   }
 }
 
