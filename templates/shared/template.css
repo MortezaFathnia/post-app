@@ -2358,3 +2358,39 @@ body.template-credit-card-commitment .morabaha-commitment-signature {
   }
 }
 
+
+
+/* Balance the credit-card annex horizontally when printing on A4.
+   Use the full sheet as the layout box and equal 26mm inner margins. */
+@media print {
+  @page credit-card-annex {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html:has(body.template-credit-card-annex),
+  body.template-credit-card-annex {
+    page: credit-card-annex !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.template-credit-card-annex .document {
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 10mm 26mm 53mm !important;
+  }
+
+  body.template-credit-card-annex .signature-footer {
+    left: 26mm !important;
+    right: 26mm !important;
+    bottom: 10mm !important;
+  }
+}
