@@ -2327,3 +2327,34 @@ body.template-morabaha-request-form .morabaha-request-sheet:not(.morabaha-reques
     padding: 0.6mm 0 !important;
   }
 }
+
+/* Credit-card commitment typography: match the Morabaha contract body text. */
+body.template-credit-card-commitment .morabaha-commitment-page {
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+body.template-credit-card-commitment .morabaha-commitment-content {
+  line-height: 1.62;
+}
+
+body.template-credit-card-commitment .morabaha-commitment-content h3 {
+  font-size: 9.5pt;
+}
+
+body.template-credit-card-commitment .morabaha-commitment-content p {
+  line-height: inherit;
+}
+
+body.template-credit-card-commitment .morabaha-commitment-signature {
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+@media print {
+  body.template-credit-card-commitment .morabaha-commitment-page {
+    font-size: 9.1pt !important;
+    line-height: 1.62 !important;
+  }
+}
+
