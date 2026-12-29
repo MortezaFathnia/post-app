@@ -2394,3 +2394,125 @@ body.template-credit-card-commitment .morabaha-commitment-signature {
     bottom: 10mm !important;
   }
 }
+
+
+/* Keep the complete interest-free-loan request, including branch signatures, on one A4 sheet. */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+
+  html,
+  body.template-interest-free-request {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  body.template-interest-free-request .qard-request-page {
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 2.5mm !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  body.template-interest-free-request .qard-request-frame {
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+    padding: 2.5mm 5mm 2mm !important;
+    overflow: hidden !important;
+  }
+
+  body.template-interest-free-request .qard-request-header {
+    min-height: 29mm !important;
+    padding-top: 0 !important;
+  }
+
+  body.template-interest-free-request .qard-request-logo {
+    width: 23mm !important;
+    height: 23mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-header h1 {
+    margin-top: 1mm !important;
+    font-size: 9.5pt !important;
+  }
+
+  body.template-interest-free-request .qard-request-applicant {
+    gap: 0.8mm 2mm !important;
+    padding: 1mm 0 !important;
+  }
+
+  body.template-interest-free-request .qard-request-applicant > div {
+    min-height: 4.8mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-intro {
+    margin: 1.3mm 0 !important;
+    line-height: 1.48 !important;
+  }
+
+  body.template-interest-free-request .qard-request-guarantors h3 {
+    margin: 0.5mm 0 !important;
+  }
+
+  body.template-interest-free-request .qard-guarantor {
+    gap: 0.5mm 1.5mm !important;
+    padding: 0.8mm 0 !important;
+    line-height: 1.35 !important;
+  }
+
+  body.template-interest-free-request .qard-other {
+    min-height: 5mm !important;
+    padding-top: 0.5mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-declaration {
+    margin: 1mm 0 !important;
+    line-height: 1.45 !important;
+  }
+
+  body.template-interest-free-request .qard-request-signature {
+    margin: 1mm 0 !important;
+    gap: 2mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-signature span {
+    min-height: 5mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-attachments {
+    margin-top: 0.5mm !important;
+    font-size: 6.6pt !important;
+    line-height: 1.3 !important;
+  }
+
+  body.template-interest-free-request .qard-request-attachments ol {
+    margin: 0.5mm 0 !important;
+    column-gap: 5mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-branch {
+    margin-top: 0.8mm !important;
+    padding-top: 0.8mm !important;
+    line-height: 1.4 !important;
+  }
+
+  body.template-interest-free-request .qard-branch-signs {
+    margin-top: 1mm !important;
+    line-height: 1.25 !important;
+  }
+
+  body.template-interest-free-request .qard-request-branch,
+  body.template-interest-free-request .qard-branch-signs {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
