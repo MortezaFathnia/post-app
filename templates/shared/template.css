@@ -2527,10 +2527,19 @@ body.template-credit-card-commitment .morabaha-commitment-signature {
   }
 
   body.template-interest-free-request .qard-request-frame {
-    min-height: 215mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    min-height: 289mm !important;
     height: auto !important;
     overflow: visible !important;
     padding: 3mm 5mm 2.5mm !important;
+  }
+
+  /* Keep the branch approval/signature area at the bottom of the A4 frame. */
+  body.template-interest-free-request .qard-request-branch {
+    margin-top: auto !important;
+    padding-top: 1.5mm !important;
   }
 
   body.template-interest-free-request .qard-request-header {
