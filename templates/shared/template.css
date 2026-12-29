@@ -2516,3 +2516,88 @@ body.template-credit-card-commitment .morabaha-commitment-signature {
     page-break-inside: avoid !important;
   }
 }
+
+
+/* Match the compact single-page reference proportions for the interest-free request.
+   Keep the content frame around the form instead of stretching it to the full A4 height. */
+@media print {
+  body.template-interest-free-request .qard-request-page {
+    min-height: 297mm !important;
+    overflow: visible !important;
+  }
+
+  body.template-interest-free-request .qard-request-frame {
+    min-height: 215mm !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 3mm 5mm 2.5mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-header {
+    min-height: 32mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-applicant {
+    gap: 1.2mm 2.5mm !important;
+    padding: 1.8mm 0 !important;
+  }
+
+  body.template-interest-free-request .qard-request-applicant > div {
+    min-height: 5.6mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-intro {
+    margin: 2mm 0 !important;
+    line-height: 1.65 !important;
+  }
+
+  body.template-interest-free-request .qard-request-guarantors h3 {
+    margin: 0.8mm 0 !important;
+  }
+
+  body.template-interest-free-request .qard-guarantor {
+    gap: 0.8mm 1.8mm !important;
+    padding: 1.2mm 0 !important;
+    line-height: 1.5 !important;
+  }
+
+  body.template-interest-free-request .qard-other {
+    min-height: 7mm !important;
+    padding-top: 0.8mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-declaration {
+    margin: 1.5mm 0 !important;
+    line-height: 1.6 !important;
+  }
+
+  body.template-interest-free-request .qard-request-signature {
+    margin: 1.5mm 0 !important;
+  }
+
+  body.template-interest-free-request .qard-request-signature span {
+    min-height: 6mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-attachments {
+    margin-top: 1mm !important;
+    font-size: 6.8pt !important;
+    line-height: 1.4 !important;
+  }
+
+  body.template-interest-free-request .qard-request-attachments ol {
+    margin: 0.8mm 0 !important;
+    column-gap: 6mm !important;
+  }
+
+  body.template-interest-free-request .qard-request-branch {
+    margin-top: 1mm !important;
+    padding-top: 1mm !important;
+    line-height: 1.5 !important;
+  }
+
+  body.template-interest-free-request .qard-branch-signs {
+    margin-top: 1.5mm !important;
+    line-height: 1.35 !important;
+  }
+}
