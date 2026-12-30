@@ -70,7 +70,7 @@ export function getTemplateData(customer: TemplateDataSource) {
   );
   const rawInstallmentCount = explicitInstallmentCount || deriveInstallmentCount(
     customer.contractDuration ?? rawDbData["مدت تسهیلات(به ماه)"],
-    customer.installmentInterval ?? rawDbData["فاصله اقساط مبادله ای"],
+    customer.installmentInterval ?? rawDbData["فاصله اقساط به ماه"] ?? rawDbData["فاصله اقساط مبادله ای"],
   );
   // Use the record's creation timestamp as the upload date. If the uploaded
   // Excel does not provide a first-payment date, calculate it by adding the
@@ -81,6 +81,7 @@ export function getTemplateData(customer: TemplateDataSource) {
     : getTodayDateJalali(createdAtValue);
   const installmentInterval = firstNonEmpty(
     customer.installmentInterval,
+    rawDbData["فاصله اقساط به ماه"],
     rawDbData["فاصله اقساط مبادله ای"],
     rawDbData["فاصله اقساط"],
     "1",
