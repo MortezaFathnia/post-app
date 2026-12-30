@@ -370,9 +370,10 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
   // A maturity loan has one payment only: its first payment date is the final maturity date.
   // Installment loans continue to use their configured interval in months.
   const firstPaymentInterval = [
+    archiveRawData["فاصله اقساط به ماه"],
     contract.installmentInterval,
-    archiveRawData["فاصله اقساط"],
     archiveRawData["فاصله اقساط مبادله ای"],
+    archiveRawData["فاصله اقساط"],
     "1",
   ].find((value) => value !== null && value !== undefined && String(value).trim() !== "") ?? "1";
   const calculatedFirstInstallmentDate = isMaturityLoan
@@ -574,7 +575,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     contractDuration: approvalValue(contract.contractDuration, latestArchiveRecord?.duration, archiveRawData["مدت تسهیلات(به ماه)"], archiveRawData["مدت تا سررسید قرارداد"], archiveRawData["مدت"]),
     gracePeriodDays: approvalValue(contract.gracePeriod, archiveRawData["دوران تنفس"], archiveRawData["دوره تنفس (برحسب روز)"], archiveRawData["دوره تنفس"]),
     installmentCount: approvalValue(contract.installmentCount, latestArchiveRecord?.installmentCount, archiveRawData["تعداد اقساط"]),
-    installmentInterval: approvalValue(contract.installmentInterval, archiveRawData["فاصله اقساط مبادله ای"], archiveRawData["فاصله اقساط به ماه"], archiveRawData["فاصله اقساط"]),
+    installmentInterval: approvalValue(archiveRawData["فاصله اقساط به ماه"], contract.installmentInterval, archiveRawData["فاصله اقساط مبادله ای"], archiveRawData["فاصله اقساط"]),
     collateralDescription: approvalValue(
       contract.collateralDescription
         ? [contract.collateralType, contract.collateralDescription].filter(Boolean).join(" - ")
@@ -659,7 +660,7 @@ export default async function TemplatePage({ params, searchParams }: PageProps) 
     contractNumber: contract.contractNumber || contract.contractReference || latestArchiveRecord?.facilityNumber || contract.facilityNumber || "",
     loanAmount: contract.facilityAmount || latestArchiveRecord?.approvedAmount || contract.purchasePrice || contract.payableAmount || archiveRawData["مبلغ تسهیلات"] || archiveRawData["مبلغ اصل تسهیلات"] || "",
     contractDuration: contract.contractDuration || latestArchiveRecord?.duration || archiveRawData["مدت"] || archiveRawData["مدت تسهیلات(به ماه)"] || "",
-    installmentInterval: contract.installmentInterval || archiveRawData["فاصله اقساط"] || archiveRawData["فاصله اقساط مبادله ای"] || "یک ماه",
+    installmentInterval: archiveRawData["فاصله اقساط به ماه"] || contract.installmentInterval || archiveRawData["فاصله اقساط مبادله ای"] || archiveRawData["فاصله اقساط"] || "یک ماه",
     firstInstallmentDate: isMaturityLoan
       ? calculatedFirstInstallmentDate || baseTemplateData.firstInstallmentDate || ""
       : effectiveContractType === "INTEREST_FREE_LOAN"
