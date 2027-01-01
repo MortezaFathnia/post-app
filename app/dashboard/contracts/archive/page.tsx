@@ -253,7 +253,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
 
       {/* Contracts table */}
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-100 p-5">
+        <div className="p-5">
           <h2 className="font-bold text-slate-900">
             لیست قراردادها
           </h2>
@@ -262,7 +262,7 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
             تعداد: {totalContracts} قرارداد
           </p>
         </div>
-        <form method="get" className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:flex-nowrap sm:items-center">
+        <form method="get" className="mt-4 flex flex-col gap-2 border-t border-slate-100 p-5 sm:flex-row sm:flex-nowrap sm:items-center">
           <input name="search" defaultValue={search} placeholder="جستجوی عمومی..." aria-label="جستجوی عمومی قراردادها" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm sm:min-w-0 sm:flex-1" />
           <label htmlFor="contracts-filter-type" className="shrink-0 text-sm font-medium text-slate-700">فیلتر بر اساس</label>
           <select id="contracts-filter-type" name="filterType" defaultValue={filterType} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
