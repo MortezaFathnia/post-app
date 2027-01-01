@@ -57,25 +57,53 @@ function formatUploadDate(date: Date) {
 }
 
 type ContractsPageProps = {
-  searchParams: Promise<{ page?: string; pageSize?: string }>;
+  searchParams: Promise<{ page?: string; pageSize?: string; search?: string; contractType?: string; loanType?: string }>;
 };
 
 export default async function ContractsPage({ searchParams }: ContractsPageProps) {
   const query = await searchParams;
   const requestedPage = Math.max(1, Number.parseInt(query.page ?? "1", 10) || 1);
+  const search = (query.search ?? "").trim();
+  const contractTypeFilter = query.contractType ?? "";
+  const loanTypeFilter = query.loanType ?? "";
+  const allowedContractTypes = ["MORABAHA", "CREDIT_CARD", "INTEREST_FREE_LOAN", "DEBT_DISCOUNTING"];
+  const allowedLoanTypes = ["MATURITY", "INSTALLMENT"];
+  const where = {
+    creationSource: "EXCEL" as const,
+    ...(allowedContractTypes.includes(contractTypeFilter) ? { contractType: contractTypeFilter as "MORABAHA" | "CREDIT_CARD" | "INTEREST_FREE_LOAN" | "DEBT_DISCOUNTING" } : {}),
+    ...(allowedLoanTypes.includes(loanTypeFilter) ? { loanType: loanTypeFilter as "MATURITY" | "INSTALLMENT" } : {}),
+    ...(search ? {
+      OR: [
+        { contractNumber: { contains: search, mode: "insensitive" as const } },
+        { contractReference: { contains: search, mode: "insensitive" as const } },
+        { facilityNumber: { contains: search, mode: "insensitive" as const } },
+        { customerNumber: { contains: search, mode: "insensitive" as const } },
+        { customer: { is: { OR: [
+          { name: { contains: search, mode: "insensitive" as const } },
+          { lastName: { contains: search, mode: "insensitive" as const } },
+          { companyName: { contains: search, mode: "insensitive" as const } },
+          { nationalCode: { contains: search, mode: "insensitive" as const } },
+        ] } } },
+        { customerLinks: { some: { customer: { is: { OR: [
+          { name: { contains: search, mode: "insensitive" as const } },
+          { lastName: { contains: search, mode: "insensitive" as const } },
+          { companyName: { contains: search, mode: "insensitive" as const } },
+          { nationalCode: { contains: search, mode: "insensitive" as const } },
+        ] } } } } },
+      ],
+    } : {}),
+  };
   const allowedPageSizes = [10, 20, 50, 100];
   const pageSize = allowedPageSizes.includes(Number(query.pageSize))
     ? Number(query.pageSize)
     : 20;
-  const totalContracts = await prisma.contractDetails.count({
-    where: { creationSource: "EXCEL" },
-  });
+  const totalContracts = await prisma.contractDetails.count({ where });
   const totalPages = Math.max(1, Math.ceil(totalContracts / pageSize));
   const page = Math.min(requestedPage, totalPages);
   const firstRecord = totalContracts === 0 ? 0 : (page - 1) * pageSize + 1;
   const lastRecord = Math.min(page * pageSize, totalContracts);
   const contracts = await prisma.contractDetails.findMany({
-    where: { creationSource: "EXCEL" },
+    where,
     orderBy: { createdAt: "desc" },
     skip: (page - 1) * pageSize,
     take: pageSize,
@@ -205,7 +233,32 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
             تعداد: {totalContracts} قرارداد
           </p>
         </div>
-
+        <form method="get" className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:flex-wrap sm:items-center">
+          <input
+            name="search"
+            defaultValue={search}
+            placeholder="جستجوی شماره قرارداد، شماره تسهیلات، نام متقاضی یا کد ملی..."
+            aria-label="جستجوی قراردادها"
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm sm:min-w-64 sm:flex-1"
+          />
+          <label htmlFor="contracts-type-filter" className="shrink-0 text-sm font-medium text-slate-700">نوع قرارداد</label>
+          <select id="contracts-type-filter" name="contractType" defaultValue={contractTypeFilter} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+            <option value="">همه انواع قرارداد</option>
+            <option value="MORABAHA">مرابحه</option>
+            <option value="CREDIT_CARD">مرابحه کارت اعتباری</option>
+            <option value="INTEREST_FREE_LOAN">قرض الحسنه</option>
+            <option value="DEBT_DISCOUNTING">خرید دین</option>
+          </select>
+          <label htmlFor="contracts-loan-filter" className="shrink-0 text-sm font-medium text-slate-700">نوع بازپرداخت</label>
+          <select id="contracts-loan-filter" name="loanType" defaultValue={loanTypeFilter} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+            <option value="">همه انواع بازپرداخت</option>
+            <option value="INSTALLMENT">اقساط</option>
+            <option value="MATURITY">سررسیدی</option>
+          </select>
+          <input type="hidden" name="pageSize" value={pageSize} />
+          <button type="submit" className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">اعمال فیلتر</button>
+          <Link href="/dashboard/contracts/archive" className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-center text-sm font-semibold hover:bg-slate-100">پاک کردن</Link>
+        </form>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1050px] text-right text-sm">
             <thead className="border-b border-slate-100 bg-slate-50 text-slate-600">
@@ -303,6 +356,9 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
         pageSize={pageSize}
         totalContracts={totalContracts}
         recordsOnPage={contracts.length}
+        search={search}
+        contractType={allowedContractTypes.includes(contractTypeFilter) ? contractTypeFilter : ""}
+        loanType={allowedLoanTypes.includes(loanTypeFilter) ? loanTypeFilter : ""}
         firstRecord={firstRecord}
         lastRecord={lastRecord}
       />
