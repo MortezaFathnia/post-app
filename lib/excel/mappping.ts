@@ -59,6 +59,7 @@ function mapGuarantor(row: DbExcelRow, n: 1 | 2 | 3) {
   const suffix = String(n);
   const variants: Record<string, string[]> = {
     Name: [`نام و نام خانوادگی ضامن${suffix}`, `نام ضامن${suffix}`, `نام و نام خانوادگی ضامن ${suffix}`],
+    Gender: [`جنسیت ضامن ${suffix}`, `جنسیت ضامن${suffix}`],
     NationalCode: [`کدملی/شناسه ملی ضامن ${suffix}`, `کدملی/شناسه ملی ضامن${suffix}`, `کد ملی ضامن ${suffix}`],
     PostalCode: [`کد پستی ضامن ${suffix}`],
     BirthCertificate: [`شماره شناسنامه/ثبت ضامن ${suffix}`],
@@ -112,6 +113,7 @@ export function mapDbExcelRow(row: DbExcelRow) {
     loanType,
     name: debtorFirstName,
     lastName: debtorLastName,
+    gender: value(row, "جنسیت مدیون") ?? value(row, "جنسیت"),
     nationalCode: value(row, "کدملی/شناسه ملی مدیون"),
     residence: value(row, "مقیم مدیون"),
     postalCode: value(row, "کد پستی مدیون"),
