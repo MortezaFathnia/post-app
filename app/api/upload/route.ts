@@ -186,6 +186,7 @@ export async function POST(request: NextRequest) {
         const customerData = {
           name: data.name,
           lastName: data.lastName,
+          gender: data.gender,
           nationalCode: data.nationalCode!,
           postalCode: data.postalCode,
           birthCertificateNumber: data.birthCertificateNumber,
@@ -253,6 +254,7 @@ export async function POST(request: NextRequest) {
         contractReference: resolvedContractCode,
         contractNumber,
         creationSource: "EXCEL",
+        customerNumber: firstCustomer?.customerNumber?.trim() || null,
         contractType: firstData.contractType,
         loanType: firstData.loanType,
         contractDate: firstData.contractDate,
@@ -315,6 +317,7 @@ export async function POST(request: NextRequest) {
         {
           role: "GUARANTOR_1" as const,
           name: firstData.guarantor1Name,
+          gender: firstData.guarantor1Gender,
           nationalCode: firstData.guarantor1NationalCode,
           postalCode: firstData.guarantor1PostalCode,
           birthCertificateNumber: firstData.guarantor1BirthCertificate,
@@ -338,6 +341,7 @@ export async function POST(request: NextRequest) {
         {
           role: "GUARANTOR_2" as const,
           name: firstData.guarantor2Name,
+          gender: firstData.guarantor2Gender,
           nationalCode: firstData.guarantor2NationalCode,
           postalCode: firstData.guarantor2PostalCode,
           birthCertificateNumber: firstData.guarantor2BirthCertificate,
@@ -361,6 +365,7 @@ export async function POST(request: NextRequest) {
         {
           role: "GUARANTOR_3" as const,
           name: firstData.guarantor3Name,
+          gender: firstData.guarantor3Gender,
           nationalCode: firstData.guarantor3NationalCode,
           postalCode: firstData.guarantor3PostalCode,
           birthCertificateNumber: firstData.guarantor3BirthCertificate,
