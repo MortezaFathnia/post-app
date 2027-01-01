@@ -8,6 +8,9 @@ type ContractsPaginationProps = {
   pageSize: number;
   totalContracts: number;
   recordsOnPage: number;
+  search: string;
+  contractType: string;
+  loanType: string;
   firstRecord: number;
   lastRecord: number;
 };
@@ -18,6 +21,9 @@ export default function ContractsPagination({
   pageSize,
   totalContracts,
   recordsOnPage,
+  search,
+  contractType,
+  loanType,
   firstRecord,
   lastRecord,
 }: ContractsPaginationProps) {
@@ -32,7 +38,14 @@ export default function ContractsPagination({
     visiblePages[visiblePages.length - 1] < totalPages - 1;
 
   function goToPage(nextPage: number) {
-    router.push(`/dashboard/contracts/archive?page=${nextPage}&pageSize=${pageSize}`);
+    const params = new URLSearchParams({
+      page: String(nextPage),
+      pageSize: String(pageSize),
+      ...(search ? { search } : {}),
+      ...(contractType ? { contractType } : {}),
+      ...(loanType ? { loanType } : {}),
+    });
+    router.push(`/dashboard/contracts/archive?${params.toString()}`);
   }
 
   return (
@@ -117,7 +130,14 @@ export default function ContractsPagination({
           value={pageSize}
           onChange={(event) => {
             const nextPageSize = Number(event.target.value);
-            router.push(`/dashboard/contracts/archive?page=1&pageSize=${nextPageSize}`);
+            const params = new URLSearchParams({
+              page: "1",
+              pageSize: String(nextPageSize),
+              ...(search ? { search } : {}),
+              ...(contractType ? { contractType } : {}),
+              ...(loanType ? { loanType } : {}),
+            });
+            router.push(`/dashboard/contracts/archive?${params.toString()}`);
           }}
           aria-label="تعداد قرارداد در هر صفحه"
           className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
