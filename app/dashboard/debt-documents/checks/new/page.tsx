@@ -234,6 +234,25 @@ export default function AddDebtCheckPage() {
   }
 
 
+  function startNewCustomer() {
+    if (saving) return;
+    setBaseDay(String(initialDate.day));
+    setBaseMonth(String(initialDate.month));
+    setBaseYear(String(initialDate.year));
+    setProfitRate("23");
+    setMaxAmount("5,000,000,000");
+    setRows([blankRow(initialDate)]);
+    setBankOpenId(null);
+    setCounterLabel("");
+    setCounterOpen(false);
+    setFacilityName("");
+    setFacilityNumber("");
+    setFacilityOpen(false);
+    setFacilityPeople([]);
+    setError("");
+    setMessage("");
+  }
+
   async function saveAllRows() {
     if(!counterLabel || !facilityNumber) { setError("ابتدا کدباجه و کد تسهیلات را انتخاب کنید."); return; }
     if(duplicate || totalViolation || pendingRows.some(row=>row.violation)) { setError("شماره چک تکراری یا محدودیت مبلغ/تاریخ وجود دارد؛ ابتدا آن را اصلاح کنید."); return; }
@@ -370,6 +389,7 @@ export default function AddDebtCheckPage() {
         <div className="flex flex-col justify-between gap-3 border-b border-slate-200 p-5 sm:flex-row sm:items-center">
           <div><h2 className="text-lg font-bold text-slate-900">فهرست چک‌ها</h2><p className="mt-1 text-xs text-slate-500">برای افزودن ردیف جدید، دکمه + در ستون وضعیت را بزنید. ردیف‌ها فقط با دکمه ذخیره همه چک‌ها در پایگاه داده ثبت می‌شوند.</p></div>
           <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={startNewCustomer} disabled={saving} className="rounded-xl border border-amber-300 bg-white px-4 py-2.5 text-sm font-semibold text-amber-700 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50">شروع ثبت برای مشتری جدید</button>
             <button type="button" onClick={importTxt} className="rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cyan-800">ورود از TXT</button>
           </div>
         </div>
