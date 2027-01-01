@@ -113,6 +113,37 @@ export function mapBayeganiExcelRow(
     "کد مشتری",
   );
 
+  // Keep the original DB columns and expose normalized keys used by the
+  // Bayegani edit form (notably gender and separate applicant name fields).
+  const applicantNameParts = (fullApplicantName ?? "").trim().split(/\\s+/).filter(Boolean);
+  const normalizedArchiveData: Record<string, unknown> = {
+    ...(rawData as Record<string, unknown>),
+    ...(applicantNameParts.length ? {
+      "نام": applicantNameParts.shift() ?? "",
+      "نام خانوادگی": applicantNameParts.join(" "),
+    } : {}),
+  };
+  const archiveAliases: Array<[string, string | null]> = [
+    ["جنسیت", read(row, "جنسیت مدیون", "جنسیت")],
+    ["کد ملی", read(row, "کدملی/شناسه ملی مدیون", "کد ملی مدیون", "کد ملی", "شناسه ملی")],
+    ["شماره مشتری", customerNumber],
+    ["نام باجه", counterName],
+    ["کد باجه", counterCode],
+    ["نوع تسهیلات", facilityType],
+    ["تاریخ شروع", readDate(row, "تاریخ شروع", "تاریخ شروع تسهیلات", "تاریخ شروع قرارداد", "تاریخ قرارداد/اعطاء", "تاریخ اعطاء")],
+    ["مدت", read(row, "مدت", "مدت تسهیلات", "مدت تسهیلات(به ماه)", "مدت تسهیلات (به ماه)", "مدت قرارداد")],
+    ["پایان قرارداد", readDate(row, "تاریخ پایان", "تاریخ پایان تسهیلات", "تاریخ پایان قرارداد", "تاریخ سررسید", "پایان قرارداد")],
+    ["تعداد اقساط", read(row, "تعداد اقساط", "تعداد قسط", "تعداد اقساط تسهیلات")],
+    ["مبلغ مصوب", read(row, "مبلغ مصوب", "مبلغ تسهیلات", "مبلغ تسهیلات اعطایی(سهم بانک)", "مبلغ تسهیلات اعطایی")],
+    ["نحوه بازپرداخت", read(row, "نحوه بازپرداخت", "نحوه بازپرداخت(انتخاب شود)", "سررسیدی یا اقساط")],
+    ["توضیحات", read(row, "توضیحات", "شرح معامله و مشخصات فاکتور", "توضیحات کامل وثیقه")],
+  ];
+  for (const [key, value] of archiveAliases) {
+    if (value !== null && value !== undefined && String(value).trim() !== "") {
+      normalizedArchiveData[key] = value;
+    }
+  }
+
   return {
     nationalId: read(row, "کدملی/شناسه ملی مدیون", "کد ملی مدیون", "کد ملی", "شناسه ملی"),
     customerNumber,
