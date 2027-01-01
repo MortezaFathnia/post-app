@@ -57,7 +57,7 @@ function formatUploadDate(date: Date) {
 }
 
 type ContractsPageProps = {
-  searchParams: Promise<{ page?: string; pageSize?: string; search?: string; contractType?: string; loanType?: string }>;
+  searchParams: Promise<{ page?: string; pageSize?: string; search?: string; contractType?: string; loanType?: string; filterType?: string; filterValue?: string }>;
 };
 
 export default async function ContractsPage({ searchParams }: ContractsPageProps) {
@@ -65,13 +65,40 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
   const requestedPage = Math.max(1, Number.parseInt(query.page ?? "1", 10) || 1);
   const search = (query.search ?? "").trim();
   const contractTypeFilter = query.contractType ?? "";
-  const loanTypeFilter = query.loanType ?? "";
+  const loanTypeFilter = query.loanType ?? "";\n  const filterType = query.filterType ?? "facilityNumber";\n  const filterValue = (query.filterValue ?? "").trim();
   const allowedContractTypes = ["MORABAHA", "CREDIT_CARD", "INTEREST_FREE_LOAN", "DEBT_DISCOUNTING"];
   const allowedLoanTypes = ["MATURITY", "INSTALLMENT"];
   const where = {
     creationSource: "EXCEL" as const,
     ...(allowedContractTypes.includes(contractTypeFilter) ? { contractType: contractTypeFilter as "MORABAHA" | "CREDIT_CARD" | "INTEREST_FREE_LOAN" | "DEBT_DISCOUNTING" } : {}),
     ...(allowedLoanTypes.includes(loanTypeFilter) ? { loanType: loanTypeFilter as "MATURITY" | "INSTALLMENT" } : {}),
+    ...(filterValue ? {
+      AND: [{
+        ...(filterType === "facilityNumber" ? { facilityNumber: { contains: filterValue, mode: "insensitive" as const } } : {}),
+        ...(filterType === "contractNumber" ? { OR: [
+          { contractNumber: { contains: filterValue, mode: "insensitive" as const } },
+          { contractReference: { contains: filterValue, mode: "insensitive" as const } },
+        ] } : {}),
+        ...(filterType === "customerNumber" ? { customerNumber: { contains: filterValue, mode: "insensitive" as const } } : {}),
+        ...(filterType === "contractDate" ? { contractDate: { contains: filterValue, mode: "insensitive" as const } } : {}),
+        ...(filterType === "nationalCode" ? { OR: [
+          { customer: { is: { nationalCode: { contains: filterValue, mode: "insensitive" as const } } } },
+          { customerLinks: { some: { customer: { is: { nationalCode: { contains: filterValue, mode: "insensitive" as const } } } } } },
+        ] } : {}),
+        ...(filterType === "applicantName" ? { OR: [
+          { customer: { is: { OR: [
+            { name: { contains: filterValue, mode: "insensitive" as const } },
+            { lastName: { contains: filterValue, mode: "insensitive" as const } },
+            { companyName: { contains: filterValue, mode: "insensitive" as const } },
+          ] } } },
+          { customerLinks: { some: { customer: { is: { OR: [
+            { name: { contains: filterValue, mode: "insensitive" as const } },
+            { lastName: { contains: filterValue, mode: "insensitive" as const } },
+            { companyName: { contains: filterValue, mode: "insensitive" as const } },
+          ] } } } } },
+        ] } : {}),
+      }],
+    } : {}),
     ...(search ? {
       OR: [
         { contractNumber: { contains: search, mode: "insensitive" as const } },
@@ -234,29 +261,17 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
           </p>
         </div>
         <form method="get" className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:flex-wrap sm:items-center">
-          <input
-            name="search"
-            defaultValue={search}
-            placeholder="جستجوی شماره قرارداد، شماره تسهیلات، نام متقاضی یا کد ملی..."
-            aria-label="جستجوی قراردادها"
-            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm sm:min-w-64 sm:flex-1"
-          />
+          <input name="search" defaultValue={search} placeholder="جستجوی عمومی..." aria-label="جستجوی عمومی قراردادها" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm sm:min-w-56 sm:flex-1" />
+          <label htmlFor="contracts-filter-type" className="shrink-0 text-sm font-medium text-slate-700">فیلتر بر اساس</label>
+          <select id="contracts-filter-type" name="filterType" defaultValue={filterType} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+            <option value="facilityNumber">شماره تسهیلات</option><option value="contractNumber">شماره قرارداد</option><option value="customerNumber">شماره مشتری</option><option value="applicantName">نام متقاضی</option><option value="nationalCode">کد ملی</option><option value="contractDate">تاریخ قرارداد</option>
+          </select>
+          <input name="filterValue" defaultValue={filterValue} placeholder="مقدار موردنظر برای فیلتر..." aria-label="مقدار فیلتر" className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
           <label htmlFor="contracts-type-filter" className="shrink-0 text-sm font-medium text-slate-700">نوع قرارداد</label>
-          <select id="contracts-type-filter" name="contractType" defaultValue={contractTypeFilter} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
-            <option value="">همه انواع قرارداد</option>
-            <option value="MORABAHA">مرابحه</option>
-            <option value="CREDIT_CARD">مرابحه کارت اعتباری</option>
-            <option value="INTEREST_FREE_LOAN">قرض الحسنه</option>
-            <option value="DEBT_DISCOUNTING">خرید دین</option>
-          </select>
+          <select id="contracts-type-filter" name="contractType" defaultValue={contractTypeFilter} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">همه انواع قرارداد</option><option value="MORABAHA">مرابحه</option><option value="CREDIT_CARD">مرابحه کارت اعتباری</option><option value="INTEREST_FREE_LOAN">قرض الحسنه</option><option value="DEBT_DISCOUNTING">خرید دین</option></select>
           <label htmlFor="contracts-loan-filter" className="shrink-0 text-sm font-medium text-slate-700">نوع بازپرداخت</label>
-          <select id="contracts-loan-filter" name="loanType" defaultValue={loanTypeFilter} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
-            <option value="">همه انواع بازپرداخت</option>
-            <option value="INSTALLMENT">اقساط</option>
-            <option value="MATURITY">سررسیدی</option>
-          </select>
-          <input type="hidden" name="pageSize" value={pageSize} />
-          <button type="submit" className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">اعمال فیلتر</button>
+          <select id="contracts-loan-filter" name="loanType" defaultValue={loanTypeFilter} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">همه انواع بازپرداخت</option><option value="INSTALLMENT">اقساط</option><option value="MATURITY">سررسیدی</option></select>
+          <input type="hidden" name="pageSize" value={pageSize} /><button type="submit" className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">اعمال فیلتر</button>
           <Link href="/dashboard/contracts/archive" className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-center text-sm font-semibold hover:bg-slate-100">پاک کردن</Link>
         </form>
         <div className="overflow-x-auto">
