@@ -31,6 +31,7 @@ model Customer {
   id                     Int               @id @default(autoincrement())
   name                   String?
   lastName               String?
+  gender                 String?
   fatherName             String?
   birthDate              String?
   birthCertificateNumber String?
