@@ -254,7 +254,7 @@ export default function DebtDocumentsUploadPage() {
       if (!response.ok || !result.success) {
         setDuplicateConflicts(Array.isArray(result.conflictDetails) ? result.conflictDetails : []);
         const detailText = Array.isArray(result.conflicts) && result.conflicts.length
-          ? result.conflicts.join("\\n")
+          ? result.conflicts.join("\n")
           : result.error;
         throw new Error(detailText ?? "خطا در بارگذاری فایل");
       }
