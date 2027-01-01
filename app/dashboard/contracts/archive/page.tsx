@@ -374,6 +374,8 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
         search={search}
         contractType={allowedContractTypes.includes(contractTypeFilter) ? contractTypeFilter : ""}
         loanType={allowedLoanTypes.includes(loanTypeFilter) ? loanTypeFilter : ""}
+        filterType={filterType}
+        filterValue={filterValue}
         firstRecord={firstRecord}
         lastRecord={lastRecord}
       />
