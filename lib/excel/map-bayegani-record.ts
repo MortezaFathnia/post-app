@@ -115,7 +115,7 @@ export function mapBayeganiExcelRow(
 
   // Keep the original DB columns and expose normalized keys used by the
   // Bayegani edit form (notably gender and separate applicant name fields).
-  const applicantNameParts = (fullApplicantName ?? "").trim().split(/\\s+/).filter(Boolean);
+  const applicantNameParts = (fullApplicantName ?? "").trim().split(/\s+/).filter(Boolean);
   const normalizedArchiveData: Record<string, unknown> = {
     ...(rawData as Record<string, unknown>),
     ...(applicantNameParts.length ? {
