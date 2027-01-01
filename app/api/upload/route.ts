@@ -529,7 +529,7 @@ export async function POST(request: NextRequest) {
           rawDuration,
         );
         const rawDataWithClassification = {
-          ...(values as Record<string, unknown>),
+          ...(mappedRecordData.rawData as Record<string, unknown>),
           ...(classification ? { "طبقه": classification } : {}),
         };
         const recordData = {
