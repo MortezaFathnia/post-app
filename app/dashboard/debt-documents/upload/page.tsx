@@ -29,9 +29,20 @@ type DebtUploadTableRecord = {
   rawData: Record<string, unknown> | null;
 };
 
+type DuplicateConflict = {
+  checkNumber: string;
+  administrativeNumber: string;
+  customerNumber: string | null;
+  facilityNumber: string;
+  sourceRows: number[];
+  duplicateInDatabase: boolean;
+};
+
 type ApiResult = {
   success: boolean;
   error?: string;
+  conflicts?: string[];
+  conflictDetails?: DuplicateConflict[];
   count?: number;
   records?: DebtUploadTableRecord[];
   total?: number;
@@ -66,6 +77,7 @@ export default function DebtDocumentsUploadPage() {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [duplicateConflicts, setDuplicateConflicts] = useState<DuplicateConflict[]>([]);
   const [success, setSuccess] = useState("");
   const [tableRecords, setTableRecords] = useState<DebtUploadTableRecord[]>([]);
   const [tableTotal, setTableTotal] = useState(0);
@@ -213,6 +225,7 @@ export default function DebtDocumentsUploadPage() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setDuplicateConflicts([]);
     setSuccess("");
 
     if (!counterLabel.trim() || !facilityName.trim() || !facilityNumber.trim()) {
@@ -239,7 +252,11 @@ export default function DebtDocumentsUploadPage() {
       });
       const result = (await response.json()) as ApiResult;
       if (!response.ok || !result.success) {
-        throw new Error(result.error ?? "خطا در بارگذاری فایل");
+        setDuplicateConflicts(Array.isArray(result.conflictDetails) ? result.conflictDetails : []);
+        const detailText = Array.isArray(result.conflicts) && result.conflicts.length
+          ? result.conflicts.join("\\n")
+          : result.error;
+        throw new Error(detailText ?? "خطا در بارگذاری فایل");
       }
 
       if (outputFileUrl) URL.revokeObjectURL(outputFileUrl);
@@ -564,7 +581,39 @@ const blob = new Blob([windowsText], { type: "text/plain;charset=utf-8" });
             </div>
           </div>
 
-          {error && <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+          {error && (
+            <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <p className="whitespace-pre-line font-semibold">{error}</p>
+              {duplicateConflicts.length > 0 && (
+                <div className="mt-3 overflow-x-auto rounded-lg border border-red-200 bg-white">
+                  <table className="min-w-full text-right text-xs">
+                    <thead className="bg-red-100 text-red-900">
+                      <tr>
+                        <th className="px-3 py-2">شماره سفته / چک</th>
+                        <th className="px-3 py-2">شماره انتظامی</th>
+                        <th className="px-3 py-2">شماره مشتری تکراری</th>
+                        <th className="px-3 py-2">شماره تسهیلات</th>
+                        <th className="px-3 py-2">ردیف فایل</th>
+                        <th className="px-3 py-2">محل تکرار</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {duplicateConflicts.map((item, index) => (
+                        <tr key={`${item.checkNumber}-${item.administrativeNumber}-${item.customerNumber}-${index}`} className="border-t border-red-100">
+                          <td className="px-3 py-2 font-semibold">{item.checkNumber}</td>
+                          <td className="px-3 py-2">{item.administrativeNumber}</td>
+                          <td className="px-3 py-2">{item.customerNumber ?? "—"}</td>
+                          <td className="px-3 py-2">{item.facilityNumber}</td>
+                          <td className="px-3 py-2">{item.sourceRows.join("، ")}</td>
+                          <td className="px-3 py-2">{item.duplicateInDatabase ? "قبلاً در پایگاه داده ثبت شده" : "داخل همین فایل"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
           {success && <div className="mt-5 rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-700">{success}</div>}
 
           <div className="mt-5 flex flex-wrap gap-3">
