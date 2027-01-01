@@ -448,6 +448,36 @@ export async function POST(request: NextRequest) {
         linkedNationalCodes.add(nationalCode);
       }
 
+      // Save counter/broker details from the uploaded workbook. These belong to
+      // CounterDetails, while shared BankDetails remain managed in Settings.
+      let counterDetailsSaved = false;
+      const counterCode = firstData.counterCode?.trim() || null;
+      const counterName = firstData.counterName?.trim() || null;
+      const brokerName = firstData.brokerName?.trim() || null;
+      const brokerCustomerCode = firstData.brokerCustomerCode?.trim() || null;
+      if (counterCode || counterName || brokerName || brokerCustomerCode) {
+        const existingCounter = counterCode
+          ? await tx.counterDetails.findFirst({ where: { counterCode } })
+          : counterName
+            ? await tx.counterDetails.findFirst({ where: { counterName } })
+            : null;
+        const counterPayload = {
+          counterCode,
+          counterName,
+          brokerName,
+          brokerCustomerCode,
+        };
+        if (existingCounter) {
+          await tx.counterDetails.update({
+            where: { id: existingCounter.id },
+            data: counterPayload,
+          });
+        } else {
+          await tx.counterDetails.create({ data: counterPayload });
+        }
+        counterDetailsSaved = true;
+      }
+
       // BankDetails are maintained independently from contract uploads in Settings.
       // Do not create or overwrite shared bank/branch data from the Excel file.
 
@@ -579,6 +609,7 @@ export async function POST(request: NextRequest) {
         bayeganiRecords,
         createdBayeganiRecords,
         lastSerial,
+        counterDetailsSaved,
       };
     });
 
@@ -593,7 +624,8 @@ export async function POST(request: NextRequest) {
         borrowerDataAvailable: Boolean(firstCustomer),
         warning: firstCustomer ? null : "اطلاعات هویتی مدیون در فایل کامل نیست؛ قرارداد ثبت شد اما مشخصات مدیون تا زمان تکمیل اطلاعات خالی می‌ماند.",
         contractDetailsId: contract.id,
-        bankDetailsSaved: true,
+        bankDetailsSaved: false,
+        counterDetailsSaved: result.counterDetailsSaved,
         bayeganiRecordCount: bayeganiRecords.length,
         id: firstCustomer?.id ?? null,
         ids: savedCustomers.map((customer) => customer.id),
