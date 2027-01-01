@@ -636,7 +636,7 @@ export async function POST(request: NextRequest) {
 
     const pairRows = new Map<
       string,
-      { checkNumber: string; administrativeNumber: string; sourceRows: number[] }
+      { checkNumber: string; administrativeNumber: string; customerNumber: string | null; facilityNumber: string; sourceRows: number[] }
     >();
 
     for (const record of records) {
@@ -645,6 +645,8 @@ export async function POST(request: NextRequest) {
       const pair = pairRows.get(key) ?? {
         checkNumber: record.checkNumber,
         administrativeNumber: record.administrativeNumber,
+        customerNumber: record.customerNumber,
+        facilityNumber: record.facilityNumber,
         sourceRows: [],
       };
       pair.sourceRows.push(record.sourceRow);
@@ -652,11 +654,20 @@ export async function POST(request: NextRequest) {
     }
 
     const conflicts: string[] = [];
+    const conflictDetails: Array<{
+      checkNumber: string;
+      administrativeNumber: string;
+      customerNumber: string | null;
+      facilityNumber: string;
+      sourceRows: number[];
+      duplicateInDatabase: boolean;
+    }> = [];
     for (const pair of pairRows.values()) {
       if (pair.sourceRows.length > 1) {
         conflicts.push(
-          `ترکیب شماره چک «${pair.checkNumber}» و شماره انتظامی «${pair.administrativeNumber}» در ردیف‌های فایل ${pair.sourceRows.join("، ")} تکراری است.`,
+          `شماره چک «${pair.checkNumber}» با شماره مشتری «${pair.customerNumber ?? "نامشخص"}» در ردیف‌های فایل ${pair.sourceRows.join("، ")} تکراری است.`,
         );
+        conflictDetails.push({ ...pair, duplicateInDatabase: false });
       }
     }
 
@@ -669,7 +680,7 @@ export async function POST(request: NextRequest) {
             administrativeNumber: pair.administrativeNumber,
           })),
         },
-        select: { checkNumber: true, administrativeNumber: true },
+        select: { checkNumber: true, administrativeNumber: true, customerNumber: true, facilityNumber: true },
       });
       const existingKeys = new Set(
         existing.map((record) => JSON.stringify([record.checkNumber, record.administrativeNumber])),
@@ -678,9 +689,23 @@ export async function POST(request: NextRequest) {
       for (const pair of pairs) {
         const key = JSON.stringify([pair.checkNumber, pair.administrativeNumber]);
         if (existingKeys.has(key)) {
-          conflicts.push(
-            `ترکیب شماره چک «${pair.checkNumber}» و شماره انتظامی «${pair.administrativeNumber}» از قبل در جدول اسناد خرید دین ثبت شده است.`,
+          const matchingRecords = existing.filter((record) =>
+            record.checkNumber === pair.checkNumber &&
+            record.administrativeNumber === pair.administrativeNumber
           );
+          for (const match of matchingRecords) {
+            conflicts.push(
+              `شماره چک «${pair.checkNumber}» و شماره انتظامی «${pair.administrativeNumber}» قبلاً برای شماره مشتری «${match.customerNumber ?? "نامشخص"}» ثبت شده است.`,
+            );
+            conflictDetails.push({
+              checkNumber: pair.checkNumber,
+              administrativeNumber: pair.administrativeNumber,
+              customerNumber: match.customerNumber,
+              facilityNumber: match.facilityNumber,
+              sourceRows: pair.sourceRows,
+              duplicateInDatabase: true,
+            });
+          }
         }
       }
     }
@@ -691,6 +716,7 @@ export async function POST(request: NextRequest) {
           success: false,
           error: "بارگذاری انجام نشد؛ ترکیب شماره چک و شماره انتظامی باید در کل جدول یکتا باشد.",
           conflicts,
+          conflictDetails,
         },
         { status: 409 },
       );
