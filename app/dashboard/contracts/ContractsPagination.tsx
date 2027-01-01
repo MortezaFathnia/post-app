@@ -11,6 +11,8 @@ type ContractsPaginationProps = {
   search: string;
   contractType: string;
   loanType: string;
+  filterType: string;
+  filterValue: string;
   firstRecord: number;
   lastRecord: number;
 };
@@ -24,6 +26,8 @@ export default function ContractsPagination({
   search,
   contractType,
   loanType,
+  filterType,
+  filterValue,
   firstRecord,
   lastRecord,
 }: ContractsPaginationProps) {
@@ -44,6 +48,8 @@ export default function ContractsPagination({
       ...(search ? { search } : {}),
       ...(contractType ? { contractType } : {}),
       ...(loanType ? { loanType } : {}),
+      ...(filterType ? { filterType } : {}),
+      ...(filterValue ? { filterValue } : {}),
     });
     router.push(`/dashboard/contracts/archive?${params.toString()}`);
   }
@@ -136,6 +142,8 @@ export default function ContractsPagination({
               ...(search ? { search } : {}),
               ...(contractType ? { contractType } : {}),
               ...(loanType ? { loanType } : {}),
+              ...(filterType ? { filterType } : {}),
+              ...(filterValue ? { filterValue } : {}),
             });
             router.push(`/dashboard/contracts/archive?${params.toString()}`);
           }}
