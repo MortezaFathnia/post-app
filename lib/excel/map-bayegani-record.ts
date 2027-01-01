@@ -165,6 +165,6 @@ export function mapBayeganiExcelRow(
     repaymentMethod: read(row, "نحوه بازپرداخت", "نحوه بازپرداخت(انتخاب شود)", "سررسیدی یا اقساط"),
     approvedAmount: read(row, "مبلغ مصوب", "مبلغ تسهیلات", "مبلغ تسهیلات اعطایی(سهم بانک)", "مبلغ تسهیلات اعطایی"),
     remainingAmount: read(row, "مانده تسهیلات", "مانده بدهی", "مانده اصل تسهیلات"),
-    rawData,
+    rawData: normalizedArchiveData as Prisma.InputJsonObject,
   };
 }
