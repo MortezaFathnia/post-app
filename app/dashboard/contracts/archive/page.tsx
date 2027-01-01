@@ -262,19 +262,16 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
             تعداد: {totalContracts} قرارداد
           </p>
         </div>
-        <form method="get" className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:flex-wrap sm:items-center">
-          <input name="search" defaultValue={search} placeholder="جستجوی عمومی..." aria-label="جستجوی عمومی قراردادها" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm sm:min-w-56 sm:flex-1" />
+        <form method="get" className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:flex-nowrap sm:items-center">
+          <input name="search" defaultValue={search} placeholder="جستجوی عمومی..." aria-label="جستجوی عمومی قراردادها" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm sm:min-w-0 sm:flex-1" />
           <label htmlFor="contracts-filter-type" className="shrink-0 text-sm font-medium text-slate-700">فیلتر بر اساس</label>
           <select id="contracts-filter-type" name="filterType" defaultValue={filterType} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
             <option value="facilityNumber">شماره تسهیلات</option><option value="contractNumber">شماره قرارداد</option><option value="customerNumber">شماره مشتری</option><option value="applicantName">نام متقاضی</option><option value="nationalCode">کد ملی</option><option value="contractDate">تاریخ قرارداد</option>
           </select>
-          <input name="filterValue" defaultValue={filterValue} placeholder="مقدار موردنظر برای فیلتر..." aria-label="مقدار فیلتر" className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
-          <label htmlFor="contracts-type-filter" className="shrink-0 text-sm font-medium text-slate-700">نوع قرارداد</label>
-          <select id="contracts-type-filter" name="contractType" defaultValue={contractTypeFilter} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">همه انواع قرارداد</option><option value="MORABAHA">مرابحه</option><option value="CREDIT_CARD">مرابحه کارت اعتباری</option><option value="INTEREST_FREE_LOAN">قرض الحسنه</option><option value="DEBT_DISCOUNTING">خرید دین</option></select>
-          <label htmlFor="contracts-loan-filter" className="shrink-0 text-sm font-medium text-slate-700">نوع بازپرداخت</label>
-          <select id="contracts-loan-filter" name="loanType" defaultValue={loanTypeFilter} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">همه انواع بازپرداخت</option><option value="INSTALLMENT">اقساط</option><option value="MATURITY">سررسیدی</option></select>
-          <input type="hidden" name="pageSize" value={pageSize} /><button type="submit" className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">اعمال فیلتر</button>
-          <Link href="/dashboard/contracts/archive" className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-center text-sm font-semibold hover:bg-slate-100">پاک کردن</Link>
+          <input name="filterValue" defaultValue={filterValue} placeholder="مقدار فیلتر..." aria-label="مقدار فیلتر" className="min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:flex-1" />
+          <input type="hidden" name="pageSize" value={pageSize} />
+          <button type="submit" className="whitespace-nowrap rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">اعمال</button>
+          <Link href="/dashboard/contracts/archive" className="whitespace-nowrap rounded-xl border border-slate-300 bg-white px-4 py-2 text-center text-sm font-semibold hover:bg-slate-100">پاک کردن</Link>
         </form>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1050px] text-right text-sm">
