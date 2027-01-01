@@ -32,7 +32,7 @@ export default function ContractsPagination({
     visiblePages[visiblePages.length - 1] < totalPages - 1;
 
   function goToPage(nextPage: number) {
-    router.push(`/dashboard/contracts?page=${nextPage}&pageSize=${pageSize}`);
+    router.push(`/dashboard/contracts/archive?page=${nextPage}&pageSize=${pageSize}`);
   }
 
   return (
@@ -117,7 +117,7 @@ export default function ContractsPagination({
           value={pageSize}
           onChange={(event) => {
             const nextPageSize = Number(event.target.value);
-            router.push(`/dashboard/contracts?page=1&pageSize=${nextPageSize}`);
+            router.push(`/dashboard/contracts/archive?page=1&pageSize=${nextPageSize}`);
           }}
           aria-label="تعداد قرارداد در هر صفحه"
           className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
