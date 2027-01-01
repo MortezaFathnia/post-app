@@ -65,7 +65,9 @@ export default async function ContractsPage({ searchParams }: ContractsPageProps
   const requestedPage = Math.max(1, Number.parseInt(query.page ?? "1", 10) || 1);
   const search = (query.search ?? "").trim();
   const contractTypeFilter = query.contractType ?? "";
-  const loanTypeFilter = query.loanType ?? "";\n  const filterType = query.filterType ?? "facilityNumber";\n  const filterValue = (query.filterValue ?? "").trim();
+  const loanTypeFilter = query.loanType ?? "";
+  const filterType = query.filterType ?? "facilityNumber";
+  const filterValue = (query.filterValue ?? "").trim();
   const allowedContractTypes = ["MORABAHA", "CREDIT_CARD", "INTEREST_FREE_LOAN", "DEBT_DISCOUNTING"];
   const allowedLoanTypes = ["MATURITY", "INSTALLMENT"];
   const where = {
